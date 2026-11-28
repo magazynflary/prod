@@ -12,6 +12,8 @@ image_focus_banner: 50% 50%
 image_focus_card: 50% 50%
 noindex: false
 ---
+***Artykuł pierwotnie ukazał się w piśmie „Zapędy” (z. 1 jesień 2026) związanym z krakowskim KDS.***
+
 **Bohater wielu artykułów z ostatnich miesięcy, sektor technologiczny, a więc w skrócie „BPO/SSC/IT” \[1], przyciąga uwagę mieszkańców miasta z powodu rzekomo zbierających się nad nim czarnych chmur. Obserwując na początku tego roku pewne medialne wzmożenie w tym temacie, można zadać sobie pytanie, czy te pojedyncze newsy dają nam podstawy do obaw.**
 
 Sam sektor łączy w sobie bardzo różne rodzaje działalności. Od wsparcia na odległość – tzw. backoffice firm (księgowość, rekrutacje, procesy administracyjne itp.) – przez rozwój aplikacji informatycznych i oprogramowania, po działalność badawczą (R&D) dla globalnych koncernów technologicznych, jak również podmiotów o polskim kapitale. Według danych ABSL proporcje zatrudnienia w tym sektorze w Krakowie rozkładają się następująco:
