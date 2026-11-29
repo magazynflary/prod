@@ -4,6 +4,7 @@ author: dominik-kacprowski
 title: Biuro bez Microsoftu
 date: 2026-12-20T08:15:00
 draft: false
+image: images/uploads/02_biuro-bez-microsoftu.jpg
 image_focus_banner: 50% 50%
 image_focus_card: 50% 50%
 noindex: false
