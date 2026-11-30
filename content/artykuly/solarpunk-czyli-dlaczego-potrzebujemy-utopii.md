@@ -26,7 +26,9 @@ Technologia naturalnie miesza się tutaj ze środowiskiem, nie zagraża ludziom
 
 Oto jest solarpunk.
 
-**Choć dużo sczezło, sporo pozostało, <br>I choć nie mamy tylu sił co dawniej, <br>By niebo wzruszyć i ziemię^*^**
+**Choć dużo sczezło, sporo pozostało,\
+I choć nie mamy tylu sił co dawniej,\
+By niebo wzruszyć i ziemię\***
 
 W ostatnich latach niejednokrotnie ukazywały się publikacje dotyczące problemów otaczającej nas rzeczywistości: ciągłego stresu, rozproszenia, polaryzacji, epidemii samotności, konfliktów społecznych i klasowych, zmian klimatycznych, a także zagrożeń wynikających z rozwoju sztucznej inteligencji.
 
@@ -34,7 +36,7 @@ Dostęp do tych informacji mamy stały – w przeciwieństwie do wielu pokoleń 
 
 Taka postawa bywa wyczerpująca.
 
-Te same media i usługi, które nas męczą, zaoferują eskapizm. Możemy posłuchać algorytmicznie dobranej muzyki, oglądać niekończącą się falę rolek lub zdjęć. Jeśli coś nas zainteresuje, szybko podsuną nam sklep, w którym będziemy mogli kupić nową rzecz. Nie możemy marzyć o bezpiecznej przyszłości, ale kolekcja z blind boksa jest już w zasięgu ręki. Będzie dużo warta. Obejrzymy też dłuższe filmy (zerkając w telefon), przygotowane w studiach według recepty na idealną inwestycję. Zobaczymy w nich rzeczy lekkie i zabawne (po ciężkim dniu pracy zasługujemy na coś odmóżdżającego), czasami w produkcjach „zjedz bogatych” okrutni, ale też głupiutcy bogaci dostaną to, na co zasłużyli. Heroiny i herosi, posiadający niekiedy moce lub technologie mogące pomóc całej ludzkości, użyją ich, by złapać złoczyńców na ulicach amerykańskiego miasta. Status quo zostanie uratowany.
+Te same media i usługi, które nas męczą, zaoferują eskapizm. Możemy posłuchać algorytmicznie dobranej muzyki, oglądać niekończącą się falę rolek lub zdjęć. Jeśli coś nas zainteresuje, szybko podsuną nam sklep, w którym będziemy mogli kupić nową rzecz. Nie możemy marzyć o bezpiecznej przyszłości, ale kolekcja z blind boksa jest już w zasięgu ręki. Będzie dużo warta. Obejrzymy też dłuższe filmy (zerkając w telefon), przygotowane w studiach według recepty na idealną inwestycję. Zobaczymy w nich rzeczy lekkie i zabawne (po ciężkim dniu pracy zasługujemy na coś odmóżdżającego), czasami w produkcjach „zjedz bogatych” okrutni, ale też głupiutcy bogaci dostaną to, na co zasłużyli. Heroiny i herosi, posiadający niekiedy moce lub technologie mogące pomóc całej ludzkości, użyją ich, by złapać złoczyńców na ulicach amerykańskiego miasta. Status quo zostanie uratowane.
 
 Wszystko to wciśnięte między pracę a sen i rzeczy takie jak poświęcenie czasu rodzinie i bliskim, dojazdy i powroty z pracy, może jakieś hobby? Aktywności sportowe zmierzone co do sekundy z pomocą aplikacji – wszystko musi być efektywne. Gotowanie i zakupy na szczęście można już oddelegować za pieniądze. Zjemy, nie odrywając ręki od telefonu. Trochę to wszystko zajęło, wstajemy za pięć godzin. Odeśpimy w weekend.
 
@@ -46,11 +48,12 @@ Według badań CBOS jedna piąta z nas nie jest w stanie powiedzieć, jakie posi
 Nauczeni szybkich reakcji, odtwórstwa, rozproszeni, skonfliktowani, mamieni szybkim spełnieniem poprzez łatwe wybory pozostajemy w stanie otępienia, niezdolni do wyobrażania, niezdolni do buntu.
 {{< /pullquote >}}
 
-**Jesteśmy Sobą<br>w serc spójni heroicznej, które Los sterał**
+**Jesteśmy Sobą\
+w serc spójni heroicznej, które Los sterał**
 
 W latach 70. XX wieku w Stanach Zjednoczonych oraz Wielkiej Brytanii narodził się ruch punków. Ta kontrkultura, będąca odpowiedzią młodych na skostniałą rzeczywistość, kryzys ekonomiczny, a także... nudę, opierała się na kilku filarach: antysystemowości, filozofii „zrób to sam(a)” i radykalnej niezależności. Choć z początku kojarząca się głównie z muzyką oraz skonkretyzowanym stylem ubioru, z czasem przerodziła się w spójny ruch i filozofię. Sam człon *punk* nie oznacza wyłącznie buntu, lecz także kreatywną anarchię, przeciwstawienie się kapitalizmowi i korporacjonizmowi.
 
-Już dekadę później narodził się cyberpunk, dystopijne wyobrażenie przyszłości, w którym wielkie korporacje niczym południowokoreańskie czebole rządzą państwami, a przeciwstawiają im się hakerki i hakerzy – punkowie tej rzeczywistości. Jak to zazwyczaj bywa, wraz z wejściem do głównego nurtu kulturowego idea zaczęła być bardziej powszechna, ale i rozmyta w przekazie. W ramach światotwórstwa powstał *steampunk*, czyli rzeczywistość, w której technologia oparta na parze utrzymała wszystko w estetyce wiktoriańskiej rewolucji przemysłowej.  *Dieselpunk* możemy zaś kojarzyć z animowanym serialem o Batmanie z 1990 roku. Wraz z nadejściem internetu wyraziste kontrkultury zaczęły się kurczyć na rzecz jednej, uniwersalnej kultury popularnej. W rzeczywistości ciągłej sprzedaży bywają oferowane w formie gadżetów i ubrań dostępnych w sklepach wprost podłączonych pod aplikacje, które wywołują w nas potrzebę ich posiadania.
+Już dekadę później narodził się cyberpunk, dystopijne wyobrażenie przyszłości, w którym wielkie korporacje niczym południowokoreańskie czebole rządzą państwami, a przeciwstawiają im się hakerki i hakerzy – punkowie tej rzeczywistości. Jak to zazwyczaj bywa, wraz z wejściem do głównego nurtu kulturowego idea zaczęła być bardziej powszechna, ale i rozmyta w przekazie. W ramach światotwórstwa powstał *steampunk*, czyli rzeczywistość, w której technologia oparta na parze utrzymała wszystko w estetyce wiktoriańskiej rewolucji przemysłowej.  *Dieselpunk* możemy zaś kojarzyć z animowanym serialem o Batmanie z 1992 roku. Wraz z nadejściem internetu wyraziste kontrkultury zaczęły się kurczyć na rzecz jednej, uniwersalnej kultury popularnej. W rzeczywistości ciągłej sprzedaży bywają oferowane w formie gadżetów i ubrań dostępnych w sklepach wprost podłączonych pod aplikacje, które wywołują w nas potrzebę ich posiadania.
 
 Jednak tak jak głosi słynny tytuł płyty zespołu The Exploited: *Punks Not Dead* – punk nie umarł, a wręcz przeciwnie, wciąż się rozwija.
 
@@ -58,7 +61,8 @@ W 2008 roku na blogu *Republic of the Bees* ukazał się artykuł *From Steampu
 
 Według niego solarpunk ma łączyć nowoczesną technologię z taką, którą już znamy, w sposób korzystny dla nas, społeczeństwa i świata. Takie założenie ma być bliższe naszemu potencjałowi. Na pierwszego przedstawiciela gatunku autor wyznaczył Normana Spinrada, autora książki *Songs from the Stars*. Od tamtego czasu ruch doczekał się własnego manifestu, kilku antologii opowiadań, książek, gier, filmu Disneya, własnego forum redditowego i ogromnej liczby grup działających w jego duchu oraz dzieł stworzonych przez zainspirowanych artystów.
 
-**Wola w nich wciąż silna, <br>każe walczyć i szukać, i znajdować, i nie ustępować**
+**Wola w nich wciąż silna,\
+każe walczyć i szukać, i znajdować, i nie ustępować**
 
 Manifest solarpunku określa go jako ruch fikcji spekulatywnej, który obejmuje modę, sztukę oraz aktywizm w kontekście budowania cywilizacji, która żyje w zgodzie z naturą i  technologią, w duchu humanizmu. Może być on całkowicie utopijny lub tylko nieco optymistyczny, ale nigdy dystopijny wzorem cyberpunku.
 
@@ -70,7 +74,7 @@ Zgodnie z tymi założeniami zmiana następuje oddolnie, poprzez pracę u podsta
 
 Jeśli chcemy przejść do działania – zakasajmy rękawy. W wielu miejscowościach możemy spotkać się z inicjatywami, które pomogą nam wpływać na naszą rzeczywistość. Mogą to być ogrody społeczne, spółdzielnie i kooperatywy, grupy hakerskie, ruchy miejskie, kręgi, kluby. Wszędzie, gdzie istnieje społeczność, odnajdziemy ludzi chętnych do działania. W niektórych miejscach będzie trudniej – być może sami będziemy musieli zacząć. Zawalczyć o nieużytek, by móc uprawiać na nim coś własnego, wyjść do ludzi, postawić pierwszy krok. Oczywiście w grupach zdarzają się starcia, nieporozumienia, ale kontakt z innymi to integralna część naszego życia, a z burzy mogą rodzić się ciekawe inicjatywy. Warto nauczyć się na nowo lubić rzeczy wymagające więcej wysiłku, nawet jeśli wyniki nie są natychmiastowe.
 
-Nie tylko oddolne inicjatywy napędzają solarpunk. Wspomniane w blogu z 2008 okręty transportowe funkcjonują obecnie, istnieje kilka projektów masztów, dzięki którym oszczędzane jest paliwo. Z kolei podniebny generator energii z reklamy jogurtu jest testowany przez Chiny. Jak wynika z danych Międzynarodowej Agencji Energetycznej (afiliowanej przy Organizacji Współpracy Gospodarczej i Rozwoju) oraz Międzynarodowej Agencji Energii Odnawialnej, na świecie jest już siedem krajów produkujących 100% swojej energii ze źródeł odnawialnych, a wiele podejmuje działania, by osiągnąć ten cel. Teksas, który mógłby być czwartą gospodarką świata, również stał się liderem w rozwoju tej technologii. W Szwecji zaś wypuszczono na Bałtyk pierwsze boje generujące prąd dzięki ruchowi fal morskich.
+Nie tylko oddolne inicjatywy napędzają solarpunk. Wspomniane w blogu z 2008 okręty transportowe funkcjonują obecnie, istnieje kilka projektów masztów, dzięki którym oszczędzane jest paliwo. Z kolei podniebny generator energii z reklamy jogurtu jest testowany przez Chiny. Jak wynika z danych Międzynarodowej Agencji Energetycznej (afiliowanej przy Organizacji Współpracy Gospodarczej i Rozwoju) oraz Międzynarodowej Agencji Energii Odnawialnej, na świecie jest już siedem krajów produkujących 100% swojej energii ze źródeł odnawialnych, a wiele podejmuje działania, by osiągnąć ten cel. Teksas, który mógłby być ósmą gospodarką świata, również stał się liderem w rozwoju tej technologii. W Szwecji zaś wypuszczono na Bałtyk pierwsze boje generujące prąd dzięki ruchowi fal morskich.
 
 Jednocześnie w Unii Europejskiej oraz kilku krajach rozwiniętych prowadzone są badania nad „sztucznym słońcem”, a także tzw. zimną fuzją. Chiny rozwijają też technologię reaktorów torowych, którą w latach 60. XX wieku porzuciły Stany Zjednoczone. Ma ona potencjał zapewnić bezpieczniejszą i bardziej powszechną energię atomową.
 
@@ -80,7 +84,7 @@ Poprzez odpowiednią legislację można stworzyć dobre warunki dla kooperatyw i
 
 Możemy też wędrować dalej.
 
-Według danych agencji statystycznej rządu Stanów Zjednoczonych, Bureau of Labor Statistics pracujemy o 100% wydajniej niż sto lat wcześniej, a według prognoz  do 2050 roku dojdziemy do 120%. Podczas debat dotyczących poprzedniego skrócenia czasu pracy robotnicy ginęli na ulicach, a jednocześnie drukowano pamflety o tym, że skrócenie czasu pracy doprowadzi do zapaści gospodarki.
+Według danych agencji statystycznej rządu Stanów Zjednoczonych, Bureau of Labor Statistics, pracujemy o 100% wydajniej niż sto lat wcześniej, a według prognoz  do 2050 roku dojdziemy do 120%. Podczas debat dotyczących poprzedniego skrócenia czasu pracy robotnicy ginęli na ulicach, a jednocześnie drukowano pamflety o tym, że skrócenie czasu pracy doprowadzi do zapaści gospodarki.
 
 Jeśli spodziewamy się kryzysu fiskalnego, czemu by nie testować istniejących, a nawet wykorzystanych już w historii rozwiązań dotyczących wymiany dóbr i usług, które mogłyby istnieć równocześnie jako zabezpieczenie? Czemu nie połączyć bezpieczeństwa kraju i produkcji żywności, stawiając na odtwarzanie istniejących i tworzenie nowych terenów bagiennych? Czemu godzić się na życie w systemie, który przy fałszywej obietnicy nieskończonego wzrostu oferuje nam „niespotykane dotąd” kryzysy co kilka lat?
 
@@ -92,4 +96,4 @@ Pozwólmy swoim głowom odpocząć, myślom wędrować, pozwólmy sobie śnić o
 
 ***„Ostateczną, ukrytą prawdą o świecie jest to, że jest on czymś, co sami stwarzamy i co z równą łatwością moglibyśmy stworzyć zupełnie inaczej.”***
 
-^*^ W tekście wykorzystane zostały fragmenty wiersza* Ulisses *autorstwa Alfreda Tennysona w tłumaczeniu Jerzego Pietrkiewicza oraz odniesienia do Manifestu Solarpunku przetłumaczonego przez polską społeczność solarpunkową.
+\* W tekście wykorzystane zostały fragmenty wiersza *Ulisses* autorstwa Alfreda Tennysona w tłumaczeniu Jerzego Pietrkiewicza oraz odniesienia do Manifestu solarpunku przetłumaczonego przez polską społeczność solarpunkową.
