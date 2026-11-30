@@ -49,6 +49,14 @@ Draft → In Review → Ready → Publish
 - **In Review** = PR czeka na review
 - **Publish** = merge PR do main
 
+## Autorzy artykułu
+
+**Pole „Autorzy”** przyjmuje jedną lub kilka osób z kolekcji „Autorzy”. Strona pokazuje je w kolejności z pola: pod tytułem artykułu, na kartach artykułów i na stronie każdej z tych osób (`/autorzy/...`). Dla podcastu (`/podcast-index.json`) autorzy są jednym napisem: „A, B i C”.
+
+**Puste pole:** artykuł nie ma podpisu, a dla podcastu autorem jest „Redakcja Flary”.
+
+**Stary zapis jednego autora** (`author: jan-kowalski` zamiast `author: [jan-kowalski]`) jest przestarzały. Strona pokazuje taki artykuł tak samo, ale build wypisuje ostrzeżenie, a w CMS pole „Autorzy” jest dla niego puste. Wybierz autora ponownie i zapisz.
+
 ## Media (obrazki)
 
 **Lokalizacja:** `assets/images/uploads/`
