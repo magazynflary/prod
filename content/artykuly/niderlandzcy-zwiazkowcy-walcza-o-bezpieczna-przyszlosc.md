@@ -3,7 +3,7 @@ edition: "2"
 author: [dominik-chelinski, filip-kalinowski]
 title: "Niderlandzcy związkowcy walczą o bezpieczną przyszłość"
 date: 2026-12-01T12:00:00
-draft: false
+draft: true
 tags:
   - związki zawodowe
   - niderlandy
