@@ -4,7 +4,7 @@ author: [jakub-barański]
 title: W niewoli Śmierci. Sprawiedliwość społeczna w nauczaniu Ojców Kościoła
   wczoraj i dziś – cz. II
 date: 2026-12-01T12:00:00
-draft: false
+draft: true
 tags:
   - sprawiedliwość
   - kościół
