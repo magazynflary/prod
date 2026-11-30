@@ -1,6 +1,6 @@
 ---
 edition: "2"
-author: jakub-barański
+author: [jakub-barański]
 title: Moloch
 date: 2026-12-20T08:15:00
 draft: false
