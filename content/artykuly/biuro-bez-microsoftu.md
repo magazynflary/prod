@@ -1,6 +1,6 @@
 ---
 edition: "2"
-author: dominik-kacprowski
+author: [dominik-kacprowski]
 title: Biuro bez Microsoftu
 date: 2026-12-20T08:15:00
 draft: false
