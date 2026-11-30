@@ -5,13 +5,16 @@ title: Moloch
 date: 2026-12-20T08:15:00
 draft: false
 tags:
-  - filozofia polityczna
   - państwo
+  - filozofia polityczna
+  - historia
+  - filozofia
 image: images/uploads/02_moloch.jpg
 image_focus_banner: 50% 50%
 image_focus_card: 40% 50%
 image_credit: Katarzyna Brzozowska
 image_credit_author: katarzyna-brzozowska
+description: Skąd bierze się potęga państwa narodowego i co ją ogranicza? Esej o Lewiatanie Hobbesa, szwedzkim imperium, potopie i aniele historii Benjamina.
 noindex: false
 ---
 **Państwo narodowe, które w tryumfalnym pochodzie globalizacji wydawało się powoli odchodzić na drugi plan wyobraźni politycznej, wraca w chwale. Dyskusje krążą wokół suwerenności, zdolności mobilizowania zasobów, projekcji siły. Przyjrzyjmy się źródłom potęgi państwa narodowego, a także ograniczeniom wpisanym w jego naturę. Może klucz do pytania o naszą przyszłość leży w przeszłości?**
