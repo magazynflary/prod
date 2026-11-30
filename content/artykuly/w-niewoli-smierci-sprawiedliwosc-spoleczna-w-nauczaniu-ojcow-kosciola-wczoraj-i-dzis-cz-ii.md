@@ -6,11 +6,14 @@ title: W niewoli Śmierci. Sprawiedliwość społeczna w nauczaniu Ojców Kości
 date: 2026-12-12T08:15:00
 draft: false
 tags:
-  - nauka społeczna
-  - Kościół
   - sprawiedliwość
+  - kościół
+  - nauka społeczna
+  - wspólnota
+  - filozofia
 image_focus_banner: 50% 50%
 image_focus_card: 50% 50%
+description: "Czy można ocalić siebie, odwracając się od innych? Część II eseju o Ojcach Kościoła: lęk przed śmiercią, secesja elit i nadzieja, która łączy ludzi."
 noindex: false
 ---
 **„Ratuj się, kto może” – to hasło zdaje się coraz trafniej opisywać świat, w którym troska o bezpieczeństwo i przyszłość siebie usprawiedliwia wycofanie się ze wspólnoty. Czy jednak można naprawdę ocalić siebie, odwracając się od innych? Czy takie życie nie jest jedynie nieustannym odraczaniem umierania? Może – jak nauczali już w IV n.e. Ojcowie Kościoła – dopiero gotowość do utraty własnego życia na rzecz innych pozwala nam naprawdę żyć i kochać?**
