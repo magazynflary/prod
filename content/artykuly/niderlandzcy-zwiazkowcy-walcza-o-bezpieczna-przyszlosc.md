@@ -3,8 +3,15 @@ edition: "2"
 title: "Niderlandzcy związkowcy walczą o bezpieczną przyszłość "
 date: 2026-12-20T08:15:00
 draft: false
+tags:
+  - związki zawodowe
+  - niderlandy
+  - protesty
+  - praca
+  - polska
 image_focus_banner: 50% 50%
 image_focus_card: 50% 50%
+description: Układy zbiorowe obejmują ok. 72% pracowników w Niderlandach i 12% w Polsce. O związkach zawodowych, których strajki zmusiły rząd do odwrotu od cięć.
 noindex: false
 ---
 # Niderlandzcy związkowcy walczą o bezpieczną przyszłość 
