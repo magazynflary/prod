@@ -1,6 +1,6 @@
 ---
 edition: "2"
-author: justyna-majewska
+author: [justyna-majewska]
 title: Rzeczy, za które przyszłość będzie się nas wstydzić
 date: 2026-12-20T20:01:00
 draft: false
