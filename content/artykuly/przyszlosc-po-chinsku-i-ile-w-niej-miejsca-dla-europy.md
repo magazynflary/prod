@@ -4,8 +4,15 @@ author: ""
 title: Przyszłość po chińsku i ile w niej miejsca dla Europy
 date: 2026-12-12T08:15:00
 draft: false
+tags:
+  - chiny
+  - polityka międzynarodowa
+  - gospodarka
+  - europa
+  - technologia
 image_focus_banner: 50% 50%
 image_focus_card: 50% 50%
+description: Deficyt handlowy UE z Chinami sięgnął w 2025 roku 425 mld euro. O drugim chińskim szoku, zagrożonych miejscach pracy w Polsce i przyszłości Europy.
 noindex: false
 ---
 **Chiny stają się soczewką, przez którą widać niemal każde z wyzwań stojących przed Europą: od deindustrializacji, przez wojnę w Ukrainie, po polaryzację społeczeństwa. „Drugi chiński szok” to już nie tylko zalew tanich towarów, ale również zaawansowanych technologii i kontrola nad surowcami krytycznymi. Stawką jest nie tylko konkurencyjność europejskiego przemysłu, ale także to, kto zdefiniuje kształt jutra. Jeśli Europa nie zaoferuje własnej wizji przyszłości, ta „po chińsku” może okazać się jedyną dostępną i nie będzie to dla nas dobra wiadomość.** 
