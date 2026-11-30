@@ -1,6 +1,6 @@
 ---
 edition: "2"
-author: maciej-dzieżyc
+author: [maciej-dzieżyc]
 title: Czeka nas inna apokalipsa AI niż myślimy
 date: 2026-12-20T00:19:00
 draft: false
