@@ -1,6 +1,6 @@
 ---
 edition: "2"
-author: bartosz-marcinkowski
+author: [bartosz-marcinkowski]
 title: Polski Podstawowy Pakiet Usług Cyfrowych
 date: 1202-12-20T08:15:00
 draft: false
