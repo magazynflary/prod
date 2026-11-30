@@ -3,8 +3,11 @@ edition: "2"
 title: "Zwrot ludowy: sukcesy, porażki, szanse"
 date: 2026-12-20T08:15:00
 draft: false
+image: images/uploads/sukcesy-porazki-i-nadzieje-kryjace-sie-w-zwrocie-ludowym.png
 image_focus_banner: 50% 50%
-image_focus_card: 50% 50%
+image_focus_card: 48% 50%
+image_credit: Katarzyna Brzozowska
+image_credit_author: katarzyna-brzozowska
 noindex: false
 ---
 **W drugiej i trzeciej dekadzie XXI wieku w polskiej kulturze: publikacjach popularnonaukowych, serialach i filmach, mieliśmy do czynienia ze szczególnie silnym trendem objawiającym się zainteresowaniem tymi aspektami historii, które dotyczyły klasy ludowej. Warto przyjrzeć się bliżej jego pokłosiu.**
@@ -14,7 +17,7 @@ Sześć lat po wydaniu *Ludowej historii Polski* (2020) Adama Leszczyńskiego na
 Trend, biorący polską humanistykę i kulturę szturmem w ostatnich latach, przez samego Leszczyńskiego definiowany jest jako „fala książek akademickich i popularnych, a także dzieł kultury \[…], których zainteresowanie koncentruje się na relacjach władzy w społeczeństwie polskim w dawnych wiekach oraz losie niższych warstw czy też klas społecznych” \[1]. Był on dostrzegalny już wcześniej (w nauce dzięki książkom *Fantomowe ciało króla* Jana Sowy z 2013 oraz *Rebelia i reakcja* Wiktora Marca z 2016, a w kulturze poprzez *Baśń o wężowym sercu* Radka Raka z 2019), jednakże za moment jego wybuchu należy uznać rok 2020, który prócz *Ludowej historii Polski* przyniósł także popularyzatorskich *Bękartów pańszczyzny* Michała Rauszera. Apogeum popularności ludowych historii przypadło na rok 2023, w którym ukazały się bestsellerowe *Chłopki* Joanny Kuciel-Frydryszak, *Obrońcy pańszczyzny* Adama Leszczyńskiego, *Ludowa historia kobiet* Tomasza Wiślicza i Barbary Klich-Kluczewskiej, a na ekranach premierę miał film *Kos* Pawła Maślony oraz serial *1670* Macieja Buchwalda i Kordiana Kądziela. Zainteresowanie historią klas podporządkowanych przykuło uwagę szerokiego grona, daleko wykraczając poza akademickie mury, kształtując wyobrażenia o dziejachpoprzez kulturę popularną.
 
 {{< pullquote >}}
-Zwrot ludowy oddziałuje obecnie zarówno na naukę, jak i świadomość historyczną szerokich mas, budząc przy tym entuzjastyczny zachwyt, jak i mocną krytykę osób nie chcących zgodzić się na jakiekolwiek zmiany w sposobie spoglądania na przeszłość. 
+Zwrot ludowy oddziałuje obecnie zarówno na naukę, jak i świadomość historyczną szerokich mas, budząc przy tym entuzjastyczny zachwyt, jak i mocną krytykę osób nie chcących zgodzić się na jakiekolwiek zmiany w sposobie spoglądania na przeszłość.
 {{< /pullquote >}}
 
 Skala oddziaływania owego zjawiska doprowadziła nawet do określania go mianem „najważniejszego procesu w kulturze polskiej ostatnich dekad” \[2]. Na uczelniach badania interdyscyplinarne pozwalają znaleźć szersze zastosowanie dla zwrotu ludowego w pracy historyków i demokratyzują stopniowo tematy badań historycznych. Natomiast osoby pozostające pod wpływem kultury popularnej, a reagujące pozytywnie na omawiany trend, często utożsamiają się emocjonalnie z losem klas niższych, opierając jednak jego obraz na uproszczeniach. Co więcej ich stosunek do analogicznych problemów współczesności bywa w tym przypadku niespójny.
@@ -79,7 +82,7 @@ Będzie to szczególnie możliwe, jeśli zwrot ludowy poszerzy się o większe z
 
 \[3]: P. Wielgosz, *Seria Ludowa Historia Polski*, \[w:] M. Rauszer, *Bękarty pańszczyzny. Historia buntów chłopskich*, Warszawa 2020, s. 278.
 
-\[4]: A. M. Stasiak, *Metodologiczne podstawy „zwrotu plebejskiego”,* „Roczniki humanistyczne” 2025 t. LXXIII, z. 2, s. 159.
+\[4]: A.M. Stasiak, *Metodologiczne podstawy „zwrotu plebejskiego”,* „Roczniki humanistyczne” 2025 t. LXXIII, z. 2, s. 159.
 
 \[5]: M. Rauszer, dz. cyt., s. 26.
 
