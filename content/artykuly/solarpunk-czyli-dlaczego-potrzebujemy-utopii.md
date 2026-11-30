@@ -92,7 +92,7 @@ Zmiany dokonują się wokół nas i możemy mieć na nie wpływ. Musimy tylko wy
 
 Nawet jeśli nie każda ścieżka poprowadzi do błyskawicznego zysku.
 
-Pozwólmy swoim głowom odpocząć, myślom wędrować, pozwólmy sobie śnić o utopii. I działać. Bo jest tak, jak zapisał w 2009 roku antropolog David Graeber:
+Pozwólmy swoim głowom odpocząć, myślom wędrować, pozwólmy sobie śnić o utopii. I działać. Bo jest tak, jak zapisał w 2015 roku antropolog David Graeber:
 
 ***„Ostateczną, ukrytą prawdą o świecie jest to, że jest on czymś, co sami stwarzamy i co z równą łatwością moglibyśmy stworzyć zupełnie inaczej.”***
 
