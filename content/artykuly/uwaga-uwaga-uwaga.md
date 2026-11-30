@@ -1,7 +1,8 @@
 ---
 edition: "2"
+author: [aleksandra-sobkiewicz]
 title: UWAGA! UWAGA! UWAGA!
-date: 2026-12-20T08:15:00
+date: 2026-12-01T12:00:00
 draft: false
 tags:
   - bezpieczeństwo
