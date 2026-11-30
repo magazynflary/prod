@@ -3,7 +3,7 @@ edition: "2"
 author: [kamil-nowakowski]
 title: Solarpunk, czyli dlaczego potrzebujemy utopii
 date: 2026-12-01T12:00:00
-draft: false
+draft: true
 tags:
   - technologia
   - filozofia
