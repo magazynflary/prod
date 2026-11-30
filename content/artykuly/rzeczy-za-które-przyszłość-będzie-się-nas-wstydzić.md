@@ -12,7 +12,7 @@ tags:
   - etyka
 image_focus_banner: 50% 50%
 image_focus_card: 50% 50%
-description: Nasza największa ślepota?  O normalizacji społecznych absurdów,
+description: Nasza największa ślepota? O normalizacji społecznych absurdów,
   kulturze pracy i świecie, który przestaliśmy kwestionować.
 noindex: false
 ---
@@ -30,7 +30,7 @@ Wystarczy, że zapyta:
 
 I najgorsze, że odpowiedź zabrzmi: tak.
 
-<p align=center>*</p>
+\*
 
 Każda epoka ma własną ślepotę.
 
@@ -62,7 +62,7 @@ Nie w laboratoriach.
 
 W miejscach, w których wszyscy mówią: „tak już jest”.
 
-<p align=center>*</p>
+\*
 
 Mam wrażenie, że największe zmiany społeczne zaczynają się od niezręczności.
 
@@ -86,15 +86,15 @@ Dlaczego formularz ma być napisany językiem, którego nie rozumie osoba, któr
 
 Dlaczego cierpienie musi być dramatyczne, żeby zostało uznane za prawdziwe?
 
-<br>Dlaczego na odpoczynek trzeba najpierw zasłużyć?
+Dlaczego na odpoczynek trzeba najpierw zasłużyć?
 
 Kiedy pojawia się „dlaczego”, norma zaczyna tracić swoją niewidzialność.
 
 A kiedy przestaje być niewidzialna, musi się obronić.
 
-<br>Nie każda potrafi.
+Nie każda potrafi.
 
-<p align=center>*</p>
+\*
 
 Być może przyszłość będzie się nas wstydzić nie za to, że mieliśmy za mało technologii –
 
@@ -118,7 +118,7 @@ Upokorzenie może mieć kod QR.
 
 Brak zaufania może zostać zautomatyzowany.
 
-<p align=center>*</p>
+\*
 
 Niepokoi mnie szczególnie słowo: „odporny”.
 
@@ -134,7 +134,7 @@ Podnosi się.
 
 Wraca.
 
-<br>Wytrzymuje.
+Wytrzymuje.
 
 Ale odporność łatwo pomylić z przyzwyczajeniem do przeciążenia.
 
@@ -150,7 +150,7 @@ A potem dziwić się, że ci sami ludzie pewnego dnia nie mają już czego dać.
 
 Może przyszłość będzie miała dla tego mniej romantyczne słowo.
 
-<p align=center>*</p>
+\*
 
 Może będzie też patrzeć z niedowierzaniem na naszą dostępność.
 
@@ -168,7 +168,7 @@ Dawniej luksusem było być w kontakcie.
 
 Być może luksusem przyszłości będzie możliwość zniknięcia bez konsekwencji.
 
-<p align=center>*</p>
+\*
 
 Są też rzeczy tak małe, że aż trudno nazwać je problemem.
 
@@ -196,7 +196,7 @@ Nie po deklaracjach.
 
 Po wysokości lady.
 
-<p align=center>*</p>
+\*
 
 Najbardziej podejrzane są normy, które wymagają od człowieka wdzięczności za coś podstawowego.
 
@@ -216,19 +216,19 @@ Staje się niebezpieczna, kiedy system oczekuje jej od człowieka za to, że nie
 
 Wtedy przyzwoitość zaczyna wyglądać jak bonus.
 
-<p align=center>*</p>
+\*
 
 Nie wiem, co dokładnie przyszłość uzna za naszą największą kompromitację.
 
 Być może coś, czego dziś jeszcze nie potrafimy zobaczyć.
 
-<br>To jest najbardziej niewygodna część tej myśli.
+To jest najbardziej niewygodna część tej myśli.
 
 Łatwo rozpoznawać ślepotę poprzednich pokoleń.
 
 Znacznie trudniej własną.
 
-<br>Śmiejemy się z dawnych poradników wychowania dzieci.
+Śmiejemy się z dawnych poradników wychowania dzieci.
 
 Z reklam papierosów polecanych przez lekarzy.
 
@@ -244,7 +244,7 @@ I również uważali się za ludzi rozsądnych.
 
 To powinno nas trochę przestraszyć.
 
-<p align=center>*</p>
+\*
 
 Dlatego coraz mniej interesuje mnie pytanie: „co przyniesie przyszłość?”
 
@@ -264,9 +264,9 @@ Może to, że odpoczynek wciąż traktujemy jak nagrodę, a nie funkcję organiz
 
 Może coś zupełnie innego.
 
-<p align=center>*</p>
+\*
 
-<br>Wyobrażam sobie tę scenę za trzydzieści lat.
+Wyobrażam sobie tę scenę za trzydzieści lat.
 
 Ktoś patrzy na zdjęcie.
 
