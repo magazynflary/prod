@@ -3,11 +3,17 @@ edition: "2"
 title: "Zwrot ludowy: sukcesy, porażki, szanse"
 date: 2026-12-20T08:15:00
 draft: false
+tags:
+  - historia
+  - klasa społeczna
+  - polska
+  - kultura popularna
 image: images/uploads/sukcesy-porazki-i-nadzieje-kryjace-sie-w-zwrocie-ludowym.png
 image_focus_banner: 50% 50%
 image_focus_card: 48% 50%
 image_credit: Katarzyna Brzozowska
 image_credit_author: katarzyna-brzozowska
+description: "Od „Ludowej historii Polski” po „Chłopki”, „Kosa” i „1670”: co zwrot ludowy zmienił w polskiej historiografii i kulturze, a co uprościł ponad miarę."
 noindex: false
 ---
 **W drugiej i trzeciej dekadzie XXI wieku w polskiej kulturze: publikacjach popularnonaukowych, serialach i filmach, mieliśmy do czynienia ze szczególnie silnym trendem objawiającym się zainteresowaniem tymi aspektami historii, które dotyczyły klasy ludowej. Warto przyjrzeć się bliżej jego pokłosiu.**
