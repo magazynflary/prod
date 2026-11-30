@@ -1,6 +1,9 @@
 {{ define "main" }}
 {{ $authorSlug := .File.ContentBaseName }}
-{{ $textArticles := where site.RegularPages ".Params.author" "intersect" (slice $authorSlug) }}
+{{/* author is a list of slugs or one slug as a string (see article-authors.html); intersect with RegularPages keeps their order. */ -}}
+{{ $byList := where site.RegularPages ".Params.author" "intersect" (slice $authorSlug) -}}
+{{ $byString := where site.RegularPages ".Params.author" $authorSlug -}}
+{{ $textArticles := intersect site.RegularPages (union $byList $byString) }}
 {{ $graphicsOnly := where site.RegularPages ".Params.image_credit_author" $authorSlug | complement $textArticles }}
 
 <header class="author-header">

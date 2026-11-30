@@ -1,6 +1,8 @@
-{{- /* Article authors as a list of {page, name}. Front matter: author = list of /autorzy/ slugs; page is nil for a slug without an author page. */ -}}
+{{- /* Article authors as a list of {page, name}. Front matter: author = list of /autorzy/ slugs, or one slug as a string (articles from before the list); page is nil for a slug without an author page. */ -}}
 {{- $authors := slice -}}
-{{- range .Params.author -}}
+{{- $slugs := .Params.author | default slice -}}
+{{- if not (reflect.IsSlice $slugs) }}{{ $slugs = slice $slugs }}{{ end -}}
+{{- range $slugs -}}
   {{- $authorPage := site.GetPage (printf "/autorzy/%s" .) -}}
   {{- $authorName := . -}}
   {{- with $authorPage }}{{ $authorName = .Params.name | default .Title }}{{ end -}}
