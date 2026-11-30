@@ -1,6 +1,6 @@
 ---
 edition: "2"
-author: piotr-domański
+author: [piotr-domański]
 title: Izabela.com.pl, czyli o czym marzy polska klasa średnia
 date: 2026-12-20T08:15:00
 draft: false
