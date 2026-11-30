@@ -3,7 +3,7 @@ edition: "2"
 author: [dominik-kacprowski]
 title: Biuro bez Microsoftu
 date: 2026-12-01T12:00:00
-draft: false
+draft: true
 tags:
   - suwerenność cyfrowa
   - otwarte oprogramowanie
