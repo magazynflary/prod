@@ -3,7 +3,7 @@ edition: "2"
 author: [bartosz-marcinkowski]
 title: Polski Podstawowy Pakiet Usług Cyfrowych
 date: 2026-12-01T12:00:00
-draft: false
+draft: true
 tags:
   - suwerenność cyfrowa
   - big tech
