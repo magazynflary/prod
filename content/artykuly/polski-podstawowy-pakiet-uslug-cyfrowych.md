@@ -7,12 +7,15 @@ draft: false
 tags:
   - suwerenność cyfrowa
   - big tech
+  - technologia
+  - polska
   - innowacje
 image: images/uploads/02_pakiet-cyfrowy.jpg
 image_focus_banner: 50% 50%
 image_focus_card: 56% 50%
 image_credit: Katarzyna Brzozowska
 image_credit_author: katarzyna-brzozowska
+description: Blik rzucił wyzwanie Visie i Mastercardowi. Czy tą samą drogą da się stworzyć polską alternatywę dla WhatsAppa i Facebooka? Esej o suwerenności cyfrowej.
 noindex: false
 ---
 **Blik odniósł wielki sukces. To realna alternatywa dla kart Mastercard i Visa, powstała dzięki współpracy polskich banków. Zastanówmy się, jak można stworzyć alternatywy dla dominujących rozwiązań zagranicznych platform technologicznych, inspirując się sukcesem rodzimego systemu płatności.**
