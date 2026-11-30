@@ -3,7 +3,7 @@ edition: "2"
 author: [maciej-dzieżyc]
 title: Czeka nas inna apokalipsa AI, niż myślimy
 date: 2026-12-01T12:00:00
-draft: false
+draft: true
 tags:
   - sztuczna inteligencja
   - gospodarka
