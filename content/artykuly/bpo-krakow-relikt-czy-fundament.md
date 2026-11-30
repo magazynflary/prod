@@ -5,12 +5,14 @@ title: "BPO Kraków: relikt czy fundament?"
 date: 2026-12-20T08:15:00
 draft: false
 tags:
-  - BPO
-  - Kraków
-  - outsoutcing
+  - kraków
+  - bpo
   - rynek pracy
+  - korporacje
+  - automatyzacja
 image_focus_banner: 50% 50%
 image_focus_card: 50% 50%
+description: Krakowski sektor BPO nie przeżywa załamania, ale zależy od zagranicznego kapitału i grozi mu automatyzacja. Miasto musi szykować się na gorszy scenariusz.
 noindex: false
 ---
 ***Artykuł pierwotnie ukazał się w piśmie „Zapędy” (z. 1, jesień 2026) związanym z krakowskim KDS.***
