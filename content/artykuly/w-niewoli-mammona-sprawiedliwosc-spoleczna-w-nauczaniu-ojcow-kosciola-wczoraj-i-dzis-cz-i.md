@@ -3,7 +3,7 @@ edition: "2"
 author: [jakub-barański]
 title: W niewoli Mammona. Sprawiedliwość społeczna w nauczaniu Ojców Kościoła
   wczoraj i dziś – cz. I
-date: 2026-12-20T08:16:00
+date: 2026-12-01T12:00:00
 draft: false
 tags:
   - sprawiedliwość
