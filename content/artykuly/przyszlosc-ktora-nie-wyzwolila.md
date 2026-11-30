@@ -3,7 +3,7 @@ edition: "2"
 author: [lati-majewska]
 title: Przyszłość, która nie wyzwoliła
 date: 2026-12-01T12:00:00
-draft: false
+draft: true
 tags:
   - wolność
   - praca
