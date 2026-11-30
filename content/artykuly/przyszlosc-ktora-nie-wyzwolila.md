@@ -1,6 +1,6 @@
 ---
 edition: "2"
-author: lati-majewska
+author: [lati-majewska]
 title: Przyszłość, która nie wyzwoliła
 date: 2026-12-12T08:15:00
 draft: false
