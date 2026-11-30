@@ -1,6 +1,6 @@
 ---
 edition: "0"
-author: hubert-norek
+author: [hubert-norek]
 title: Wspólnota utracona?
 date: 2026-05-19T19:18:00
 draft: false

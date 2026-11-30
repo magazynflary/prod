@@ -1,6 +1,6 @@
 ---
 edition: "0"
-author: oleksii-cheplianskyi
+author: [oleksii-cheplianskyi]
 title: Studenci w walce o sprawiedliwość i o przyszłość całego kraju
 date: 2026-05-13T06:29:00
 draft: false

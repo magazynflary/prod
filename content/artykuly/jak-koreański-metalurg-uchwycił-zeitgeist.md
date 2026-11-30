@@ -1,6 +1,6 @@
 ---
 edition: 2026-2
-author: arkadiusz-gąsiorek
+author: [arkadiusz-gąsiorek]
 title: Jak koreański metalurg uchwycił Zeitgeist?
 date: 2026-09-01T20:00:00
 draft: false

@@ -1,6 +1,6 @@
 ---
 edition: 2026-2
-author: oleksii-cheplianskyi
+author: [oleksii-cheplianskyi]
 title: Dylemat białoruskiego dyktatora
 date: 2026-08-02T18:29:00
 draft: false

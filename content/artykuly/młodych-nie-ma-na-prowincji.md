@@ -1,6 +1,6 @@
 ---
 edition: "0"
-author: angelika-frankowska
+author: [angelika-frankowska]
 title: Młodych nie ma na prowincji
 date: 2026-04-30T21:30:00
 draft: false

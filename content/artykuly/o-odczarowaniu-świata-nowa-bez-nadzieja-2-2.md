@@ -1,6 +1,6 @@
 ---
 edition: 2026-2
-author: jakub-barański
+author: [jakub-barański]
 title: "O odczarowaniu świata: Nowa (bez)nadzieja (2/2)"
 url: /o-odczarowaniu-swiata-2/
 date: 2026-09-01T20:00:00
