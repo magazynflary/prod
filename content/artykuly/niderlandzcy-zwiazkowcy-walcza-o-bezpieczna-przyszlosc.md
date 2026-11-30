@@ -1,7 +1,7 @@
 ---
 edition: "2"
 author: [dominik-chelinski, filip-kalinowski]
-title: "Niderlandzcy związkowcy walczą o bezpieczną przyszłość "
+title: "Niderlandzcy związkowcy walczą o bezpieczną przyszłość"
 date: 2026-12-01T12:00:00
 draft: false
 tags:
@@ -15,9 +15,8 @@ image_focus_card: 50% 50%
 description: Układy zbiorowe obejmują ok. 72% pracowników w Niderlandach i 12% w Polsce. O związkach zawodowych, których strajki zmusiły rząd do odwrotu od cięć.
 noindex: false
 ---
-# Niderlandzcy związkowcy walczą o bezpieczną przyszłość 
 
-**12 listopada 2026 roku ministrowie oraz najważniejsze osoby w liberalnej Partii Ludowej dla Demokracji (VVD) udzieliły dziesiątek wywiadów, w których wyrazili stanowczą dezaprobatę na temat świeżo przegłosowanego planu budżetowego na 2027 rok. Koalicjanci liberałów w rządzie mniejszościowym, po tygodniach negocjacyjnego impasu, postanowili porozumieć się z lewicowymi partiami PRO oraz Volt i załatać dziurę budżetową wyższym podatkiem od majątku, który właśnie przyjęła izba niższa parlamentu. Jeszcze trzy miesiące wcześniej wszystkie partie koalicyjne przekonane były, że sytuację budżetową uda się załatać cięciami w systemie zabezpieczeń społecznych. Na ich drodze stanęły związki zawodowe, które nie pozwoliły na zniszczenie bezpiecznej przyszłości dla pracowników.**
+**12 listopada 2026 roku ministrowie oraz najważniejsze osoby w liberalnej Partii Ludowej na rzecz Wolności i Demokracji (VVD) udzielili dziesiątek wywiadów, w których wyrazili stanowczą dezaprobatę na temat świeżo przegłosowanego planu budżetowego na 2027 rok. Koalicjanci liberałów w rządzie mniejszościowym, po tygodniach negocjacyjnego impasu, postanowili porozumieć się z lewicowymi partiami PRO oraz Volt i załatać dziurę budżetową wyższym podatkiem od majątku, który właśnie przyjęła izba niższa parlamentu. Jeszcze trzy miesiące wcześniej wszystkie partie koalicyjne przekonane były, że sytuację budżetową uda się załatać cięciami w systemie zabezpieczeń społecznych. Na ich drodze stanęły związki zawodowe, które nie pozwoliły na zniszczenie bezpiecznej przyszłości dla pracowników.**
 
 ## Cięcia socjalne w Holandii. Na celowniku emerytury, zasiłki i świadczenia
 
@@ -31,7 +30,7 @@ Podczas konferencji prasowej 2 października Rob Jetten, premier Holandii z rami
 
 ## Uzwiązkowienie w Niderlandach i nad Wisłą
 
-Wrześniowe akcje pokazują sprawczość niderlandzkich związków zawodowych oraz ich zdolność do mobilizacji i wywierania presji na rząd. W porównaniu z polskimi związkami zawodowymi niderlandzkie ugrupowania nie różnią się dramatycznie pod względem proporcji uzwiązkowienia: w Holandii około 14% pracujących jest członkami związków zawodowych, a w Polsce jest to około 9% (OECD, 2025). Znacznie większa różnica występuje w zasięgu układów zbiorowych, które obejmują około 72% pracowników w Holandii, a 12% pracowników w Polsce (OECD, 2025; Eurofund, 2024).
+Wrześniowe akcje pokazują sprawczość niderlandzkich związków zawodowych oraz ich zdolność do mobilizacji i wywierania presji na rząd. W porównaniu z polskimi związkami zawodowymi niderlandzkie ugrupowania nie różnią się dramatycznie pod względem proporcji uzwiązkowienia: w Holandii około 14% pracujących jest członkami związków zawodowych, a w Polsce jest to około 9% (OECD, 2025). Znacznie większa różnica występuje w zasięgu układów zbiorowych, które obejmują około 72% pracowników w Holandii, a 12% pracowników w Polsce (OECD, 2025; Eurofound, 2024).
 
 Sam zasięg układów zbiorowych nie jest oczywiście miarą siły negocjacyjnej związków zawodowych, lecz miernikiem ich wpływu na rynek pracy. Wskazuje on na stopień koordynacji międzyzakładowej oraz poziom, na którym odbywają się negocjacje. W Niderlandach wynegocjowane zbiorowo warunki zatrudnienia obejmują znacznie większą część pracowników, głównie tych, którzy nie posiadają legitymacji członkowskiej żadnego związku zawodowego. Struktura oraz poziom negocjacji są zupełnie inne, gdyż w Niderlandach skoordynowane związki zawodowe prowadzą negocjacje obejmujące całe sektory, podczas gdy w Polsce negocjacje zbiorowe koncentrują się głównie na pojedynczych zakładach pracy.
 
@@ -51,11 +50,11 @@ Nawet z ograniczonym stopniem uzwiązkowienia, poczucie solidarności w ramach j
 
 Powyższy tekst powstał w ramach współpracy z Klubem Debaty Społecznej Niderlandy. Chcemy, aby zagraniczne kluby naszej społeczności pomogły polskojęzycznej publice zrozumieć procesy i wydarzenia, które mają wpływ na codzienne życie ludzi w krajach, w których działamy. Mamy nadzieję, że zainspirują one publikę w Polsce i pokażą, że inne myślenie o społeczeństwie jest możliwe. Wrześniowe akcje związków zawodowych w Niderlandach to zajmujący temat, bo ich strajki odczuli na własnej skórze wszyscy mieszkańcy kraju, co ukazało, że akcje pracowników mogą mieć realny wpływ na debatę publiczną.
 
-#### Bibliografia
+## Bibliografia
 
 1. [Pierwszy strajk w transporcie publicznym 24 czerwca, FNV, 2026-05-20](https://www.fnv.nl/nieuwsbericht/sectornieuws/vervoer/2026/05/eerste-staking-ov-op-24-juni)
 2. [Wezwanie do strajku na kolei FNV: NS, ProRail oraz DB Cargo, FNV, 2026-09-09](https://www.fnv.nl/nieuwsbericht/sectornieuws/vervoer/2026/09/stakingsoproep-fnv-spoor-ns-prorail-en-db-cargo)
 3. [Stenogram konferencji prasowej po posiedzeniu rządu, portal rządowy, 2026-10-02](https://www.rijksoverheid.nl/documenten/2026/10/02/letterlijke-tekst-persconferentie-na-ministerraad-2-oktober-2026)
 4. Członkostwo w związkach zawodowych i organizacjach pracodawców oraz zasięg układów zbiorowych. Utrzymują pozycję, lecz słabną, OECD, 2025 <https://www.oecd.org/en/publications/membership-of-unions-and-employers-organisations-and-bargaining-coverage_fe47107c-en/full-report.html> 
-5. Rokowania zbiorowe w Polsce, oraz Rokowania zbiorowe w Holandii, Eurofund, 2024
+5. Rokowania zbiorowe w Polsce, oraz Rokowania zbiorowe w Holandii, Eurofound, 2024
    <https://www.eurofound.europa.eu/en/countries/poland/collective-bargaining> <https://www.eurofound.europa.eu/en/countries/netherlands/collective-bargaining>
