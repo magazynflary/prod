@@ -4,12 +4,17 @@ author: piotr-domański
 title: Izabela.com.pl, czyli o czym marzy polska klasa średnia
 date: 2026-12-20T08:15:00
 draft: false
+tags:
+  - kultura popularna
+  - klasa społeczna
+  - wolność
+  - polska
 image: images/uploads/02_izabela.jpg
 image_focus_banner: 50% 50%
 image_focus_card: 50% 50%
 image_credit: Katarzyna Brzozowska
 image_credit_author: katarzyna-brzozowska
-description: "\n"
+description: O czym marzy widownia Netflixa, gdy ogląda „Lalkę” Pawła Maślony? Esej krytyczny o emancypacji sprowadzonej do lifehacku i wolności liczonej w pieniądzach.
 noindex: false
 ---
 „Fantazmat jest podporą rzeczywistości.” – J. Lacan, *Seminarium XIV*
