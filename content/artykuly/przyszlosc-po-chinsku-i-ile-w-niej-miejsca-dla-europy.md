@@ -1,6 +1,6 @@
 ---
 edition: "2"
-author: alicja-bachulska
+author: [alicja-bachulska]
 title: Przyszłość po chińsku i ile w niej miejsca dla Europy
 date: 2026-12-12T08:15:00
 draft: false
