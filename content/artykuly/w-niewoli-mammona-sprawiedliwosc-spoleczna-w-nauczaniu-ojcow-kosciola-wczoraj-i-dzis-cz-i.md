@@ -6,11 +6,14 @@ title: W niewoli Mammona. Sprawiedliwość społeczna w nauczaniu Ojców Kościo
 date: 2026-12-20T08:16:00
 draft: false
 tags:
-  - nauka społeczna
-  - Kościół
   - sprawiedliwość
+  - kościół
+  - nauka społeczna
+  - wspólnota
+  - filozofia
 image_focus_banner: 50% 50%
 image_focus_card: 50% 50%
+description: Dlaczego ci, którzy mają wiele, nie mają dość? Część I eseju o własności w późnym Rzymie i o tym, co Ojcowie Kościoła mówili o bogactwie i dzieleniu się.
 noindex: false
 ---
 **Jak sprawić, by ci, którzy mają więcej, podzielili się z tymi, którym brakuje? Dlaczego Ci, którzy mają wiele, nie mają dość? Historia zna wiele sposobów radzenia sobie z tym. Zawsze okazuje się jednak, że„*z takimi ludźmi, jacy są, nie można przeskoczyć do nowego ustroju społecznego”* (Wojciechowski 2020, s. 38). Znacznie trudniejsze od tego, jak sprawić, by ludzie się dzielili, okazuje się bowiem, jak sprawić, by chcieli się dzielić. Nie dlatego, że zostali do tego tymczasowo zmuszeni ale – jak określała to średniowieczna mistyczka, Małgorzata Porete – „*nul pourquoy”,* bez dlaczego?**
