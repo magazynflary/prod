@@ -1,6 +1,6 @@
 ---
 edition: "0"
-author: bartosz-marcinkowski
+author: [bartosz-marcinkowski]
 title: Szary krajobraz IT
 date: 2026-04-30T21:30:00
 draft: false

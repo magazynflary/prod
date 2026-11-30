@@ -1,6 +1,6 @@
 ---
 edition: 2026-2
-author: bartosz-marcinkowski
+author: [bartosz-marcinkowski]
 title: "Punkty krytyczne gospodarki cyfrowej: Google"
 date: 2026-09-01T20:00:00
 draft: false

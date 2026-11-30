@@ -1,6 +1,6 @@
 ---
 edition: "0"
-author: jakub-bukowski
+author: [jakub-bukowski]
 title: Co czeka AI w niedalekiej przyszłości? Dwa scenariusze
 date: 2026-05-13T06:50:00
 draft: false

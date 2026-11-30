@@ -1,6 +1,6 @@
 ---
 edition: 2026-2
-author: arkadiusz-gąsiorek
+author: [arkadiusz-gąsiorek]
 title: Zapowiedź Nº 1 „Zagrożenia współczesności”
 date: 2026-08-27T17:10:00
 draft: false

@@ -1,6 +1,6 @@
 ---
 edition: 2026-2
-author: gabriela-palonek
+author: [gabriela-palonek]
 title: Korporacyjny model rozwoju
 date: 2026-09-01T20:00:00
 draft: false

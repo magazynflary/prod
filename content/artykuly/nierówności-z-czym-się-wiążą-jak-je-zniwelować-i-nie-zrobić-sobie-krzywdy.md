@@ -1,6 +1,6 @@
 ---
 edition: 2026-2
-author: dominik-kacprowski
+author: [dominik-kacprowski]
 title: "Nierówności: z czym się wiążą, jak je zniwelować i nie zrobić sobie krzywdy"
 date: 2026-09-01T20:00:00
 draft: false

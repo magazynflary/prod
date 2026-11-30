@@ -1,6 +1,6 @@
 ---
 edition: 2026-2
-author: redakcja
+author: [redakcja]
 title: "Nabór tekstów: „Zagrożenia współczesności”"
 url: ""
 date: 2026-06-07T14:53:00

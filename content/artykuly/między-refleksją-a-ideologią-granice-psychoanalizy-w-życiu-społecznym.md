@@ -1,6 +1,6 @@
 ---
 edition: "0"
-author: arkadiusz-gąsiorek
+author: [arkadiusz-gąsiorek]
 title: "Między refleksją a ideologią: granice psychoanalizy w życiu społecznym"
 date: 2026-04-30T21:30:00
 draft: false

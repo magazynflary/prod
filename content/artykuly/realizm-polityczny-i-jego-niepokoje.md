@@ -1,6 +1,6 @@
 ---
 edition: 2026-2
-author: piotr-domański
+author: [piotr-domański]
 title: Realizm polityczny i jego niepokoje
 date: 2026-09-01T20:00:00
 draft: false
