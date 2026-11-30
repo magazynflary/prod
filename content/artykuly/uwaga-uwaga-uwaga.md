@@ -5,13 +5,16 @@ date: 2026-12-20T08:15:00
 draft: false
 tags:
   - bezpieczeństwo
-  - przygotowanie
-  - alarm
+  - obrona cywilna
+  - wspólnota
+  - państwo
+  - polska
 image: images/uploads/02_uwaga-uwaga-uwaga-.jpg
 image_focus_banner: 50% 50%
 image_focus_card: 78% 50%
 image_credit: Katarzyna Brzozowska
 image_credit_author: katarzyna-brzozowska
+description: Co zrobić, gdy zawyją syreny, a do schronu jest za daleko? Analiza polskiej obrony cywilnej i tego, co obywatele i państwo powinni zrobić już teraz.
 noindex: false
 ---
 **Zagrożenie atakiem z powietrza. Znajdź bezpieczne miejsce. Stosuj się do poleceń służb. Oczekuj dalszych komunikatów – czyli Panie Premierze jak (prze)żyć?**
