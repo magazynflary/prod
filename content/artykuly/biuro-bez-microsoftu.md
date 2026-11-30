@@ -12,6 +12,7 @@ tags:
 image: images/uploads/02_biuro-bez-microsoftu.jpg
 image_focus_banner: 50% 50%
 image_focus_card: 50% 50%
+image_credit_author: katarzyna-brzozowska
 description: "Zależność od Microsoftu kosztuje: rosnące opłaty za licencje i podatność na naciski z USA. Czy praca biurowa bez Worda, Teamsa i Windowsa jest możliwa?"
 noindex: false
 ---
@@ -35,7 +36,7 @@ Otwieramy Outlooka. Czytamy, że w związku z komentarzem do zadania BBM-738 w J
 
 Jak wynika z przytoczonego raportu, na usługi cyfrowe wydajemy za granicą niebagatelne pieniądze. Koszty tej sytuacji nie ograniczają się jednak do finansów. Infrastruktura teleinformatyczna jest dla dzisiejszego świata równie krytyczna jak energetyczna. Bez niej nie zapłacimy kartą i nie zrobimy przelewu, o czym przekonali się chociażby użytkownicy rosyjskiego Yandeksu po ukraińskim ataku na centra danych w Rosji. Staną nasze firmy i urzędy. Oddanie kontroli nad danymi wrażliwymi wiąże się natomiast z tym, że mogą wpaść w ręce zewnętrznych aktorów i zostać wykorzystane przeciwko nam.
 
-Poleganie na zewnętrznych dostawcach usług cyfrowych wiąże się z zależnością i podatnością na naciski. Do czego zdolne są Stany Zjednoczone, pokazuje przykład sankcji zastosowanych wobec pracowników Międzynarodowego Trybunału Karnego. Zostali oni wpisani na amerykańską listę sankcyjną za ściganie Benjamina Netanjahu za zbrodnie wojenne, a także za śledztwa w sprawie działań amerykańskich żołnierzy m.in. w Afganistanie.
+Poleganie na zewnętrznych dostawcach usług cyfrowych wiąże się z zależnością i podatnością na naciski. Do czego zdolne są Stany Zjednoczone, pokazuje przykład [sankcji zastosowanych wobec pracowników Międzynarodowego Trybunału Karnego](https://pism.pl/publikacje/amerykanskie-sankcje-wobec-miedzynarodowego-trybunalu-karnego). Zostali oni wpisani na amerykańską listę sankcyjną za ściganie Benjamina Netanjahu za zbrodnie wojenne, a także za śledztwa w sprawie działań amerykańskich żołnierzy m.in. w Afganistanie.
 
 {{< pullquote >}}
 Dotknięci sankcjami z dnia na dzień stracili dostęp do płatności kartą i wszystkich innych usług obsługiwanych przez amerykańskie firmy. Zależność okazała się wrażliwością, którą Amerykanie wykorzystali.
@@ -43,7 +44,7 @@ Dotknięci sankcjami z dnia na dzień stracili dostęp do płatności kartą i w
 
 Zależność, która wydaje się niegroźna dla użytkownika indywidualnego, rozciągnięta na skalę organizacji albo państwa staje się niebezpieczna. Suwerenność w domenie cyfrowej powinna więc być istotnym przedmiotem debaty publicznej i czymś, obok czego kierownictwo kraju nie przechodzi obojętnie. Kiedy w miejsce trywialnych wiadomości, zdjęć z wycieczki i prywatnych dokumentów wstawimy dane wrażliwe, nawet coś tak zwyczajnego jak pakiet biurowy czy komunikator staje się infrastrukturą krytyczną.
 
-Przedmiotem dalszej analizy będą właśnie usługi i oprogramowanie używane w codziennej pracy biurowej, ale najpierw przybliżymy terminy związane z wolnym i otwartym oprogramowaniem, a następnie kryteria, według których poddam ocenie dostępne rozwiązania.
+Przedmiotem dalszej analizy będą właśnie usługi i oprogramowanie używane w codziennej pracy biurowej, ale najpierw przybliżę terminy związane z wolnym i otwartym oprogramowaniem, a następnie kryteria, według których poddam ocenie dostępne rozwiązania.
 
 ## Czym jest wolne oprogramowanie?
 
@@ -55,7 +56,7 @@ Microsoft oferuje swoim klientom różne pakiety. W ich skład wchodzą m.in.: p
 
 ## Bezpieczeństwo danych
 
-W organizacjach publicznych bezpieczeństwo danych powinno uwzględniać ochronę przed nieuprawnionym dostępem obcych państw. Samo przechowywanie danych w Europie nie gwarantuje ochrony przed ingerencją władz USA, jeżeli dostawca podlega amerykańskim obowiązkom ich udostępniania, co dobrze ilustruje wspomniane na początku przesłuchanie przedstawicieli Microsoftu przed francuskim Senatem. Jeden z nich, zapytany, czy firma może zagwarantować, że bez zgody Francji rząd USA nie otrzyma dostępu do danych znajdujących się na francuskich serwerach, odpowiedział: „Nie, tak jak już powiedziałem, nie mogę tego zagwarantować, ale jak dotąd do tego nie doszło”.
+W organizacjach publicznych bezpieczeństwo danych powinno uwzględniać ochronę przed nieuprawnionym dostępem obcych państw. Samo przechowywanie danych w Europie nie gwarantuje ochrony przed ingerencją władz USA, jeżeli dostawca podlega amerykańskim obowiązkom ich udostępniania, co dobrze ilustruje wspomniane na początku [przesłuchanie przedstawicieli Microsoftu przed francuskim Senatem](https://www.youtube.com/watch?v=_psdHMc16cM&t=1661). Jeden z nich, zapytany, czy firma może zagwarantować, że bez zgody Francji rząd USA nie otrzyma dostępu do danych znajdujących się na francuskich serwerach, odpowiedział: „Nie, tak jak już powiedziałem, nie mogę tego zagwarantować, ale jak dotąd do tego nie doszło”.
 
 Nie należy czekać, aż do przekazania danych rzeczywiście dojdzie. Jeśli kryterium jest ochrona przed dostępem obcych państw, możliwość prawnego wymuszenia na dostawcy przekazania powierzonych danych władzom USA wystarcza do odrzucenia takiego rozwiązania. Praktyka wygląda jednak inaczej. Wiele krajów, w tym Polska, [jest gotowych powierzyć swoje dane wrażliwe np. Palantirowi](https://www.gov.pl/web/obrona-narodowa/wojsko-polskie-siega-po-nowoczesne-i-sprawdzone-technologie-wykorzystujace-sztuczna-inteligencje), motywując to tym, że innych systemów zarządzania polem bitwy czy logistyką na poziomie Palantira zwyczajnie nie ma. Wynika z tego, że administracja publiczna jest gotowa na daleko idące ustępstwa w kwestiach bezpieczeństwa, jeśli dostaje za to usługę na wysokim poziomie. Tak samo postępują przedsiębiorstwa. Czym innym są jednak zastosowania militarne i inne o najwyższym stopniu technologicznego zaawansowania, a czym innym takie, dla których istnieją alternatywy – jak w przypadku narzędzi używanych w pracy biurowej.
 
@@ -105,7 +106,7 @@ Zmiana często wiąże się z etapem przejściowym, który pochłania dodatkowe 
 
 Z uwagi na potrzebę modernizacji narzędzi współpracy oraz wymogi RODO i NIS2 w 2024 roku austriackie Federalne Ministerstwo Ekonomii, Energii i Turystyki (BMWET) musiało poszukać rozwiązania, które jest w stanie spełnić wymogi co do kontroli nad danymi. Pracownicy mieli początkowo duże obawy co do tego, czy ich dotychczasowy tok pracy nie zostanie zaburzony. [Zdecydowano się sprawdzić, czy Nextcloud będzie w stanie obsłużyć dotychczasowe zadania.](https://nextcloud.com/customers/nextcloud-sovereign-collaboration-austrias-federal-ministry/) Od rozpoczęcia pilotażu do wdrożenia dla wszystkich 1200 pracowników minęły cztery miesiące. W trakcie pilotażu zintegrowano Nextclouda z częścią usług Microsoftu, żeby zachować możliwość korzystania z Outlooka czy uczestniczenia w zewnętrznych spotkaniach w Teamsie. Finalnie cała współpraca wewnątrz ministerstwa została przeniesiona do Nextclouda, a wspomniana integracja z dotychczasowymi narzędziami pozwoliła na stopniowe, bezproblemowe odejście od rozwiązań Microsoftu.
 
-Francja ma za sobą udane wdrożenia na znacznie większą skalę. Ministerstwo Transformacji Energetycznej wdrożyło Nextclouda dla 50 000 użytkowników. W metropolii paryskiej wdrożono Nextcloud dla 550 000 nauczycieli i uczniów.
+[Francja ma za sobą udane wdrożenia na znacznie większą skalę.](https://nextcloud.com/blog/digital-sovereignty-momentum-france/) Ministerstwo Transformacji Energetycznej wdrożyło Nextclouda dla 50 000 użytkowników. W metropolii paryskiej wdrożono Nextclouda dla 550 000 nauczycieli i uczniów.
 
 Nextclouda wdrożyliśmy też we „Flarach”. Zastąpił Google Workspace'a, Discorda i ClickUpa. Utrzymanie infrastruktury jest prawie bezobsługowe, bo aktualizacje i backupy są zautomatyzowane. Codzienna praca redakcyjna jest łatwiejsza: wszystko odbywa się w zintegrowanym środowisku, a jakość pakietu biurowego jest naprawdę wysoka.
 
@@ -119,7 +120,7 @@ W 2022 roku powstał Nextcloud Office Advisory Board z udziałem przedstawicieli
 
 ## Suwerenność cyfrowa w Polsce
 
-Suwerenność cyfrowa była jednym z głównych tematów tegorocznej edycji Kongresu Regeneracja! organizowanego przez Polską Sieć Ekonomii. [Na jednym z paneli można było usłyszeć o tym, że w czerwcu Ministerstwo Cyfryzacji](https://www.youtube.com/watch?v=b3vsI51pQmI) rozpoczęło konsultacje założeń konkursu na pilotażowe wdrożenie rozwiązań open source w administracji publicznej. Na tak wczesnym etapie trudno ocenić szanse powodzenia projektu, natomiast pojawiło się już przekrojowe badanie na temat oprogramowania wykorzystywanego w jednostkach administracji. Wynika z niego, że licencje na oprogramowanie są znacznym obciążeniem budżetów, a alternatywne rozwiązania open source są już stosowane w niektórych organizacjach i są wysoko oceniane. Skoro sytuacja sprzyja adaptacji wolnego oprogramowania, to należy śledzić, czy pilotaże zamienią się z czasem we wdrożenia i czy Polska – idąc śladem innych europejskich krajów – zaangażuje się bardziej w jego rozwój, czy pozostanie odbiorcą.
+Suwerenność cyfrowa była jednym z głównych tematów tegorocznej edycji Kongresu Regeneracja! organizowanego przez Polską Sieć Ekonomii. [Na jednym z paneli można było usłyszeć o tym, że w czerwcu Ministerstwo Cyfryzacji](https://www.youtube.com/watch?v=b3vsI51pQmI) [rozpoczęło konsultacje założeń konkursu na pilotażowe wdrożenie rozwiązań open source w administracji publicznej](https://www.gov.pl/web/cyfryzacja/rozpoczynamy-konsultacje-zalozen-konkursu-na-wdrozenie-open-source). Na tak wczesnym etapie trudno ocenić szanse powodzenia projektu, natomiast pojawiło się już przekrojowe [badanie na temat oprogramowania wykorzystywanego w jednostkach administracji](https://www.gov.pl/attachment/257ade16-d8d2-4f48-a4db-5309be07380a). Wynika z niego, że licencje na oprogramowanie są znacznym obciążeniem budżetów, a alternatywne rozwiązania open source są już stosowane w niektórych organizacjach i są wysoko oceniane. Skoro sytuacja sprzyja adaptacji wolnego oprogramowania, to należy śledzić, czy pilotaże zamienią się z czasem we wdrożenia i czy Polska – idąc śladem innych europejskich krajów – zaangażuje się bardziej w jego rozwój, czy pozostanie odbiorcą.
 
 ## Dokąd zmierzamy?
 
