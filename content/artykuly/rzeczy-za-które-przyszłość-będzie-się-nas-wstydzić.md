@@ -4,7 +4,7 @@ author:
   - justyna-majewska
 title: Rzeczy, za które przyszłość będzie się nas wstydzić
 date: 2026-12-01T12:00:00
-draft: true
+draft: false
 tags:
   - filozofia
   - praca
