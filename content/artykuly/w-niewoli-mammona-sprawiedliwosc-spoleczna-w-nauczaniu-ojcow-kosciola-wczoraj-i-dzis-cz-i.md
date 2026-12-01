@@ -24,7 +24,15 @@ noindex: false
 ---
 **Jak sprawić, by ci, którzy mają więcej, podzielili się z tymi, którym brakuje? Dlaczego ci, którzy mają wiele, nie mają dość? Historia zna wiele sposobów radzenia sobie z tym. Zawsze okazuje się jednak, że „*z takimi ludźmi, jacy są, nie można przeskoczyć do nowego ustroju społecznego”* (Wojciechowski 2020, s. 38). Znacznie trudniejsze od tego, jak sprawić, by ludzie się dzielili, okazuje się bowiem, jak sprawić, by chcieli się dzielić. Nie dlatego, że zostali do tego tymczasowo zmuszeni, ale – jak określała to średniowieczna mistyczka, Małgorzata Porete – „*nul pourquoy”,* bez dlaczego?**
 
-> Dowodził nimi Mammon, najpochylszy / Z duchów strąconych z Nieba, bo tam nawet, / Wzrok i myśl na dół zwracając, podziwiał / Więcej posadzkę niebieską ze złota, / Niż wszystko święte i boskie w wizyach / Błogosławionych. Z jego to podszeptu / Ludzie bezbożną ręką jęli szarpać / Wnętrzności matki ziemi, by ukryte / Skarby znajdować.
+> Dowodził nimi Mammon, najpochylszy\
+> Z duchów strąconych z Nieba, bo tam nawet,\
+> Wzrok i myśl na dół zwracając, podziwiał\
+> Więcej posadzkę niebieską ze złota,\
+> Niż wszystko święte i boskie w wizyach\
+> Błogosławionych. Z jego to podszeptu\
+> Ludzie bezbożną ręką jęli szarpać\
+> Wnętrzności matki ziemi, by ukryte\
+> Skarby znajdować.
 
 – *Raj utracony*, John Milton
 
