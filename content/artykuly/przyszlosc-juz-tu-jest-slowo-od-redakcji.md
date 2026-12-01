@@ -4,7 +4,7 @@ author:
   - joanna-pędzich-opioła
 title: Przyszłość już tu jest! – słowo od Redakcji
 date: 2026-12-01T12:00:00
-draft: true
+draft: false
 tags:
   - wstęp
   - wprowadzenie
