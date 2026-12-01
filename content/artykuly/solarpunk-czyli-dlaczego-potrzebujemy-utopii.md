@@ -1,5 +1,5 @@
 ---
-edition: "2"
+edition: 2-1
 author:
   - kamil-nowakowski
 title: Solarpunk, czyli dlaczego potrzebujemy utopii
@@ -10,8 +10,11 @@ tags:
   - filozofia
   - kapitalizm
   - sztuczna inteligencja
+image: images/uploads/02_solarpunk.png
 image_focus_banner: 50% 50%
-image_focus_card: 50% 50%
+image_focus_card: 0% 50%
+image_credit: "Nicolas Nova, Flickr, CC BY-NC 2.0, modyfikacja: Joanna Pędzich-Opioła"
+image_credit_url: ""
 description: >
   Przyszłość łącząca technologię, ekologię i wspólnotowość. Jak wyjść poza
   kapitalistyczną dystopię i budować świat, w którym warto żyć?
