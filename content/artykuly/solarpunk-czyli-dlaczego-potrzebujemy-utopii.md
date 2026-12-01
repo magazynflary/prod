@@ -1,6 +1,7 @@
 ---
 edition: "2"
-author: [kamil-nowakowski]
+author:
+  - kamil-nowakowski
 title: Solarpunk, czyli dlaczego potrzebujemy utopii
 date: 2026-12-01T12:00:00
 draft: true
@@ -28,7 +29,7 @@ Oto jest solarpunk.
 
 **Choć dużo sczezło, sporo pozostało,\
 I choć nie mamy tylu sił co dawniej,\
-By niebo wzruszyć i ziemię\***
+By niebo wzruszyć i ziemię***
 
 W ostatnich latach niejednokrotnie ukazywały się publikacje dotyczące problemów otaczającej nas rzeczywistości: ciągłego stresu, rozproszenia, polaryzacji, epidemii samotności, konfliktów społecznych i klasowych, zmian klimatycznych, a także zagrożeń wynikających z rozwoju sztucznej inteligencji.
 
@@ -94,6 +95,6 @@ Nawet jeśli nie każda ścieżka poprowadzi do błyskawicznego zysku.
 
 Pozwólmy swoim głowom odpocząć, myślom wędrować, pozwólmy sobie śnić o utopii. I działać. Bo jest tak, jak zapisał w 2015 roku antropolog David Graeber:
 
-***„Ostateczną, ukrytą prawdą o świecie jest to, że jest on czymś, co sami stwarzamy i co z równą łatwością moglibyśmy stworzyć zupełnie inaczej.”***
+> Ostateczną, ukrytą prawdą o świecie jest to, że jest on czymś, co sami stwarzamy i co z równą łatwością moglibyśmy stworzyć zupełnie inaczej.
 
 \* W tekście wykorzystane zostały fragmenty wiersza *Ulisses* autorstwa Alfreda Tennysona w tłumaczeniu Jerzego Pietrkiewicza oraz odniesienia do Manifestu solarpunku przetłumaczonego przez polską społeczność solarpunkową.
