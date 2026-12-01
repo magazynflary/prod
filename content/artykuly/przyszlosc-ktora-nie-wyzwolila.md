@@ -14,7 +14,8 @@ tags:
 image: images/uploads/02_majewska-lati.png
 image_focus_banner: 50% 50%
 image_focus_card: 61% 50%
-image_credit_url: Vladimir Agafonkin, Flickr, CC BY-NC 2.0, modyfikacja Joanna Pędzich-Opioła
+image_credit: Vladimir Agafonkin, Flickr, CC BY-NC 2.0, modyfikacja Joanna Pędzich-Opioła
+image_credit_url: ""
 description: Czy jest wolny ktoś, kto może głosować, ale nie ma wpływu na własny
   grafik? Esej o wolności jako braku dominacji – w pracy, w długu i pod okiem
   algorytmów.
