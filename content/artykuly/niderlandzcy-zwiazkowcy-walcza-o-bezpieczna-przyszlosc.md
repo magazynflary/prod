@@ -1,7 +1,9 @@
 ---
-edition: "2"
-author: [dominik-chelinski, filip-kalinowski]
-title: "Niderlandzcy związkowcy walczą o bezpieczną przyszłość"
+edition: 2-1
+author:
+  - dominik-chelinski
+  - filip-kalinowski
+title: Niderlandzcy związkowcy walczą o bezpieczną przyszłość
 date: 2026-12-01T12:00:00
 draft: true
 tags:
@@ -12,7 +14,9 @@ tags:
   - polska
 image_focus_banner: 50% 50%
 image_focus_card: 50% 50%
-description: Układy zbiorowe obejmują ok. 72% pracowników w Niderlandach i 12% w Polsce. O związkach zawodowych, których strajki zmusiły rząd do odwrotu od cięć.
+description: Układy zbiorowe obejmują ok. 72% pracowników w Niderlandach i 12% w
+  Polsce. O związkach zawodowych, których strajki zmusiły rząd do odwrotu od
+  cięć.
 noindex: false
 ---
 **12 listopada 2026 roku ministrowie oraz najważniejsze osoby w liberalnej Partii Ludowej na rzecz Wolności i Demokracji (VVD) udzielili dziesiątek wywiadów, w których wyrazili stanowczą dezaprobatę na temat świeżo przegłosowanego planu budżetowego na 2027 rok. Koalicjanci liberałów w rządzie mniejszościowym, po tygodniach negocjacyjnego impasu, postanowili porozumieć się z lewicowymi partiami PRO oraz Volt i załatać dziurę budżetową wyższym podatkiem od majątku, który właśnie przyjęła izba niższa parlamentu. Jeszcze trzy miesiące wcześniej wszystkie partie koalicyjne przekonane były, że sytuację budżetową uda się załatać cięciami w systemie zabezpieczeń społecznych. Na ich drodze stanęły związki zawodowe, które nie pozwoliły na zniszczenie bezpiecznej przyszłości dla pracowników.**
