@@ -1,21 +1,24 @@
 ---
-edition: "2"
-author: [aleksandra-sobkiewicz]
+edition: 2-1
+author:
+  - aleksandra-sobkiewicz
 title: UWAGA! UWAGA! UWAGA!
 date: 2026-12-01T12:00:00
-draft: true
+draft: false
 tags:
   - bezpieczeństwo
   - obrona cywilna
   - wspólnota
   - państwo
-  - polska
+  - Polska
 image: images/uploads/02_uwaga-uwaga-uwaga-.jpg
 image_focus_banner: 50% 50%
 image_focus_card: 78% 50%
 image_credit: Katarzyna Brzozowska
 image_credit_author: katarzyna-brzozowska
-description: Co zrobić, gdy zawyją syreny, a do schronu jest za daleko? Analiza polskiej obrony cywilnej i tego, co obywatele i państwo powinni zrobić już teraz.
+description: Co zrobić, gdy zawyją syreny, a do schronu jest za daleko? Analiza
+  polskiej obrony cywilnej i tego, co obywatele i państwo powinni zrobić już
+  teraz.
 noindex: false
 ---
 **Zagrożenie atakiem z powietrza. Znajdź bezpieczne miejsce. Stosuj się do poleceń służb. Oczekuj dalszych komunikatów – czyli Panie Premierze jak (prze)żyć?**
@@ -38,7 +41,7 @@ W momencie, w którym [ciągłym modulowanym dźwiękiem zawyją syreny alarmowe
 
 **1. W domu**
 
-Jeżeli w pobliżu nie ma schronu, do którego można łatwo się dostać, należy udać się do odpowiednio przygotowanego garażu podziemnego, piwnicy, tunelu lub przejścia podziemnego. Jeżeli te miejsca są zbyt daleko od nas, trzeba schować się **W CENTRALNYM POMIESZCZENIU WŁASNEGO MIESZKANIA LUB DOMU, STOSUJĄC ZASADĘ 2 ŚCIAN**: 2 solidne ściany powinny znajdować się pomiędzy nami a przestrzenią zewnętrzną. Musi to być pomieszczenie bez okien lub z jak najmniejszą powierzchnią przeszkleń (odłamki szkła są szczególnie niebezpieczne), położone z dala od ścian zewnętrznych, najlepiej na jak najniższej kondygnacji. Pozbawione kotła, piecyka gazowego, butli gazowych, dużych luster i ciężkich przedmiotów wiszących.
+Jeżeli w pobliżu nie ma schronu, do którego można łatwo się dostać, należy udać się do odpowiednio przygotowanego garażu podziemnego, piwnicy, tunelu lub przejścia podziemnego. Jeżeli te miejsca są zbyt daleko od nas, trzeba schować się **W CENTRALNYM POMIESZCZENIU WŁASNEGO MIESZKANIA LUB DOMU, STOSUJĄC ZASADĘ DWÓCH ŚCIAN**: dwie solidne ściany powinny znajdować się pomiędzy nami a przestrzenią zewnętrzną. Musi to być pomieszczenie bez okien lub z jak najmniejszą powierzchnią przeszkleń (odłamki szkła są szczególnie niebezpieczne), położone z dala od ścian zewnętrznych, najlepiej na jak najniższej kondygnacji. Pozbawione kotła, piecyka gazowego, butli gazowych, dużych luster i ciężkich przedmiotów wiszących.
 
 **2. W aucie**
 
@@ -81,11 +84,13 @@ Pisząc, tworząc film, trzeba pamiętać o tym, że odbiorca ma własną wiedz�
 W dzisiejszych czasach trzeba położyć kres festynozie i delikatnej sugestii, jaka zapanowała w przekazie do obywateli. Festyny, na których można przećwiczyć pierwszą pomoc i popatrzeć na nowe generatory prądu dla straży pożarnej, nie są oczywiście złe, ale nie mogą być jedyną formą grupowego działania w imię bezpieczeństwa narodowego. Jak wspomniano powyżej, podstawą bezpieczeństwa w sytuacji kryzysowej jest sprawne współdziałanie i komunikacja w gronie najbliższych.
 
 Co zatem należy zmienić w przeciągu 3 najbliższych miesięcy? Na pewno sposób komunikowania informacji do obywateli:
+
 1. promowanie informacji o dostępności Poradnika Bezpieczeństwa na mObywatelu;
 2. informowanie obywateli jasno o ich obowiązkach w czasie sytuacji kryzysowej – o tym, że to na nich spoczywa obowiązek ochrony najbliższego otoczenia;
 3. otwarty dialog o czekających nas zagrożeniach – jak wygląda codzienność w strefie objętej wojną w XXI wieku.
 
 ## Podsumowanie
+
 Sytuacja geopolityczna Polski zmusza do podniesionej gotowości. Ale jak mówił Władysław
 Bartoszewski „Nigdy nie wolno tracić nadziei, ponieważ jej utrata nie może pomóc w niczym”. Fakt życia w „ciekawych czasach” nie może wpłynąć negatywnie na mieszkańców Polski. Trzeba traktować ciągłe alarmy (które utrudniają życie na co dzień) jako próby na wypadek W. Dużym wyzwaniem będzie przekonanie ogółu społeczeństwa do zaufania państwowym procedurom bezpieczeństwa. Naród, w którego historycznym DNA tkwi opór i podejrzliwość wobec władzy centralnej, już teraz traktuje z coraz większą podejrzliwością komunikaty rządowe. Ale to nie musi wyglądać przecież w ten sposób. Sercem zarządzania kryzysowego jest lokalna wspólnota. Dlatego koniecznie pierwszym krokiem do przekonania się Polaków do zadbania o bezpieczeństwo powinno być otwarcie się na swoich sąsiadów i gminne samorządy. Osoby, które znają z widzenia i mijają się w lokalnym dyskoncie.
 
