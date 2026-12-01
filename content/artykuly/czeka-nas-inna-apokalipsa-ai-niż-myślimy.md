@@ -1,5 +1,5 @@
 ---
-edition: "2"
+edition: 2-1
 author:
   - maciej-dzieżyc
 title: Czeka nas inna apokalipsa AI, niż myślimy
