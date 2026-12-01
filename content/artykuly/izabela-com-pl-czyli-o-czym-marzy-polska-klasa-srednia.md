@@ -1,6 +1,7 @@
 ---
-edition: "2"
-author: [piotr-domański]
+edition: 2-1
+author:
+  - piotr-domański
 title: Izabela.com.pl, czyli o czym marzy polska klasa średnia
 date: 2026-12-01T12:00:00
 draft: true
@@ -14,7 +15,9 @@ image_focus_banner: 50% 50%
 image_focus_card: 50% 50%
 image_credit: Katarzyna Brzozowska
 image_credit_author: katarzyna-brzozowska
-description: O czym marzy widownia Netflixa, gdy ogląda „Lalkę” Pawła Maślony? Esej krytyczny o emancypacji sprowadzonej do lifehacku i wolności liczonej w pieniądzach.
+description: O czym marzy widownia Netflixa, gdy ogląda „Lalkę” Pawła Maślony?
+  Esej krytyczny o emancypacji sprowadzonej do lifehacku i wolności liczonej w
+  pieniądzach.
 noindex: false
 ---
 *Lalka* Pawła Maślony ma być opowieścią o wyzwalaniu się. Duet Maślona–Demirski badał już w *Kosie* kwestię emancypacji i snuł historię alternatywną, zestawiając los wyzwolonego amerykańskiego niewolnika z sytuacją polskich chłopów w przededniu insurekcji kościuszkowskiej. Czy serialowa *Lalka* to udane rozwinięcie myśli i nowa reinterpretacja historii, czy całkiem inny pomysł?
