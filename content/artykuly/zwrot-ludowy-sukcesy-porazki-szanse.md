@@ -4,7 +4,7 @@ author:
   - bartosz-dej
 title: "Zwrot ludowy: sukcesy, porażki, szanse"
 date: 2026-12-01T12:00:00
-draft: true
+draft: false
 tags:
   - historia
   - klasa społeczna
