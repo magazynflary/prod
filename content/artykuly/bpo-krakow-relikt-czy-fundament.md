@@ -20,7 +20,7 @@ description: Krakowski sektor BPO nie przeżywa załamania, ale zależy od
   gorszy scenariusz. Przedruk z pisma krakowskiego KDS-u „Zapędy”.
 noindex: false
 ---
-Bohater wielu artykułów z ostatnich miesięcy, sektor technologiczny, a więc w skrócie „BPO/SSC/IT” \[1], przyciąga uwagę mieszkańców miasta z powodu rzekomo zbierających się nad nim czarnych chmur. Obserwując na początku tego roku pewne medialne wzmożenie w tym temacie, można zadać sobie pytanie, czy te pojedyncze newsy dają nam podstawy do obaw.
+Bohater wielu artykułów z ostatnich miesięcy, sektor technologiczny, a więc w skrócie „BPO/SSC/IT” [^1], przyciąga uwagę mieszkańców miasta z powodu rzekomo zbierających się nad nim czarnych chmur. Obserwując na początku tego roku pewne medialne wzmożenie w tym temacie, można zadać sobie pytanie, czy te pojedyncze newsy dają nam podstawy do obaw.
 
 *Artykuł pierwotnie ukazał się w piśmie „Zapędy” (z. 1, jesień 2026) związanym z krakowskim KDS.*
 
@@ -62,4 +62,9 @@ Wreszcie – finansowanie lokalnego rozwoju. Aby zwiększyć udział polskiego 
 
 Reasumując, środowisko technologiczno-biznesowe, w którym przyszło nam funkcjonować, jest na tyle nieprzewidywalne, iż raczej trudno podjąć się oceny przyszłości, nawet tej stosunkowo nieodległej. Co nam więc pozostaje? Adaptacja i systematycznie budowana gotowość na scenariusz negatywny: dywersyfikacja i rozwój nowych gałęzi gospodarki (np. przemysł ciężki wokół istniejącego zaplecza huty Arcelor), budowa kompetencji w niszowych dziedzinach (np. wąska specjalizacja w dziedzinie dronów – przykłady DefendEye, Orbotix, Husarion, Skytrel) i pozyskiwanie finansowania dla startupów na ich dalszy rozwój. Czego na pewno nie wolno nam zrobić? Czekać, aż wirtualna ręka Leszka Balcerowicza wyreguluje nam rynek sama, a my jak w *Dniu świstaka* znowu obudzimy się z w pełni już widzialną ręką – tyle że w neoliberalnym urynale.
 
-\[1]: BPO – Business Process Outsourcing; SSC – Shared Services Center; IT – Information Technology; R&D – Research and Development.
+[^1]: 
+    BPO – Business Process Outsourcing  
+    SSC – Shared Services Center  
+    IT – Information Technology  
+    R&D – Research and Development  
+
