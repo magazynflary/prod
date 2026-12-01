@@ -1,9 +1,10 @@
 ---
 edition: "2"
-author: [dominik-kacprowski]
+author:
+  - dominik-kacprowski
 title: Biuro bez Microsoftu
 date: 2026-12-01T12:00:00
-draft: true
+draft: false
 tags:
   - suwerenność cyfrowa
   - otwarte oprogramowanie
@@ -13,7 +14,9 @@ image: images/uploads/02_biuro-bez-microsoftu.jpg
 image_focus_banner: 50% 50%
 image_focus_card: 50% 50%
 image_credit_author: katarzyna-brzozowska
-description: "Zależność od Microsoftu kosztuje: rosnące opłaty za licencje i podatność na naciski z USA. Czy praca biurowa bez Worda, Teamsa i Windowsa jest możliwa?"
+description: "Zależność od Microsoftu kosztuje: rosnące opłaty za licencje i
+  podatność na naciski z USA. Czy praca biurowa bez Worda, Teamsa i Windowsa
+  jest możliwa?"
 noindex: false
 ---
 **„Nie mogę tego zagwarantować” – tak przedstawiciel Microsoftu odpowiedział francuskim senatorom na pytanie, czy dane przechowywane na francuskich serwerach firmy są chronione przed dostępem amerykańskiego rządu. Mimo to produkty i usługi amerykańskich korporacji pozostają standardem w biurach i urzędach. Czy naprawdę jesteśmy na nie skazani?**
