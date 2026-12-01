@@ -4,7 +4,7 @@ author:
   - aleksandra-sobkiewicz
 title: UWAGA! UWAGA! UWAGA!
 date: 2026-12-01T12:00:00
-draft: true
+draft: false
 tags:
   - bezpieczeństwo
   - obrona cywilna
