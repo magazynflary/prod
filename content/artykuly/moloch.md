@@ -1,6 +1,7 @@
 ---
-edition: "2"
-author: [piotr-domański]
+edition: 2-1
+author:
+  - piotr-domański
 title: Moloch
 date: 2026-12-01T12:00:00
 draft: true
@@ -11,10 +12,11 @@ tags:
   - filozofia
 image: images/uploads/02_moloch.jpg
 image_focus_banner: 50% 50%
-image_focus_card: 40% 50%
+image_focus_card: 28% 50%
 image_credit: Katarzyna Brzozowska
 image_credit_author: katarzyna-brzozowska
-description: Skąd bierze się potęga państwa narodowego i co ją ogranicza? Esej o Lewiatanie Hobbesa, szwedzkim imperium, potopie i aniele historii Benjamina.
+description: Skąd bierze się potęga państwa narodowego i co ją ogranicza? Esej o
+  Lewiatanie Hobbesa, szwedzkim imperium, potopie i aniele historii Benjamina.
 noindex: false
 ---
 **Państwo narodowe, które w triumfalnym pochodzie globalizacji wydawało się powoli odchodzić na drugi plan wyobraźni politycznej, wraca w chwale. Dyskusje krążą wokół suwerenności, zdolności mobilizowania zasobów, projekcji siły. Przyjrzyjmy się źródłom potęgi państwa narodowego, a także ograniczeniom wpisanym w jego naturę. Może klucz do pytania o naszą przyszłość leży w przeszłości?**
