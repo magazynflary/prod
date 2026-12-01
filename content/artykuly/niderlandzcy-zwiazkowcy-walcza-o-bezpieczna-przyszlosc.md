@@ -8,10 +8,10 @@ date: 2026-12-01T12:00:00
 draft: true
 tags:
   - związki zawodowe
-  - niderlandy
+  - Niderlandy
   - protesty
   - praca
-  - polska
+  - Polska
 image_focus_banner: 50% 50%
 image_focus_card: 50% 50%
 description: Układy zbiorowe obejmują ok. 72% pracowników w Niderlandach i 12% w
