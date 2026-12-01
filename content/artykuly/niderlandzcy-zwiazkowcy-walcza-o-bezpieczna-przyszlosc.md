@@ -12,8 +12,13 @@ tags:
   - protesty
   - praca
   - Polska
+image: images/uploads/02_niderlandy.png
 image_focus_banner: 50% 50%
-image_focus_card: 50% 50%
+image_focus_card: 71% 50%
+image_credit: Joanna Pędzich-Opioła na podstawie fotografii Pom'a z serwisu
+  flickr, CC BY-SA 2.0
+image_credit_author: ""
+image_credit_url: ""
 description: Układy zbiorowe obejmują ok. 72% pracowników w Niderlandach i 12% w
   Polsce. O związkach zawodowych, których strajki zmusiły rząd do odwrotu od
   cięć.
