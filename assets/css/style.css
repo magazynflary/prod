@@ -351,7 +351,7 @@ a:hover {
 }
 
 @supports selector(:popover-open) {
-    @media (max-width: 639px) {
+    @media (width < 640px) {
         .header-inner {
             display: grid;
             grid-template-columns: auto 1fr auto auto;
@@ -928,7 +928,7 @@ main {
 }
 
 /* Mobile single-column: separate featured from rest with a red rule. */
-@media (max-width: 639px) {
+@media (width < 640px) {
     .articles-grid .post-card--featured {
         border-bottom: 4px solid var(--accent);
         padding-bottom: var(--space-6);
@@ -1383,7 +1383,7 @@ main {
     color: var(--text-soft);
 }
 
-@media (max-width: 768px) {
+@media (width < 769px) {
     .article {
         display: block;
     }
