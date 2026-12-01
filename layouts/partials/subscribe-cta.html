@@ -8,7 +8,7 @@
 */ -}}
 {{- with site.GetPage "/pages/subskrybuj" }}
 {{- $nl := site.Params.newsletter | default dict }}
-<aside class="subscribe-cta" aria-label="Subskrypcja">
+<aside class="subscribe-cta" aria-label="Śledź Flary">
     <p class="subscribe-cta__text">
         <strong>Nie przegap kolejnych tekstów.</strong>
         {{- if and $nl.url $nl.listuuid (site.GetPage "/pages/newsletter") }} Zapisz się na
@@ -17,6 +17,6 @@
         {{- end }} słuchaj w aplikacji podcastowej albo obserwuj nas w mediach
         społecznościowych.
     </p>
-    <a class="subscribe-cta__link" href="{{ .RelPermalink }}">Subskrybuj</a>
+    <a class="subscribe-cta__link" href="{{ .RelPermalink }}">Śledź</a>
 </aside>
 {{- end -}}

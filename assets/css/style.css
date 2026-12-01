@@ -298,8 +298,6 @@ a:hover {
     transition: opacity var(--transition);
 }
 
-/* Header items - menu links, "Menu", "Zamknij", "Subskrybuj", "Styl" -
-   light up the same way on hover and keyboard focus. */
 .site-nav a:hover,
 .site-nav a:focus-visible,
 .menu-toggle:hover,
