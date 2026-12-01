@@ -1,9 +1,10 @@
 ---
-edition: "2"
-author: [maciej-dzieżyc]
+edition: 2-1
+author:
+  - maciej-dzieżyc
 title: Czeka nas inna apokalipsa AI, niż myślimy
 date: 2026-12-01T12:00:00
-draft: true
+draft: false
 tags:
   - sztuczna inteligencja
   - gospodarka
@@ -12,9 +13,11 @@ tags:
   - technologia
 image: images/uploads/czeka-nas-inna-zagłada-ai-niż-myślimy.jpg
 image_focus_banner: 50% 50%
-image_focus_card: 50% 50%
+image_focus_card: 53% 50%
 image_credit_author: katarzyna-brzozowska
-description: Prawdziwa groźba AI to nie masowa utrata pracy, lecz bańka finansowa wokół nierentownej technologii, której ryzyko spada na całą gospodarkę.
+description: Prawdziwa groźba AI to nie masowa utrata pracy, lecz bańka
+  finansowa wokół nierentownej technologii, której ryzyko spada na całą
+  gospodarkę.
 noindex: false
 ---
 Polska przegrywa w wyścigu technologicznym o duże modele językowe. Wobec braku polskiego LLM-a Amerykanie wespół z Chińczykami zniszczą nasz rynek pracy generatywną sztuczną inteligencją. Kapitał z Polski zostanie wyprowadzony, a my zostaniemy sprowadzeni do ról pariasa i petenta w rozgrywce gigantów. Brzmi znajomo? Taki lub podobny obraz serwują nam technaganiacze. Ale czy oni na pewno wiedzą, o czym mówią? I czy czasami nie jest łatwiej mówić o apokalipsie, która nigdy nie nastanie, zamiast o tej, która naprawdę może się wydarzyć?
