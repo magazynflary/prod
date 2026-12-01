@@ -1,18 +1,21 @@
 ---
 edition: "2"
-author: [igor-wadowski]
+author:
+  - igor-wadowski
 title: "BPO Kraków: relikt czy fundament?"
 date: 2026-12-01T12:00:00
 draft: true
 tags:
-  - kraków
+  - K raków
   - bpo
   - rynek pracy
   - korporacje
   - automatyzacja
 image_focus_banner: 50% 50%
 image_focus_card: 50% 50%
-description: Krakowski sektor BPO nie przeżywa załamania, ale zależy od zagranicznego kapitału i grozi mu automatyzacja. Miasto musi szykować się na gorszy scenariusz.
+description: Krakowski sektor BPO nie przeżywa załamania, ale zależy od
+  zagranicznego kapitału i grozi mu automatyzacja. Miasto musi szykować się na
+  gorszy scenariusz.
 noindex: false
 ---
 Bohater wielu artykułów z ostatnich miesięcy, sektor technologiczny, a więc w skrócie „BPO/SSC/IT” \[1], przyciąga uwagę mieszkańców miasta z powodu rzekomo zbierających się nad nim czarnych chmur. Obserwując na początku tego roku pewne medialne wzmożenie w tym temacie, można zadać sobie pytanie, czy te pojedyncze newsy dają nam podstawy do obaw.
