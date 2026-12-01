@@ -12,8 +12,11 @@ tags:
   - nauka społeczna
   - wspólnota
   - filozofia
+image: images/uploads/02_mammon.png
 image_focus_banner: 50% 50%
-image_focus_card: 50% 50%
+image_focus_card: 54% 50%
+image_credit: Howard Duncan, „Opulence” („Bogactwo”) Flickr, CC BY 2.0
+image_credit_url: https://www.flickr.com/photos/h_duncan/52280069630/in/photostream/
 description: Dlaczego ci, którzy mają wiele, nie mają dość? Część I eseju o
   własności w późnym Rzymie i o tym, co Ojcowie Kościoła mówili o bogactwie i
   dzieleniu się.
