@@ -1,19 +1,22 @@
 ---
-edition: "2"
-author: [jakub-barański]
+edition: 2-1
+author:
+  - jakub-barański
 title: W niewoli Mammona. Sprawiedliwość społeczna w nauczaniu Ojców Kościoła
   wczoraj i dziś – cz. I
 date: 2026-12-01T12:00:00
 draft: true
 tags:
   - sprawiedliwość
-  - kościół
+  - Kościół
   - nauka społeczna
   - wspólnota
   - filozofia
 image_focus_banner: 50% 50%
 image_focus_card: 50% 50%
-description: Dlaczego ci, którzy mają wiele, nie mają dość? Część I eseju o własności w późnym Rzymie i o tym, co Ojcowie Kościoła mówili o bogactwie i dzieleniu się.
+description: Dlaczego ci, którzy mają wiele, nie mają dość? Część I eseju o
+  własności w późnym Rzymie i o tym, co Ojcowie Kościoła mówili o bogactwie i
+  dzieleniu się.
 noindex: false
 ---
 **Jak sprawić, by ci, którzy mają więcej, podzielili się z tymi, którym brakuje? Dlaczego ci, którzy mają wiele, nie mają dość? Historia zna wiele sposobów radzenia sobie z tym. Zawsze okazuje się jednak, że „*z takimi ludźmi, jacy są, nie można przeskoczyć do nowego ustroju społecznego”* (Wojciechowski 2020, s. 38). Znacznie trudniejsze od tego, jak sprawić, by ludzie się dzielili, okazuje się bowiem, jak sprawić, by chcieli się dzielić. Nie dlatego, że zostali do tego tymczasowo zmuszeni, ale – jak określała to średniowieczna mistyczka, Małgorzata Porete – „*nul pourquoy”,* bez dlaczego?**
