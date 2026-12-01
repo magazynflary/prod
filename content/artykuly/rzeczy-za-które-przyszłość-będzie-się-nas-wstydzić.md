@@ -1,21 +1,28 @@
 ---
-edition: "2"
-author: [justyna-majewska]
+edition: 2-1
+author:
+  - justyna-majewska
 title: Rzeczy, za które przyszłość będzie się nas wstydzić
 date: 2026-12-01T12:00:00
-draft: true
+draft: false
 tags:
   - filozofia
   - praca
   - kapitalizm
   - technologia
   - etyka
+  - proza poetycka
+image: images/uploads/02_rzeczy-za-ktore-przyszlosc-bedzie-sie-wstydzic.jpg
 image_focus_banner: 50% 50%
-image_focus_card: 50% 50%
+image_focus_card: 71% 50%
+image_credit: Katarzyna Brzozowska
+image_credit_author: katarzyna-brzozowska
 description: Nasza największa ślepota? O normalizacji społecznych absurdów,
-  kulturze pracy i świecie, który przestaliśmy kwestionować.
+  kulturze pracy i świecie, który przestaliśmy kwestionować. Tekst literacki.
 noindex: false
 ---
+
+
 Za trzydzieści lat ktoś spojrzy na zdjęcie z naszych czasów i nie zrozumie, dlaczego nikt nie protestował.
 
 Nie będzie to zdjęcie wojny ani katastrofy.
