@@ -12,8 +12,11 @@ tags:
   - nauka społeczna
   - wspólnota
   - filozofia
+image: images/uploads/02_smierc.png
 image_focus_banner: 50% 50%
 image_focus_card: 50% 50%
+image_credit: Howard Duncan, “Alive” („Żywy”), Flickr, CC BY 4.0
+image_credit_url: https://www.flickr.com/photos/h_duncan/54795146270/
 description: "Czy można ocalić siebie, odwracając się od innych? Część II eseju
   o Ojcach Kościoła: lęk przed śmiercią, secesja elit i nadzieja, która łączy
   ludzi."
