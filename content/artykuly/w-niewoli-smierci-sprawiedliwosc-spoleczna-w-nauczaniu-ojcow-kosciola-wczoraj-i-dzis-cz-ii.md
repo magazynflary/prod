@@ -1,19 +1,25 @@
 ---
-edition: "2"
-author: [jakub-barański]
+edition: 2-1
+author:
+  - jakub-barański
 title: W niewoli Śmierci. Sprawiedliwość społeczna w nauczaniu Ojców Kościoła
   wczoraj i dziś – cz. II
 date: 2026-12-01T12:00:00
-draft: true
+draft: false
 tags:
   - sprawiedliwość
-  - kościół
+  - Kościół
   - nauka społeczna
   - wspólnota
   - filozofia
+image: images/uploads/02_smierc.png
 image_focus_banner: 50% 50%
 image_focus_card: 50% 50%
-description: "Czy można ocalić siebie, odwracając się od innych? Część II eseju o Ojcach Kościoła: lęk przed śmiercią, secesja elit i nadzieja, która łączy ludzi."
+image_credit: Howard Duncan, “Alive” („Żywy”), Flickr, CC BY 4.0
+image_credit_url: https://www.flickr.com/photos/h_duncan/54795146270/
+description: "Czy można ocalić siebie, odwracając się od innych? Część II eseju
+  o Ojcach Kościoła: lęk przed śmiercią, secesja elit i nadzieja, która łączy
+  ludzi."
 noindex: false
 ---
 **„Ratuj się, kto może” – to hasło zdaje się coraz trafniej opisywać świat, w którym troska o bezpieczeństwo i przyszłość siebie usprawiedliwia wycofanie się ze wspólnoty. Czy jednak można naprawdę ocalić siebie, odwracając się od innych? Czy takie życie nie jest jedynie nieustannym odraczaniem umierania? Może – jak nauczali już w IV w. n.e. Ojcowie Kościoła – dopiero gotowość do utraty własnego życia na rzecz innych pozwala nam naprawdę żyć i kochać?**
