@@ -58,13 +58,13 @@ validate-ready:
 	@./scripts/validate-github-ready.sh
 
 backstop-ref:
-	npx backstop reference
+	npx -p backstopjs backstop reference
 
 backstop-test:
-	npx backstop test
+	npx -p backstopjs backstop test
 
 backstop-approve:
-	npx backstop approve
+	npx -p backstopjs backstop approve
 
 clean:
 	rm -rf public/ resources/ .hugo_build.lock
