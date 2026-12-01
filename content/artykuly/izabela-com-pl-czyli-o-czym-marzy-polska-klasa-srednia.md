@@ -9,7 +9,7 @@ tags:
   - kultura popularna
   - klasa społeczna
   - wolność
-  - polska
+  - Polska
 image: images/uploads/02_izabela.jpg
 image_focus_banner: 50% 50%
 image_focus_card: 50% 50%
