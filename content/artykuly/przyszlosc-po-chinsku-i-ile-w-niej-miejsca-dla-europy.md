@@ -4,7 +4,7 @@ author:
   - alicja-bachulska
 title: Przyszłość po chińsku i ile w niej miejsca dla Europy
 date: 2026-12-01T12:00:00
-draft: true
+draft: false
 tags:
   - chiny
   - polityka międzynarodowa
