@@ -1,5 +1,5 @@
 ---
-edition: "2"
+edition: 2-1
 author:
   - aleksandra-sobkiewicz
 title: UWAGA! UWAGA! UWAGA!
