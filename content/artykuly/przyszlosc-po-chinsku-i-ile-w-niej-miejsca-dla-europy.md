@@ -1,17 +1,21 @@
 ---
-edition: "2"
-author: [alicja-bachulska]
+edition: 2-1
+author:
+  - alicja-bachulska
 title: Przyszłość po chińsku i ile w niej miejsca dla Europy
 date: 2026-12-01T12:00:00
-draft: true
+draft: false
 tags:
   - chiny
   - polityka międzynarodowa
   - gospodarka
   - europa
   - technologia
-image_focus_banner: 50% 50%
-image_focus_card: 50% 50%
+image: images/uploads/02_przyszlosc-po-chinsku.png
+image_focus_banner: 36% 50%
+image_focus_card: 15% 50%
+image_credit: Katarzyna Brzozowska
+image_credit_author: katarzyna-brzozowska
 description: Deficyt handlowy UE z Chinami sięgnął w 2025 roku 425 mld euro. O
   drugim chińskim szoku, zagrożonych miejscach pracy w Polsce i przyszłości
   Europy.
