@@ -19,7 +19,7 @@ description: "Zależność od Microsoftu kosztuje: rosnące opłaty za licencje 
   jest możliwa?"
 noindex: false
 ---
-**„Nie mogę tego zagwarantować” – tak przedstawiciel Microsoftu odpowiedział francuskim senatorom na pytanie, czy dane przechowywane na francuskich serwerach firmy są chronione przed dostępem amerykańskiego rządu. Mimo to produkty i usługi amerykańskich korporacji pozostają standardem w biurach i urzędach. Czy naprawdę jesteśmy na nie skazani?**
+„Nie mogę tego zagwarantować” – tak przedstawiciel Microsoftu odpowiedział francuskim senatorom na pytanie, czy dane przechowywane na francuskich serwerach firmy są chronione przed dostępem amerykańskiego rządu. Mimo to produkty i usługi amerykańskich korporacji pozostają standardem w biurach i urzędach. Czy naprawdę jesteśmy na nie skazani?
 
 Ze względu na coraz większą wagę suwerenności cyfrowej, kontroli nad danymi czy wzrost kosztów, w ostatnich latach obserwuje się szybki rozwój otwartego oprogramowania przy niebagatelnym wsparciu europejskiego sektora publicznego. Dociera do nas coraz więcej informacji o kolejnych pilotażach i wdrożeniach w administracji. W jakim stopniu biura potrzebują zamkniętego oprogramowania, głównie od amerykańskich dostawców, a w jakim mogą zastąpić je otwartymi rozwiązaniami? Punktem wyjścia powinna być ocena możliwości realizacji zadań organizacji, a nie przyzwyczajenia do konkretnych narzędzi.
 
