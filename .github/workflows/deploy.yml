@@ -21,10 +21,6 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
-
 defaults:
   run:
     shell: bash
@@ -79,6 +75,19 @@ jobs:
   build:
     needs: check
     if: needs.check.outputs.build == 'true'
+    # Build and deploy in one job: one job per run in the "pages" queue.
+    # A queue keeps one pending job and cancels the older one. At the
+    # workflow level a skipped hourly run cancelled a pending push run; with
+    # build and deploy as separate jobs, a run's pending deploy cancelled the
+    # next run's pending build. Here a pending run gives way only to a newer
+    # building run, which builds a later master. A job skipped by "if" never
+    # enters the queue.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -170,13 +179,6 @@ jobs:
         with:
           path: ./public
 
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
