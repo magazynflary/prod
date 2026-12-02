@@ -22,7 +22,7 @@ description: "Czy można ocalić siebie, odwracając się od innych? Część II
   ludzi."
 noindex: false
 ---
-**„Ratuj się, kto może” – to hasło zdaje się coraz trafniej opisywać świat, w którym troska o bezpieczeństwo i przyszłość siebie usprawiedliwia wycofanie się ze wspólnoty. Czy jednak można naprawdę ocalić siebie, odwracając się od innych? Czy takie życie nie jest jedynie nieustannym odraczaniem umierania? Może – jak nauczali już w IV w. n.e. Ojcowie Kościoła – dopiero gotowość do utraty własnego życia na rzecz innych pozwala nam naprawdę żyć i kochać?**
+„Ratuj się, kto może” – to hasło zdaje się coraz trafniej opisywać świat, w którym troska o bezpieczeństwo i przyszłość siebie usprawiedliwia wycofanie się ze wspólnoty. Czy jednak można naprawdę ocalić siebie, odwracając się od innych? Czy takie życie nie jest jedynie nieustannym odraczaniem umierania? Może – jak nauczali już w IV w. n.e. Ojcowie Kościoła – dopiero gotowość do utraty własnego życia na rzecz innych pozwala nam naprawdę żyć i kochać?
 
 > Αν πεθάνεις πριν πεθάνεις, δεν θα πεθάνεις όταν πεθάνεις
 >
