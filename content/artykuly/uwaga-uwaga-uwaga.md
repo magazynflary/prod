@@ -21,7 +21,7 @@ description: Co zrobić, gdy zawyją syreny, a do schronu jest za daleko? Analiz
   teraz.
 noindex: false
 ---
-**Zagrożenie atakiem z powietrza. Znajdź bezpieczne miejsce. Stosuj się do poleceń służb. Oczekuj dalszych komunikatów – czyli Panie Premierze jak (prze)żyć?**
+Zagrożenie atakiem z powietrza. Znajdź bezpieczne miejsce. Stosuj się do poleceń służb. Oczekuj dalszych komunikatów – czyli Panie Premierze jak (prze)żyć?
 
 Od miesiąca Rosja ostrzeliwuje terytorium Ukrainy przy granicy z Polską. Województwa podkarpackie i lubelskie regularnie objęte są alarmami RCB, a cała Polska zastanawia się, co zrobić w wypadku otrzymania takiego SMS-a. Gdzie się ukryć? Czy w ogóle jest się gdzie ukryć? W poniższym artykule przeanalizuję polską relację z zarządzaniem kryzysowym. Postaram się odpowiedzieć na pytanie, jak wygląda nasz potencjał obrony cywilnej. Czy przypadkiem problem nie leży w braku schronień, a w braku sprawnej komunikacji medialnej do obywateli?
 
