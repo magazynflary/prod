@@ -333,6 +333,42 @@ a:hover {
     transform: scaleX(1);
 }
 
+@media (width < 380px) {
+    .header-inner {
+        display: grid;
+        grid-template-columns: auto repeat(3, 1fr);
+        row-gap: 0;
+        padding: var(--space-2) var(--space-4);
+    }
+
+    .site-logo {
+        grid-row: 1 / span 2;
+    }
+
+    .site-logo__img--emblem {
+        height: 4rem;
+        margin-block: 0;
+    }
+
+    .site-nav {
+        grid-column: 2 / -1;
+        grid-row: 1 / span 2;
+        display: grid;
+        grid-template-columns: subgrid;
+        grid-template-rows: subgrid;
+    }
+
+    .theme-toggle {
+        grid-column: -2;
+        grid-row: 2;
+    }
+
+    .nav-icon {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+}
+
 /* ============================================================
    MAIN CONTENT
    ============================================================ */
