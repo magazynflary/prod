@@ -286,6 +286,46 @@ a:hover {
     flex-shrink: 0;
 }
 
+/* No hamburger menu. All five sections stay visible in the header at every
+   width; below 540 px the F emblem replaces the logo, below 380 px the menu
+   wraps to two lines. Why visible navigation beats a menu button:
+   - Nielsen Norman Group, "Hamburger Menus and Hidden Navigation Hurt UX"
+     (2016): hidden content goes unused. On desktop, readers used hidden
+     navigation about half as often as visible navigation; on phones, about
+     a third less often. They found less content, took longer and rated the
+     tasks harder. In short, "out of sight, out of mind".
+   - Luke Wroblewski, "Obvious Always Wins" (2015): hiding key parts of an
+     app behind a menu control lowers use. Apps that moved sections from a
+     hamburger to visible tabs saw more sessions and users; apps that went
+     the other way saw fewer.
+   - Apple, "Designing Intuitive User Experiences" (WWDC 2014, Mike Stern):
+     navigation should show where you are and where else you can go. A
+     hamburger shows neither: only the button is on screen, not the menu.
+   - Jensen Harris, "The Why of the New UI" (2006): readers miss what they
+     cannot see. Most features Microsoft Office users asked for already
+     existed; they could not find them in the menus.
+   - Microsoft, results-oriented design (2005; a principle behind, e.g., the
+     Microsoft Office Ribbon): show the destination, not a control that
+     leads to it. The section names are the result; a menu button is one
+     step away from it.
+   - Jakob Nielsen, "10 Usability Heuristics for User Interface Design"
+     (1990, 1994), #6 "Recognition rather than recall": visible labels are
+     recognised; hidden ones must be remembered from an earlier visit.
+   - Don Norman, "The Design of Everyday Things" (1988, 2013): missing
+     affordance. Three lines give no signifier of what lies behind them, the
+     sections, how many or which. A "Menu" label only patches that.
+   - Paul Fitts, Fitts's law (1954): higher interaction cost. Every section
+     takes two aimed taps instead of one, plus one to close, the first on a
+     small corner target. A full-screen panel also covers the page and the
+     reader loses their place.
+   - Vi Bilägare, touchscreen versus buttons test (2022): at 110 km/h,
+     drivers of a 2005 Volvo V70 with physical buttons finished four common
+     tasks in 10 s; drivers of touchscreen cars took two and a half times
+     longer on average, up to 45 s.
+   - Euro NCAP, safety rating protocol (2026): indicators, wipers, hazard
+     lights, horn and the emergency call must have direct physical controls,
+     not entries in a touchscreen menu, or the car loses points. Frequent,
+     important controls belong in plain view. */
 .site-nav {
     display: flex;
     justify-content: space-evenly;
