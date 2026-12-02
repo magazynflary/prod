@@ -105,12 +105,13 @@ fi
 # Test 1: Strona główna
 test_http_status "Strona główna zwraca 200" "http://localhost:$PORT/" "200"
 test_http "Strona główna zawiera tytuł" "http://localhost:$PORT/" "Flary"
-test_http "Strona główna zawiera Najnowsze" "http://localhost:$PORT/" "Najnowsze"
+test_http "Strona główna zawiera siatkę" "http://localhost:$PORT/" "posts-grid"
 
-# Test 2: CSS
-test_http_status "CSS dostępny" "http://localhost:$PORT/css/style.css" "200"
-test_http "CSS zawiera font-family" "http://localhost:$PORT/css/style.css" "font-family"
-test_http "CSS zawiera max-width" "http://localhost:$PORT/css/style.css" "max-width"
+# Test 2: CSS (fingerprinted by Hugo Pipes, path read from the home page)
+CSS_URL="http://localhost:$PORT$(curl -s http://localhost:$PORT/ | grep -o '/css/style\.min\.[0-9a-f]*\.css' | head -1)"
+test_http_status "CSS dostępny" "$CSS_URL" "200"
+test_http "CSS zawiera font-family" "$CSS_URL" "font-family"
+test_http "CSS zawiera max-width" "$CSS_URL" "max-width"
 
 # Test 3: Strona z postami
 test_http_status "Lista postów zwraca 200" "http://localhost:$PORT/artykuly/" "200"
@@ -124,7 +125,7 @@ test_http "Artykuł zawiera treść" "http://localhost:$PORT/2026/03/20/reforma-
 # Test 5: Lista wydań
 test_http_status "Lista wydań zwraca 200" "http://localhost:$PORT/wydania/" "200"
 test_http "Lista wydań zawiera nagłówek" "http://localhost:$PORT/wydania/" "Wydania"
-test_http "Lista wydań zawiera siatkę" "http://localhost:$PORT/wydania/" "posts-grid"
+test_http "Lista wydań zawiera listę" "http://localhost:$PORT/wydania/" "editions-list"
 test_http "Lista wydań zawiera kartę wydania" "http://localhost:$PORT/wydania/" "post-card"
 
 # Test 6: Pojedyncze wydanie
@@ -136,13 +137,13 @@ test_http "Wydanie zawiera artykuł główny" "http://localhost:$PORT/wydania/20
 test_http "Strona ma DOCTYPE" "http://localhost:$PORT/" "<!DOCTYPE html>"
 test_http "Strona ma charset UTF-8" "http://localhost:$PORT/" "UTF-8"
 test_http "Strona ma viewport" "http://localhost:$PORT/" "viewport"
-test_http "Strona ma link do CSS" "http://localhost:$PORT/" "/css/style.css"
+test_http "Strona ma link do CSS" "http://localhost:$PORT/" "/css/style.min"
 
-# Test 8: Nawigacja
-test_http "Nawigacja zawiera link Start" "http://localhost:$PORT/" "href=\"http://localhost:$PORT/\""
-test_http "Nawigacja zawiera tekst Start w nav" "http://localhost:$PORT/" "<span>Start</span>"
-test_http "Nawigacja zawiera link Artykuły" "http://localhost:$PORT/" 'href="/artykuly/"'
+# Test 8: Nawigacja (Artykuły = home page, baseof.html)
+test_http "Nawigacja zawiera link do strony głównej" "http://localhost:$PORT/" "href=\"http://localhost:$PORT/\""
 test_http "Nawigacja zawiera tekst Artykuły w nav" "http://localhost:$PORT/" '<span>Artykuły</span>'
+test_http "Nawigacja zawiera link Wydania" "http://localhost:$PORT/" 'href="/wydania/"'
+test_http "Nawigacja zawiera tekst Wydania w nav" "http://localhost:$PORT/" '<span>Wydania</span>'
 
 # Test 9: Content type headers
 echo -n "Test: HTML ma prawidłowy Content-Type... "
@@ -156,7 +157,7 @@ else
 fi
 
 echo -n "Test: CSS ma prawidłowy Content-Type... "
-css_content_type=$(curl -s -I http://localhost:$PORT/css/style.css | grep -i "content-type" | grep -i "text/css")
+css_content_type=$(curl -s -I "$CSS_URL" | grep -i "content-type" | grep -i "text/css")
 if [ ! -z "$css_content_type" ]; then
     echo -e "${GREEN}PASS${NC}"
     ((PASSED++))
