@@ -36,7 +36,7 @@ hugo-build:
 purge-css:
 	npx purgecss --config purgecss.config.js
 
-test: test-phase1 test-server test-cms test-links
+test: test-phase1 test-server test-cms test-links test-production
 
 test-phase1:
 	@./tests/test-phase1.sh

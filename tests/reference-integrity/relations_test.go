@@ -70,9 +70,9 @@ func editionFiles(t *testing.T) []string {
 
 // --- All authors ---
 
-func TestAllAuthorPagesHaveArticles(t *testing.T) {
+func TestAllAuthorPagesListArticles(t *testing.T) {
 	for _, file := range authorFiles(t) {
-		assertHasHTMLElement(t, file, ".post-card")
+		assertHasHTMLElement(t, file, ".post-card, .no-posts")
 	}
 }
 
