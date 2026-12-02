@@ -36,7 +36,7 @@ hugo-build:
 purge-css:
 	npx purgecss --config purgecss.config.js
 
-test: test-phase1 test-server test-cms test-links test-production
+test: test-phase1 test-server test-cms test-links test-production backstop-test
 
 test-phase1:
 	@./tests/test-phase1.sh
@@ -57,10 +57,15 @@ test-production:
 validate-ready:
 	@./scripts/validate-github-ready.sh
 
+# make hugo in the background for the run; pkill: make does not pass the kill on to hugo.
 backstop-ref:
+	@$(MAKE) hugo > /tmp/hugo-backstop.log 2>&1 & trap 'pkill -P $$!' EXIT; \
+	until curl -so /dev/null http://localhost:1313/; do kill -0 $$! || exit 1; sleep 0.5; done; \
 	npx -p backstopjs backstop reference
 
 backstop-test:
+	@$(MAKE) hugo > /tmp/hugo-backstop.log 2>&1 & trap 'pkill -P $$!' EXIT; \
+	until curl -so /dev/null http://localhost:1313/; do kill -0 $$! || exit 1; sleep 0.5; done; \
 	npx -p backstopjs backstop test
 
 backstop-approve:
