@@ -1,0 +1,20 @@
+{{- /* APA reference list from front matter `sources`; mirrors formatAPA in static/admin/index.html. */ -}}
+{{- with .Page.Params.sources }}
+<section class="bibliography">
+    {{- range sort . "author" }}
+    <p class="bib-entry">
+        {{- .author }} ({{ .year }}). {{ .title }}.
+        {{- if eq .type "article" }}
+            {{- with .journal }} {{ . }}{{ end }}
+            {{- with .volume }}, {{ . }}{{ end }}
+            {{- with .issue }}({{ . }}){{ end }}
+            {{- with .pages }}, {{ . }}{{ end }}.
+        {{- else if eq .type "web" }}
+            {{- with .site }} {{ . }}.{{ end }}
+            {{- with .url }} <a href="{{ . }}">{{ . }}</a>{{ end }}
+        {{- else }} {{ .publisher }}.
+        {{- end -}}
+    </p>
+    {{- end }}
+</section>
+{{- end }}
