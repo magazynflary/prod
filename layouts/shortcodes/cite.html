@@ -1,0 +1,8 @@
+{{- /* APA in-text citation (author, year) for a front matter `sources` key; unknown key shown as (key), like the CMS preview. */ -}}
+{{- $key := .Get 0 -}}
+{{- range first 1 (where (.Page.Params.sources | default slice) "key" $key) -}}
+<span class="cite">({{ .author }}, {{ .year }})</span>
+{{- else -}}
+{{- warnf "cite: unknown source key %q in %s" $key $.Page.File.Path -}}
+<span class="cite">({{ $key }})</span>
+{{- end -}}
