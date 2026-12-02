@@ -60,9 +60,12 @@ Powyższy tekst powstał w ramach współpracy z Klubem Debaty Społecznej Nider
 
 ## Bibliografia
 
-1. [Pierwszy strajk w transporcie publicznym 24 czerwca, FNV, 2026-05-20](https://www.fnv.nl/nieuwsbericht/sectornieuws/vervoer/2026/05/eerste-staking-ov-op-24-juni)
-2. [Wezwanie do strajku na kolei FNV: NS, ProRail oraz DB Cargo, FNV, 2026-09-09](https://www.fnv.nl/nieuwsbericht/sectornieuws/vervoer/2026/09/stakingsoproep-fnv-spoor-ns-prorail-en-db-cargo)
-3. [Stenogram konferencji prasowej po posiedzeniu rządu, portal rządowy, 2026-10-02](https://www.rijksoverheid.nl/documenten/2026/10/02/letterlijke-tekst-persconferentie-na-ministerraad-2-oktober-2026)
-4. Członkostwo w związkach zawodowych i organizacjach pracodawców oraz zasięg układów zbiorowych. Utrzymują pozycję, lecz słabną, OECD, 2025 <https://www.oecd.org/en/publications/membership-of-unions-and-employers-organisations-and-bargaining-coverage_fe47107c-en/full-report.html>
-5. Rokowania zbiorowe w Polsce, oraz Rokowania zbiorowe w Holandii, Eurofound, 2024
-   <https://www.eurofound.europa.eu/en/countries/poland/collective-bargaining> <https://www.eurofound.europa.eu/en/countries/netherlands/collective-bargaining>
+[Pierwszy strajk w transporcie publicznym 24 czerwca, FNV, 2026-05-20](https://www.fnv.nl/nieuwsbericht/sectornieuws/vervoer/2026/05/eerste-staking-ov-op-24-juni)
+
+[Wezwanie do strajku na kolei FNV: NS, ProRail oraz DB Cargo, FNV, 2026-09-09](https://www.fnv.nl/nieuwsbericht/sectornieuws/vervoer/2026/09/stakingsoproep-fnv-spoor-ns-prorail-en-db-cargo)
+
+[Stenogram konferencji prasowej po posiedzeniu rządu, portal rządowy, 2026-10-02](https://www.rijksoverheid.nl/documenten/2026/10/02/letterlijke-tekst-persconferentie-na-ministerraad-2-oktober-2026)
+
+Członkostwo w związkach zawodowych i organizacjach pracodawców oraz zasięg układów zbiorowych. Utrzymują pozycję, lecz słabną, OECD, 2025 <https://www.oecd.org/en/publications/membership-of-unions-and-employers-organisations-and-bargaining-coverage_fe47107c-en/full-report.html>
+
+Rokowania zbiorowe w Polsce, oraz Rokowania zbiorowe w Holandii, Eurofound, 2024 <https://www.eurofound.europa.eu/en/countries/poland/collective-bargaining> <https://www.eurofound.europa.eu/en/countries/netherlands/collective-bargaining>

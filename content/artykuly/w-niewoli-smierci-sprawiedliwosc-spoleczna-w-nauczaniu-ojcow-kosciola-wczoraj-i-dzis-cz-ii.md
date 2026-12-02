@@ -124,22 +124,40 @@ Jeśli jesteśmy jednak w stanie choć na chwilę zaufać, że śmierć została
 
 ## Bibliografia
 
-1. Bazyli Wielki, św. (2009). *On Social Justice*, St. Vladimir’s Seminary Press, tłum. Schroeder, C. P.
-2. Berry, W. (2004). *Hannah Coulter: A Novel*. Shoemaker & Hoard: „*And so, you have a life that you are living only now, now and now and now, gone before you can speak of it, and you must be thankful for living day by day, moment by moment, in this presence*”.
-3. *Biblia Tysiąclecia. Pismo Święte Starego i Nowego Testamentu* (2003). Pallottinum.
-4. Bierdiajew, N. (1949). *The Divine and the Human*. Geoffrey Bles: „*My beloved cat is dead. Some will say that this is not tragic in the least, because an animal has no personhood. For me, having endured a deep grief, this argument holds no weight \[…] An animal, in which are revealed grand qualities of beauty, intellect, tenderness and charm, has a notable individuality, unique and unrepeatable in its kind. \[…] What is most important is that my great love for my cat demands, like any other love, immortality and eternity for its object. I cannot conceive of the Kingdom of God without my cat Muri. \[…] I will go further. Even the death of a tree which I loved and which I beheld could be tragic for me, and any spiritual potential that I have may be directed towards even that tree’s resurrection.”*
-5. Efrem Syryjczyk, św. (1898). *Homily on our Lord*, \[w:] Schaff, P. i Wace, H., *Nicene and Post-Nicene Fathers, Second Series* (Vol. 13). Christian Literature Publishing Co., dostęp: <https://www.newadvent.org/fathers/3706.htm>
-6. Fallada, H. (1994), *Jeder stirbt für sich allein*. Aufbau-Verlagsgruppe GmbH
-7. Han, B.-C. (2025). *Duch nadziei i inne eseje.* Wydawnictwo Krytyki Politycznej
-8. Hart, D. B. (2019). *That All Shall Be Saved. Heaven, Hell, and Universal Salvation.* Yale University Press
-9. Hart, D. B. (2022). *Tradition and Apocalypse: An Essay on the Future of Christian Belief.* Baker Academic
-10. Homer. (1992). *Odyseja.* Wolne Lektury, dostęp: <https://wolnelektury.pl/media/book/pdf/homer-odyseja.pdf>
-11. Kasjan, J. św. (1894), *Institutes, Book VII* \[w:] Schaff, P. i Wace, H., *Nicene and Post-Nicene Fathers, Second Series* (Vol. 11). Christian Literature Publishing Co., dostęp: <https://www.newadvent.org/fathers/350707.htm>
-12. Klemens Aleksandryjski, św. (1885), *Exhortation to the Heathen* \[w:] Roberts, A., Donaldson, J. i Coxe, A. C. (red.), *Ante-Nicene Fathers (Vol. 2)*, tłum. W. Wilson. Christian Literature Publishing Co., dostęp: <https://www.newadvent.org/fathers/020811.htm>
-13. Lechoń, J. (1924). *Srebrne i czarne*. Towarzystwo Wydawnicze „Ignis” (E. Wende i Ska): „*Pytasz, co w moim życiu z wszystkich rzecz główną, Powiem ci: śmierć i miłość – obydwie zarówno. Jednej oczu się czarnych, drugiej – modrych boję. Te dwie są me miłości i dwie śmierci moje. \[…] I jedno wiemy tylko. I nic się nie zmienia. Śmierć chroni od miłości, a miłość od śmierci*.” dostęp: <https://poezja.org/wz/Jan_Lechon/4762/Pytasz_co_w_moim_zyciu>
-14. Marcel, G. (1984)*. Homo viator. Wstęp do metafizyki nadziei*. Instytut Wydawniczy PAX
-15. Rand, A. (2007). *Atlas zbuntowany*. Zysk i S-ka
-16. Thiel, P. (2009). *The education of a libertarian*. Cato Unbound, dostęp: <https://www.cato-unbound.org/2009/04/13/peter-thiel/education-libertarian/>
-17. Troparion *paschalny*. (II w. n.e.): „*Dzień Zmartwychwstania! Rozpromieńmy się radością tego święta i obejmijmy się wzajemnie. Powiedzmy: „Bracia!” także tym, którzy nas nienawidzą. Przebaczmy wszystko dla Zmartwychwstania i tak zawołajmy: «Chrystus powstał z martwych, śmiercią podeptał śmierć i tym będącym w grobach, życie darował!»*”, wykonanie: [https://youtu.be/faTIyea4i1k](https://youtu.be/faTIyea4i1k)
-18. Weil, S. (1952). *The Need for Roots. Prelude to a declaration of duties towards mankind*, Routledge & Kegan Paul Ltd.: „Finally, a consciousness of the various obligations always proceeds from a desire for good which is unique, unchanging and identical with itself for every man, from the cradle to the grave. This desire, perpetually stirring in the depths of our being, makes it impossible for us ever to resign ourselves to situations in which obligations are incompatible with one another.”
-19. Weil, S. (1991). *Wybór pism*, Wydawnictwo Znak
+**Bazyli Wielki, św.** (2009). *On Social Justice*, St. Vladimir’s Seminary Press, tłum. Schroeder, C. P.
+
+**Berry, W.** (2004). *Hannah Coulter: A Novel*. Shoemaker & Hoard: „*And so, you have a life that you are living only now, now and now and now, gone before you can speak of it, and you must be thankful for living day by day, moment by moment, in this presence*”.
+
+*Biblia Tysiąclecia. Pismo Święte Starego i Nowego Testamentu* (2003). Pallottinum.
+
+**Bierdiajew, N.** (1949). *The Divine and the Human*. Geoffrey Bles: „*My beloved cat is dead. Some will say that this is not tragic in the least, because an animal has no personhood. For me, having endured a deep grief, this argument holds no weight \[…] An animal, in which are revealed grand qualities of beauty, intellect, tenderness and charm, has a notable individuality, unique and unrepeatable in its kind. \[…] What is most important is that my great love for my cat demands, like any other love, immortality and eternity for its object. I cannot conceive of the Kingdom of God without my cat Muri. \[…] I will go further. Even the death of a tree which I loved and which I beheld could be tragic for me, and any spiritual potential that I have may be directed towards even that tree’s resurrection.”*
+
+**Efrem Syryjczyk, św.** (1898). *Homily on our Lord*, \[w:] Schaff, P. i Wace, H., *Nicene and Post-Nicene Fathers, Second Series* (Vol. 13). Christian Literature Publishing Co., dostęp: <https://www.newadvent.org/fathers/3706.htm>
+
+**Fallada, H.** (1994), *Jeder stirbt für sich allein*. Aufbau-Verlagsgruppe GmbH
+
+**Han, B.-C.** (2025). *Duch nadziei i inne eseje.* Wydawnictwo Krytyki Politycznej
+
+**Hart, D. B.** (2019). *That All Shall Be Saved. Heaven, Hell, and Universal Salvation.* Yale University Press
+
+**Hart, D. B.** (2022). *Tradition and Apocalypse: An Essay on the Future of Christian Belief.* Baker Academic
+
+**Homer.** (1992). *Odyseja.* Wolne Lektury, dostęp: <https://wolnelektury.pl/media/book/pdf/homer-odyseja.pdf>
+
+**Kasjan, J. św.** (1894), *Institutes, Book VII* \[w:] Schaff, P. i Wace, H., *Nicene and Post-Nicene Fathers, Second Series* (Vol. 11). Christian Literature Publishing Co., dostęp: <https://www.newadvent.org/fathers/350707.htm>
+
+**Klemens Aleksandryjski, św.** (1885), *Exhortation to the Heathen* \[w:] Roberts, A., Donaldson, J. i Coxe, A. C. (red.), *Ante-Nicene Fathers (Vol. 2)*, tłum. W. Wilson. Christian Literature Publishing Co., dostęp: <https://www.newadvent.org/fathers/020811.htm>
+
+**Lechoń, J.** (1924). *Srebrne i czarne*. Towarzystwo Wydawnicze „Ignis” (E. Wende i Ska): „*Pytasz, co w moim życiu z wszystkich rzecz główną, Powiem ci: śmierć i miłość – obydwie zarówno. Jednej oczu się czarnych, drugiej – modrych boję. Te dwie są me miłości i dwie śmierci moje. \[…] I jedno wiemy tylko. I nic się nie zmienia. Śmierć chroni od miłości, a miłość od śmierci*.” dostęp: <https://poezja.org/wz/Jan_Lechon/4762/Pytasz_co_w_moim_zyciu>
+
+**Marcel, G.** (1984)*. Homo viator. Wstęp do metafizyki nadziei*. Instytut Wydawniczy PAX
+
+**Rand, A.** (2007). *Atlas zbuntowany*. Zysk i S-ka
+
+**Thiel, P.** (2009). *The education of a libertarian*. Cato Unbound, dostęp: <https://www.cato-unbound.org/2009/04/13/peter-thiel/education-libertarian/>
+
+Troparion *paschalny*. (II w. n.e.): „*Dzień Zmartwychwstania! Rozpromieńmy się radością tego święta i obejmijmy się wzajemnie. Powiedzmy: „Bracia!” także tym, którzy nas nienawidzą. Przebaczmy wszystko dla Zmartwychwstania i tak zawołajmy: «Chrystus powstał z martwych, śmiercią podeptał śmierć i tym będącym w grobach, życie darował!»*”, wykonanie: [https://youtu.be/faTIyea4i1k](https://youtu.be/faTIyea4i1k)
+
+**Weil, S.** (1952). *The Need for Roots. Prelude to a declaration of duties towards mankind*, Routledge & Kegan Paul Ltd.: „Finally, a consciousness of the various obligations always proceeds from a desire for good which is unique, unchanging and identical with itself for every man, from the cradle to the grave. This desire, perpetually stirring in the depths of our being, makes it impossible for us ever to resign ourselves to situations in which obligations are incompatible with one another.”
+
+**Weil, S.** (1991). *Wybór pism*, Wydawnictwo Znak

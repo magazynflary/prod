@@ -124,12 +124,20 @@ W tym celu człowiek musi jednak najpierw zmierzyć się ze swoim najbardziej fu
 
 ## Bibliografia
 
-1. Atanazy Aleksandryjski, św. (2017). *Żywot św. Antoniego Wielkiego*, Wydawnictwo Benedyktynów.
-2. Avila, Charles (1983). *Ownership: Early Christian Teaching*, Wipf and Stock Publishers
-3. Bazyli Wielki, św. (2009). *On Social Justice*, St. Vladimir’s Seminary Press, tłum. Schroeder, P. C.
-4. *Biblia Tysiąclecia. Pismo Święte Starego i Nowego Testamentu* (2003). Pallottinum.
-5. Gajusz. (b.d.). *Instytucje* tłum. Piotr Hoffman dostęp: <http://biblioteka.kijowski.pl/antyk%20rzymski/06.%20gajus%20-%20instytucje.pdf>
-6. Klemens Aleksandryjski, św. (1885) *Who is the Rich Man That Shall Be Saved?* \[w:] Roberts, A., Donaldson, J., *From Ante-Nicene Fathers, Vol. 2*. Buffalo, NY: Christian Literature Publishing Co.: „*He does not, as some conceive off-hand, bid him throw away the substance he possessed, and abandon his property; but bids him banish from his soul his notions about wealth, his excitement and morbid feeling about it, the anxieties, which are the thorns of existence, which choke the seed of life.*”, dostęp: <https://www.newadvent.org/fathers/0207.htm>
-7. Milbank, J. (2020), *Przekroczyć rozum sekularny*, Teologia Polityczna
-8. Milton, J. (1902), *Raj utracony*, Piotr Laskauer i S-ka, dostęp: [https://pl.wikisource.org/wiki/Raj\_utracony\_(1902)/ca%C5%82o%C5%9B%C4%87](https://pl.wikisource.org/wiki/Raj_utracony_(1902)/ca%C5%82o%C5%9B%C4%87)
-9. Wojciechowski, S. (2020), *Wybór pism spółdzielczych*, Oficyna Naukowa
+**Atanazy Aleksandryjski, św.** (2017). *Żywot św. Antoniego Wielkiego*, Wydawnictwo Benedyktynów.
+
+**Avila, Charles** (1983). *Ownership: Early Christian Teaching*, Wipf and Stock Publishers
+
+**Bazyli Wielki, św.** (2009). *On Social Justice*, St. Vladimir’s Seminary Press, tłum. Schroeder, P. C.
+
+*Biblia Tysiąclecia. Pismo Święte Starego i Nowego Testamentu* (2003). Pallottinum.
+
+**Gajusz.** (b.d.). *Instytucje* tłum. Piotr Hoffman dostęp: <http://biblioteka.kijowski.pl/antyk%20rzymski/06.%20gajus%20-%20instytucje.pdf>
+
+**Klemens Aleksandryjski, św.** (1885) *Who is the Rich Man That Shall Be Saved?* \[w:] Roberts, A., Donaldson, J., *From Ante-Nicene Fathers, Vol. 2*. Buffalo, NY: Christian Literature Publishing Co.: „*He does not, as some conceive off-hand, bid him throw away the substance he possessed, and abandon his property; but bids him banish from his soul his notions about wealth, his excitement and morbid feeling about it, the anxieties, which are the thorns of existence, which choke the seed of life.*”, dostęp: <https://www.newadvent.org/fathers/0207.htm>
+
+**Milbank, J.** (2020), *Przekroczyć rozum sekularny*, Teologia Polityczna
+
+**Milton, J.** (1902), *Raj utracony*, Piotr Laskauer i S-ka, dostęp: [https://pl.wikisource.org/wiki/Raj\_utracony\_(1902)/ca%C5%82o%C5%9B%C4%87](https://pl.wikisource.org/wiki/Raj_utracony_(1902)/ca%C5%82o%C5%9B%C4%87)
+
+**Wojciechowski, S.** (2020), *Wybór pism spółdzielczych*, Oficyna Naukowa
