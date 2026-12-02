@@ -20,7 +20,7 @@ description: "Od „Ludowej historii Polski” po „Chłopki”, „Kosa” i �
   miarę."
 noindex: false
 ---
-**W drugiej i trzeciej dekadzie XXI wieku w polskiej kulturze: publikacjach popularnonaukowych, serialach i filmach, mieliśmy do czynienia ze szczególnie silnym trendem objawiającym się zainteresowaniem tymi aspektami historii, które dotyczyły klasy ludowej. Warto przyjrzeć się bliżej jego pokłosiu.**
+W drugiej i trzeciej dekadzie XXI wieku w polskiej kulturze: publikacjach popularnonaukowych, serialach i filmach, mieliśmy do czynienia ze szczególnie silnym trendem objawiającym się zainteresowaniem tymi aspektami historii, które dotyczyły klasy ludowej. Warto przyjrzeć się bliżej jego pokłosiu.
 
 Sześć lat po wydaniu *Ludowej historii Polski* (2020) Adama Leszczyńskiego nastaje moment pozwalający chłodniej ocenić wpływ zwrotu ludowego na naukę, kulturę i sposób myślenia o dziejach, jaki to zjawisko wywołało w polskim społeczeństwie. Kiedy płomień zainteresowania klasami niższymi nie płonie już tak żywo, można dostrzec zarówno sukcesy osiągnięte przez ten trend, jak i niezgodne z faktami uproszczenia, które zakorzeniły się gdzieniegdzie za jego sprawą. Wreszcie w pełnej krasie uwidacznia się hipokryzja wielu zwolenników rewolucji, jaką dla polskiego życia intelektualnego był omawiany zwrot.
 
