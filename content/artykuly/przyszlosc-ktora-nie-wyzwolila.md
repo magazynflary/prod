@@ -14,7 +14,8 @@ tags:
 image: images/uploads/02_przyszlosc-ktora-nie-wyzwolila.png
 image_focus_banner: 50% 50%
 image_focus_card: 53% 50%
-image_credit: Vladimir Agafonkin, Flickr, CC BY-NC 2.0, modyfikacja Joanna Pędzich-Opioła
+image_credit: Katarzyna Brzozowska
+image_credit_author: katarzyna-brzozowska
 image_credit_url: ""
 description: Czy jest wolny ktoś, kto może głosować, ale nie ma wpływu na własny
   grafik? Esej o wolności jako braku dominacji – w pracy, w długu i pod okiem
