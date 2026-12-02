@@ -1,11 +1,18 @@
 on:
   push:
     branches: [ "**" ]
+  # Failed site build after a push; hourly recordings runs stay silent.
+  workflow_run:
+    workflows: [ "Deploy Hugo site to Pages" ]
+    types: [ completed ]
 
 permissions: {}
 
 jobs:
   notify:
+    if: >-
+      github.event_name == 'push' ||
+      (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'failure')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -23,7 +30,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          if [ "$(jq '(.commits // []) | length' "$GITHUB_EVENT_PATH")" = "0" ]; then
+          if [ "$(jq '.workflow_run == null and ((.commits // []) | length == 0)' "$GITHUB_EVENT_PATH")" = "true" ]; then
             echo "No commits to send."
             exit 0
           fi
@@ -45,18 +52,24 @@ jobs:
               | (if $u == "" then "- `\($id)`" else "- [`\($id)`](\($u))" end)
                 + " \($msg) — *\($author)*";
 
-            (.commits // []) as $cs
-            | ($branch | clean | gsub("`"; "") | .[0:100]) as $br
-            | ($repo | md | .[0:200]) as $rp
-            | ($compare | safeurl) as $cmp
-            | ($cs | map(line) | join("\n")) as $list
-            | (if ($cs | length) > 20
-                 then "\n 20 commits is the message limit reached; more might be pushed."
-                 else "" end) as $note
-            | (if $cmp == "" then "" else "\n\n Diff: " + $cmp end) as $diff
-            | { message:
-                ( "New push to **" + $repo + "** (`" + $br + "`), commits: "
-                  + ($cs | length | tostring) + ":\n" + $list + $note + $diff ) }
+            if .workflow_run then
+              { message:
+                ( "🔴 **Site build failed** in **" + ($repo | md) + "**; the site stays on the last good version."
+                  + "\n\n Log: " + (.workflow_run.html_url // "" | safeurl) ) }
+            else
+              (.commits // []) as $cs
+              | ($branch | clean | gsub("`"; "") | .[0:100]) as $br
+              | ($repo | md | .[0:200]) as $rp
+              | ($compare | safeurl) as $cmp
+              | ($cs | map(line) | join("\n")) as $list
+              | (if ($cs | length) > 20
+                   then "\n 20 commits is the message limit reached; more might be pushed."
+                   else "" end) as $note
+              | (if $cmp == "" then "" else "\n\n Diff: " + $cmp end) as $diff
+              | { message:
+                  ( "New push to **" + $repo + "** (`" + $br + "`), commits: "
+                    + ($cs | length | tostring) + ":\n" + $list + $note + $diff ) }
+            end
           ' "$GITHUB_EVENT_PATH" \
           | curl -sS --fail-with-body --max-time 15 -X POST \
               "${NC_URL}/ocs/v2.php/apps/spreed/api/v1/chat/${NC_ROOM_TOKEN}" \
