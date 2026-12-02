@@ -24,7 +24,7 @@ description: Układy zbiorowe obejmują ok. 72% pracowników w Niderlandach i 12
   cięć.
 noindex: false
 ---
-**12 listopada 2026 roku ministrowie oraz najważniejsze osoby w liberalnej Partii Ludowej na rzecz Wolności i Demokracji (VVD) udzielili dziesiątek wywiadów, w których wyrazili stanowczą dezaprobatę na temat świeżo przegłosowanego planu budżetowego na 2027 rok. Koalicjanci liberałów w rządzie mniejszościowym, po tygodniach negocjacyjnego impasu, postanowili porozumieć się z lewicowymi partiami PRO oraz Volt i załatać dziurę budżetową wyższym podatkiem od majątku, który właśnie przyjęła izba niższa parlamentu. Jeszcze trzy miesiące wcześniej wszystkie partie koalicyjne przekonane były, że sytuację budżetową uda się załatać cięciami w systemie zabezpieczeń społecznych. Na ich drodze stanęły związki zawodowe, które nie pozwoliły na zniszczenie bezpiecznej przyszłości dla pracowników.**
+12 listopada 2026 roku ministrowie oraz najważniejsze osoby w liberalnej Partii Ludowej na rzecz Wolności i Demokracji (VVD) udzielili dziesiątek wywiadów, w których wyrazili stanowczą dezaprobatę na temat świeżo przegłosowanego planu budżetowego na 2027 rok. Koalicjanci liberałów w rządzie mniejszościowym, po tygodniach negocjacyjnego impasu, postanowili porozumieć się z lewicowymi partiami PRO oraz Volt i załatać dziurę budżetową wyższym podatkiem od majątku, który właśnie przyjęła izba niższa parlamentu. Jeszcze trzy miesiące wcześniej wszystkie partie koalicyjne przekonane były, że sytuację budżetową uda się załatać cięciami w systemie zabezpieczeń społecznych. Na ich drodze stanęły związki zawodowe, które nie pozwoliły na zniszczenie bezpiecznej przyszłości dla pracowników.
 
 ## Cięcia socjalne w Holandii. Na celowniku emerytury, zasiłki i świadczenia
 
