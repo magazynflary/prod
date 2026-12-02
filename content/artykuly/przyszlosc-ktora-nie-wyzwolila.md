@@ -13,7 +13,7 @@ tags:
   - filozofia polityczna
 image: images/uploads/02_przyszlosc-ktora-nie-wyzwolila.png
 image_focus_banner: 50% 50%
-image_focus_card: 53% 50%
+image_focus_card: 50% 50%
 image_credit: Katarzyna Brzozowska
 image_credit_author: katarzyna-brzozowska
 image_credit_url: ""
