@@ -21,7 +21,7 @@ description: Blik rzucił wyzwanie Visie i Mastercardowi. Czy tą samą drogą d
   cyfrowej.
 noindex: false
 ---
-**Blik odniósł wielki sukces. To realna alternatywa dla kart Mastercard i Visa, powstała dzięki współpracy polskich banków. Zastanówmy się, jak można stworzyć alternatywy dla dominujących rozwiązań zagranicznych platform technologicznych, inspirując się sukcesem rodzimego systemu płatności.**
+Blik odniósł wielki sukces. To realna alternatywa dla kart Mastercard i Visa, powstała dzięki współpracy polskich banków. Zastanówmy się, jak można stworzyć alternatywy dla dominujących rozwiązań zagranicznych platform technologicznych, inspirując się sukcesem rodzimego systemu płatności.
 
 Rozwój usług elektronicznych i cyfrowych ułatwia nam życie. Niestety, po etapie burzy innowacji często okazuje się, że *de facto* standard kontroluje mała grupa firm, które są w stanie ściągać marżę z pozostałej części gospodarki skuteczniej, niż rządy ściągają podatki. Żeby nie popaść w fatalizm, przyjrzyjmy się, jak polski Blik rzucił wyzwanie amerykańskim gigantom płatności. Być może, inspirując się jego metodą, uda się zwiększyć zakres naszej cyfrowej suwerenności.
 
