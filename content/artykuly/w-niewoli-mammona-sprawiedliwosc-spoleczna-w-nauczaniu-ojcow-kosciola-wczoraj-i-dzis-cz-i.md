@@ -22,7 +22,7 @@ description: Dlaczego ci, którzy mają wiele, nie mają dość? Część I esej
   dzieleniu się.
 noindex: false
 ---
-**Jak sprawić, by ci, którzy mają więcej, podzielili się z tymi, którym brakuje? Dlaczego ci, którzy mają wiele, nie mają dość? Historia zna wiele sposobów radzenia sobie z tym. Zawsze okazuje się jednak, że „*z takimi ludźmi, jacy są, nie można przeskoczyć do nowego ustroju społecznego”* (Wojciechowski 2020, s. 38). Znacznie trudniejsze od tego, jak sprawić, by ludzie się dzielili, okazuje się bowiem, jak sprawić, by chcieli się dzielić. Nie dlatego, że zostali do tego tymczasowo zmuszeni, ale – jak określała to średniowieczna mistyczka, Małgorzata Porete – „*nul pourquoy”,* bez dlaczego?**
+Jak sprawić, by ci, którzy mają więcej, podzielili się z tymi, którym brakuje? Dlaczego ci, którzy mają wiele, nie mają dość? Historia zna wiele sposobów radzenia sobie z tym. Zawsze okazuje się jednak, że „z takimi ludźmi, jacy są, nie można przeskoczyć do nowego ustroju społecznego” (Wojciechowski 2020, s. 38). Znacznie trudniejsze od tego, jak sprawić, by ludzie się dzielili, okazuje się bowiem, jak sprawić, by chcieli się dzielić. Nie dlatego, że zostali do tego tymczasowo zmuszeni, ale – jak określała to średniowieczna mistyczka, Małgorzata Porete – „*nul pourquoy”,* bez dlaczego?
 
 > Dowodził nimi Mammon, najpochylszy\
 > Z duchów strąconych z Nieba, bo tam nawet,\
