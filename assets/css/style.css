@@ -266,6 +266,20 @@ a:hover {
     paint-order: stroke;
 }
 
+.site-logo__img--emblem {
+    display: none;
+}
+
+@media (width < 540px) {
+    .site-logo__img--full {
+        display: none;
+    }
+
+    .site-logo__img--emblem {
+        display: block;
+    }
+}
+
 .nav-icon {
     width: clamp(0.875rem, 4.5vw, 1.75rem);
     height: clamp(0.875rem, 4.5vw, 1.75rem);
