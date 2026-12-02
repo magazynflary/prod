@@ -90,9 +90,13 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
+      # Tip of master at job start, not the triggering SHA: whichever run wins
+      # the "pages" queue deploys the latest commit (an hourly run started
+      # before a push, or a re-run of an old run, would deploy an older one).
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          ref: master
           submodules: recursive
 
       # The test site must never point at the production newsletter server
