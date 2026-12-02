@@ -334,6 +334,10 @@ a:hover {
 }
 
 @media (width < 380px) {
+    .site-header {
+        position: static;
+    }
+
     .header-inner {
         display: grid;
         grid-template-columns: auto repeat(3, 1fr);
