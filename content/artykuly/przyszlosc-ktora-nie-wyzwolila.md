@@ -11,9 +11,9 @@ tags:
   - kapitalizm
   - filozofia
   - filozofia polityczna
-image: images/uploads/02_majewska-lati.png
+image: images/uploads/02_przyszlosc-ktora-nie-wyzwolila.png
 image_focus_banner: 50% 50%
-image_focus_card: 61% 50%
+image_focus_card: 53% 50%
 image_credit: Vladimir Agafonkin, Flickr, CC BY-NC 2.0, modyfikacja Joanna Pędzich-Opioła
 image_credit_url: ""
 description: Czy jest wolny ktoś, kto może głosować, ale nie ma wpływu na własny
@@ -21,7 +21,7 @@ description: Czy jest wolny ktoś, kto może głosować, ale nie ma wpływu na w
   algorytmów.
 noindex: false
 ---
-**Zakończenie zimnej wojny i triumf zachodnich wartości przyniosły wolność w konkretnych wymiarach: politycznym, gospodarczym, osobistym i narodowym. Była to obietnica życia bez obcej dominacji nad naszymi wyborami. Czy jednak większość z nas może stwierdzić z całą pewnością, że jest wolna? Kapitalizm obiecywał wolność od przymusu, ale ten nie musi przybierać formy autorytarnej władzy. Może przyjść pod postacią raty kredytu, umowy śmieciowej czy algorytmu śledzącego każdy nasz ruch.**
+Zakończenie zimnej wojny i triumf zachodnich wartości przyniosły wolność w konkretnych wymiarach: politycznym, gospodarczym, osobistym i narodowym. Była to obietnica życia bez obcej dominacji nad naszymi wyborami. Czy jednak większość z nas może stwierdzić z całą pewnością, że jest wolna? Kapitalizm obiecywał wolność od przymusu, ale ten nie musi przybierać formy autorytarnej władzy. Może przyjść pod postacią raty kredytu, umowy śmieciowej czy algorytmu śledzącego każdy nasz ruch.
 
 Liberalizm zaoferował człowiekowi wolność w wymiarze politycznym: równość wobec prawa, wolność słowa, prawo głosu i zrzeszania się. W życiu codziennym i w sferze ekonomicznej, wielu ludzi pozostaje jednak zależnych od sprzedaży swojej pracy najemnej. Muszą mieć środki na przeżycie, a zdobywają je na warunkach, których sami nie ustalają. Czy naprawdę można mówić o wolności, gdy można powiedzieć wszystko i głosować w demokratycznych wyborach, ale nie wystarcza środków na zaspokojenie podstawowych potrzeb ani nie możesz sobie pozwolić na zmianę miejsca pracy?
 
