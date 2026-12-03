@@ -1296,6 +1296,20 @@ main {
     margin-bottom: var(--space-8);
     position: relative;
     display: inline-block;
+    /* Last resort: a name longer than the column breaks instead of
+       sticking out. */
+    max-width: 100%;
+    overflow-wrap: break-word;
+}
+
+/* Phones: the title is an author's name, often one long word (the longest
+   now, "Marcinkowski", is 7.9 x the font size in DejaVu Sans Bold, the
+   widest of the fonts measured), so below ~484 px it scales down with the
+   viewport to keep whole words on a line, also with a classic scrollbar. */
+@media (max-width: 639px) {
+    .page-title {
+        font-size: min(var(--text-5xl), calc((100vw - 2.25rem) / 8));
+    }
 }
 
 .page-title::after {
@@ -1741,6 +1755,10 @@ main {
     font-size: var(--text-2xl);
     line-height: 1.1;
     margin: 0;
+    /* A word longer than the column (narrow screens) breaks instead of
+       sticking out; quotes that fit are not affected. */
+    max-width: 100%;
+    overflow-wrap: break-word;
 }
 
 @media (min-width: 769px) {
