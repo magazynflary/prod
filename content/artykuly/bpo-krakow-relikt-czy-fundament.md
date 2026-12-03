@@ -11,9 +11,9 @@ tags:
   - rynek pracy
   - korporacje
   - automatyzacja
-image: images/uploads/02_bpo-krakow.png
+image: images/uploads/02_bpo.jpg
 image_focus_banner: 50% 50%
-image_focus_card: 13% 50%
+image_focus_card: 20% 50%
 image_credit: Jakub Skowroński
 description: Krakowski sektor BPO nie przeżywa załamania, ale zależy od
   zagranicznego kapitału i grozi mu automatyzacja. Miasto musi szykować się na
