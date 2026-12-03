@@ -13,6 +13,7 @@
             </div>
             <div class="edition-card__title-bar">
                 {{ with .Params.issue }}<span class="post-card__issue">{{ partial "issue-label.html" . }}</span>{{ end }}
+                {{ if not .Date.IsZero }}<time class="edition-banner__date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>{{ end }}
                 <h3 class="post-card__title">{{ .Title }}</h3>
             </div>
         </a>
