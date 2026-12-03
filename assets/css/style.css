@@ -463,6 +463,39 @@ a:hover {
             overflow: hidden;
         }
     }
+
+    /* Very narrow screens (a phone with enlarged text zooms the page to
+       ~200-300 px): "Menu" and "Styl" always stay. Below 353 px the header
+       "Subskrybuj" gives way first (it is also in the menu); the logo then
+       narrows when the row is still too tight. The row needs ~337 px with
+       "Subskrybuj" (labels at weight 500 in Inter, a stand-in for SF Pro). */
+    @media (max-width: 352.98px) {
+        .header-inner {
+            grid-template-columns: auto 1fr auto;
+        }
+
+        .header-subscribe {
+            display: none;
+        }
+
+        .site-logo,
+        .site-logo__img {
+            min-width: 0;
+        }
+
+        .site-logo__img {
+            max-width: 100%;
+        }
+    }
+
+    /* Below 273 px tighter spacing keeps the logo >= 100 px wide down to
+       216 px. */
+    @media (max-width: 272.98px) {
+        .header-inner {
+            gap: var(--space-2);
+            padding-inline: var(--space-2);
+        }
+    }
 }
 
 /* ============================================================
@@ -1610,6 +1643,35 @@ main {
         grid-template-columns: repeat(3, 1fr);
     }
 
+}
+
+/* Just above 1024 px the one-row header (logo, five menu items, "Styl")
+   does not fit with the spacing above: it needs up to ~1245 px (labels at
+   weight 500 in Inter, a stand-in for SF Pro; Noto Sans and Roboto ~1211).
+   Here only the spacing is tighter - labels (18 px), icons and the logo
+   keep their size - leaving >= 16 px to spare with a classic scrollbar
+   (~17 px) at 1024 px and at 1280 px. From 1280 px the header is as above. */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+    .header-inner {
+        padding-inline: var(--space-4);
+        gap: var(--space-2);
+    }
+
+    .site-logo__img {
+        margin-inline: 0;
+    }
+
+    .site-nav a,
+    .theme-toggle {
+        gap: var(--space-1);
+        letter-spacing: 0.05em;
+        padding-inline: 0.375rem;
+    }
+
+    .site-nav a::after {
+        left: 0.375rem;
+        right: 0.375rem;
+    }
 }
 
 /* ============================================================
