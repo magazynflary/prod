@@ -644,12 +644,17 @@ main {
     aspect-ratio: 1200/350;
 }
 
-/* Title bar — sibling block below edition image, issue + title share cream bg. */
+/* Title bar — sibling block below edition image, issue + title share cream bg.
+   At every width: one line "Nr 2  2026-12-01" (the number bold, the date
+   small and letter-spaced, centred on the number's line, 12 px apart - the
+   sizes tell them apart, no separator; an edition without a date shows
+   "Nr 2" alone) above the title, which has the whole bar. */
 .edition-card__title-bar {
     background: var(--surface-light);
     color: var(--on-surface-light);
     padding: var(--space-2) var(--space-4);
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     gap: var(--space-3);
 }
@@ -660,19 +665,45 @@ main {
     margin-bottom: var(--space-2);
 }
 
-.edition-card__title-bar .post-card__issue,
-.edition-card__title-bar .post-card__title {
-    font-size: clamp(1.75rem, 0.875rem + 4vw, 2.75rem);   /* 28 → 44px */
-    line-height: 1;
+/* Neither the number nor the date breaks inside. */
+.edition-card__title-bar .edition-banner__date,
+.edition-card__title-bar .post-card__issue {
+    margin-bottom: 0;
+    white-space: nowrap;
+}
+
+.edition-card__title-bar .post-card__issue {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* Centred on the number's line, not on its baseline: measured in Chromium,
+   the middle of the date's digits is then 0.5 px from the middle of "Nr"
+   (4 px lower on the baseline). */
+.edition-card__title-bar .edition-banner__date {
+    align-self: center;
 }
 
 .edition-banner__issue {
     font-size: clamp(0.75rem, 3vw, var(--text-2xl));
 }
 
+/* The title starts under the number (no side padding) and wraps like the
+   card titles ("balance" would split it into two short lines). Last resort:
+   a word longer than the whole bar (under ~300 px today) breaks instead of
+   sticking out of it. */
 .edition-card__title-bar .post-card__title {
+    flex-basis: 100%;
+    font-size: clamp(1.75rem, 0.875rem + 4vw, 2.75rem);   /* 28 → 44px */
+    line-height: 1;
     margin-bottom: 0;
+    padding-inline: 0;
     color: inherit;
+    min-width: 0;
+    overflow-wrap: break-word;
+    text-wrap: wrap;
+    text-wrap: pretty;
 }
 
 .post-card__meta,
