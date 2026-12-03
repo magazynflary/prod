@@ -700,6 +700,32 @@ main {
     text-transform: none;
     color: var(--gray-dark);
     padding: 0 0.5rem 0 0.5rem;
+    /* Not "balance" (the headings' default): with overflow-wrap: break-word
+       it split a word that fits ("transhumanistycz-ny" at every width).
+       "wrap" first for browsers without "pretty". */
+    text-wrap: wrap;
+    text-wrap: pretty;
+}
+
+/* In a narrow card the title gets smaller so that a long word still fits on
+   a line: the longest now, "transhumanistyczny", is 10.85 x the font size in
+   Inter 900 (a stand-in for SF Pro; DejaVu Sans, 11.8 x, may still break
+   it). That needs the card as a size container (cqi = 1% of its content
+   width), and a container paints the card's image 1 px differently - so
+   only where it matters: padded cards (not the bare cards of the home page,
+   /artykuly/, editions) with a content width under 280 px, i.e. one column
+   below 346 px, two columns 640-695 px, three columns 1024-1093 px of
+   content width; the upper bounds are 17 px higher for a classic scrollbar
+   (media queries count it in the viewport width).
+   Browsers without container queries keep 24 px. */
+@media (max-width: 362.98px), (min-width: 640px) and (max-width: 712.98px), (min-width: 1024px) and (max-width: 1110.98px) {
+    .post-card:not(.edition-card, :is(.posts-grid--no-tags, .articles-grid) .post-card) {
+        container-type: inline-size;
+    }
+
+    .post-card:not(.edition-card, :is(.posts-grid--no-tags, .articles-grid) .post-card) .post-card__title {
+        font-size: min(var(--text-2xl), calc((100cqi - 1rem) / 11));
+    }
 }
 
 .post-card__excerpt {
