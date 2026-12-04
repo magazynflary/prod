@@ -14,7 +14,11 @@
     {"label": "article-with-audio", "url": "http://localhost:1313/test/2026/03/20/reforma-czy-rewolucja-z-przypisami-redakcji/"},
     {"label": "subscribe", "url": "http://localhost:1313/test/subskrybuj/"},
     {"label": "about", "url": "http://localhost:1313/test/pages/about/"},
-    {"label": "editions", "url": "http://localhost:1313/test/wydania/"}
+    {"label": "editions", "url": "http://localhost:1313/test/wydania/"},
+    {"label": "nav-dark", "url": "http://localhost:1313/test/", "selectors": [".site-header", ".site-nav"], "onBeforeScript": "theme.js", "theme": "dark"},
+    {"label": "nav-light", "url": "http://localhost:1313/test/", "selectors": [".site-header", ".site-nav"], "onBeforeScript": "theme.js", "theme": "light"},
+    {"label": "nav-hover", "url": "http://localhost:1313/test/", "selectors": [".site-header", ".site-nav"], "onReadyScript": "interactions.js", "hoverSelector": ".site-nav a", "postInteractionWait": 300},
+    {"label": "nav-over-footer", "url": "http://localhost:1313/test/", "selectors": ["viewport"], "hideSelectors": [".posts-grid"], "onReadyScript": "interactions.js", "scrollToSelector": ".site-footer"}
   ],
   "scenarioDefaults": {
     "selectors": ["document"],
