@@ -660,7 +660,7 @@ main {
    content width; the upper bounds are 17 px higher for a classic scrollbar
    (media queries count it in the viewport width).
    Browsers without container queries keep 24 px. */
-@media (max-width: 362.98px), (min-width: 640px) and (max-width: 712.98px), (min-width: 1024px) and (max-width: 1110.98px) {
+@media (width < 363px), (640px <= width < 713px), (1024px <= width < 1111px) {
     .post-card:not(.edition-card, :is(.posts-grid--no-tags, .articles-grid) .post-card) {
         container-type: inline-size;
     }
@@ -1195,7 +1195,7 @@ main {
    now, "Marcinkowski", is 7.9 x the font size in DejaVu Sans Bold, the
    widest of the fonts measured), so below ~484 px it scales down with the
    viewport to keep whole words on a line, also with a classic scrollbar. */
-@media (max-width: 639px) {
+@media (width < 640px) {
     .page-title {
         font-size: min(var(--text-5xl), calc((100vw - 2.25rem) / 8));
     }
@@ -1374,7 +1374,7 @@ main {
 /* ============================================================
    RESPONSIVE - TABLET
    ============================================================ */
-@media (min-width: 640px) {
+@media (640px <= width) {
     :root {
         --text-5xl: 4rem;
     }
@@ -1389,7 +1389,7 @@ main {
 /* ============================================================
    RESPONSIVE - DESKTOP
    ============================================================ */
-@media (min-width: 1024px) {
+@media (1024px <= width) {
     :root {
         --text-5xl: 5rem;
     }
@@ -1507,7 +1507,7 @@ main {
     overflow-wrap: break-word;
 }
 
-@media (min-width: 769px) {
+@media (769px <= width) {
     .article .article-content {
         padding-left: calc(2rem + var(--space-4));
     }
