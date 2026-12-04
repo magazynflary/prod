@@ -218,6 +218,24 @@ a:hover {
     outline-offset: 2px;
 }
 
+/* Address to subscribe with: feed URL (feed-address.html), e-mail
+   (newsletter-form.html). Next to a .button in a wrapping row. */
+.subscribe-address {
+    flex: 1 1 16rem;
+    min-width: 0;
+    padding: var(--space-3);
+    font: inherit;
+    color: var(--text);
+    background: var(--surface);
+    border: 2px solid var(--text);
+    border-radius: 0;
+}
+
+.subscribe-address:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+}
+
 /* ============================================================
    HEADER
    ============================================================ */
@@ -1031,18 +1049,9 @@ main {
 }
 
 .feed-address__url {
-    flex: 1 1 16rem;
-    min-width: 0;
-    padding: var(--space-3);
-    font: inherit;
     font-size: var(--text-sm);
-    color: var(--text);
-    background: var(--surface);
-    border: 2px solid var(--text);
-    border-radius: 0;
 }
 
-.feed-address__url:focus-visible,
 .article-audio__subscribe:focus-visible {
     outline: 3px solid var(--focus);
     outline-offset: 2px;
@@ -1260,18 +1269,6 @@ main {
     gap: var(--space-2);
 }
 
-.newsletter-form__input {
-    flex: 1 1 16rem;
-    min-width: 0;
-    padding: var(--space-3);
-    font: inherit;
-    color: var(--text);
-    background: var(--surface);
-    border: 2px solid var(--text);
-    border-radius: 0;
-}
-
-.newsletter-form__input:focus-visible,
 .newsletter-form__consent input:focus-visible {
     outline: 3px solid var(--focus);
     outline-offset: 2px;
