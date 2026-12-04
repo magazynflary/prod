@@ -140,29 +140,29 @@
                 {{ partial "site-logo.html" . }}
             </a>
             <button class="theme-toggle" type="button" aria-label="Styl jasny/ciemny">
-                <svg class="icon-moon nav-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M14,2 C2,4 2,20 14,22 C10,17 10,7 14,2 Z"/><rect x="17" y="3" width="5" height="5" opacity="0.5"/></svg>
-                <svg class="icon-sun nav-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="5"/><polygon points="12,0 8,6 16,6"/><polygon points="12,24 16,18 8,18"/><polygon points="0,12 6,16 6,8"/><polygon points="24,12 18,8 18,16"/><polygon points="3,3 5,8 8,5" opacity="0.6"/><polygon points="21,3 19,8 16,5" opacity="0.6"/><polygon points="3,21 8,19 5,16" opacity="0.6"/><polygon points="21,21 16,19 19,16" opacity="0.6"/><circle cx="12" cy="12" r="2" fill="white" opacity="0.3"/></svg>
+                <svg class="icon-moon nav-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M14,2 C2,4 2,20 14,22 C10,17 10,7 14,2 Z"/><rect x="17" y="3" width="5" height="5" class="nav-icon__shade"/></svg>
+                <svg class="icon-sun nav-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="5"/><polygon points="12,0 8,6 16,6"/><polygon points="12,24 16,18 8,18"/><polygon points="0,12 6,16 6,8"/><polygon points="24,12 18,8 18,16"/><polygon points="3,3 5,8 8,5" class="nav-icon__shade"/><polygon points="21,3 19,8 16,5" class="nav-icon__shade"/><polygon points="3,21 8,19 5,16" class="nav-icon__shade"/><polygon points="21,21 16,19 19,16" class="nav-icon__shade"/><circle cx="12" cy="12" r="2" class="nav-icon__shade"/></svg>
                 <span>Styl</span>
             </button>
             <nav class="site-nav" aria-label="Menu główne">
                 <a href="{{ with site.GetPage "/wydania" }}{{ .RelPermalink }}{{ end }}">
-                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="2" y="2" width="9" height="9"/><rect x="13" y="2" width="9" height="9" opacity="0.6"/><rect x="2" y="13" width="9" height="9" opacity="0.6"/><rect x="13" y="13" width="9" height="9"/></svg>
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="2" y="2" width="9" height="9"/><rect x="13" y="2" width="9" height="9" class="nav-icon__shade"/><rect x="2" y="13" width="9" height="9" class="nav-icon__shade"/><rect x="13" y="13" width="9" height="9"/></svg>
                     <span>Wydania</span>
                 </a>
                 {{ with site.GetPage "tags" }}<a href="{{ .Permalink }}">
-                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="2,2 14,2 22,12 14,22 2,14"/><rect x="5" y="5" width="4" height="4" fill="white" opacity="0.4"/></svg>
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="2,2 14,2 22,12 14,22 2,14"/><rect x="5" y="5" width="4" height="4" class="nav-icon__shade"/></svg>
                     <span>Tagi</span>
                 </a>{{ end }}
                 {{ with site.GetPage "/pages/about" }}<a href="{{ .Permalink }}">
-                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="2" y="2" width="5" height="5"/><rect x="9" y="2" width="6" height="6"/><rect x="17" y="2" width="5" height="5" opacity="0.6"/><rect x="2" y="11" width="20" height="11"/><rect x="8" y="11" width="8" height="11" opacity="0.3"/></svg>
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="2" y="2" width="5" height="5"/><rect x="9" y="2" width="6" height="6"/><rect x="17" y="2" width="5" height="5" class="nav-icon__shade"/><rect x="2" y="11" width="20" height="11"/><rect x="8" y="11" width="8" height="11" class="nav-icon__shade"/></svg>
                     <span>O nas</span>
                 </a>{{ end }}
                 {{ with site.GetPage "/pages/about" }}<a class="site-nav__write" href="{{ .Permalink }}">
-                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="15,3 21,9 9,21 3,21 3,15"/><polygon points="15,3 18,0 24,6 21,9" opacity="0.6"/><rect x="12" y="21" width="10" height="2" opacity="0.6"/></svg>
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="7" y="2" width="10" height="4" fill="#E58325"/><rect x="2" y="7" width="20" height="2.5"/><polygon points="3.5,10.5 20.5,10.5 22,21 2,21"/><rect x="5" y="13" width="3" height="2" class="nav-icon__shade"/><rect x="10.5" y="13" width="3" height="2" class="nav-icon__shade"/><rect x="16" y="13" width="3" height="2" class="nav-icon__shade"/><rect x="6" y="17" width="12" height="2" class="nav-icon__shade"/></svg>
                     <span>Pisz</span>
                 </a>{{ end }}
                 <a href="{{ with site.GetPage "/pages/subskrybuj" }}{{ .RelPermalink }}{{ else }}{{ "index.xml" | absURL }}{{ end }}">
-                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M2,16 A5,5 0 0,1 7,21 L10,21 A8,8 0 0,0 2,13 Z" opacity="0.5"/><path d="M2,9 A12,12 0 0,1 14,21 L18,21 A16,16 0 0,0 2,5 Z"/><rect x="1" y="19" width="4" height="4"/></svg>
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M2,16 A5,5 0 0,1 7,21 L10,21 A8,8 0 0,0 2,13 Z" class="nav-icon__shade"/><path d="M2,9 A12,12 0 0,1 14,21 L18,21 A16,16 0 0,0 2,5 Z"/><rect x="1" y="19" width="4" height="4"/></svg>
                     <span>Śledź</span>
                 </a>
             </nav>

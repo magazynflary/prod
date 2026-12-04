@@ -30,6 +30,7 @@
     --header-accent: light-dark(var(--accent-text), #e58c23);
     --logo-subtitle: light-dark(lab(7% 0 0), #ececec);
     --logo-outline: light-dark(lab(7% 0 0), transparent);
+    --icon-shade: light-dark(#d1d5db, lab(45% 5 18));
     --white: lab(95% 0 15);
     --black: lab(7% 0 0);
     --gray-dark: light-dark(lab(25% 0 0), lab(80% 0 0));
@@ -320,6 +321,10 @@ a:hover {
     flex-shrink: 0;
 }
 
+.nav-icon__shade {
+    fill: var(--icon-shade);
+}
+
 /* No hamburger menu. All sections stay visible at every width. Why visible
    navigation beats a menu button:
    - Nielsen Norman Group, "Hamburger Menus and Hidden Navigation Hurt UX"
@@ -383,7 +388,7 @@ a:hover {
     transition: opacity var(--transition);
 }
 
-.site-nav .site-nav__write {
+.site-nav .site-nav__write span {
     color: var(--header-accent);
 }
 
