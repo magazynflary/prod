@@ -185,9 +185,7 @@ blockquote {
     font-style: italic;
 }
 
-.article-date,
-.article-author,
-.article-byline__author {
+.article-date {
     font-weight: 400;
 }
 
@@ -976,11 +974,15 @@ main {
     padding: var(--space-2);
 }
 
-.article-byline__author {
-    font-family: var(--font-body);
+.article-byline__author,
+.article-author {
     font-style: italic;
-    font-size: var(--text-base);
+    font-weight: 400;
     color: var(--gray-dark);
+}
+
+.article-byline__author {
+    font-size: var(--text-base);
 }
 
 .article-byline__bio {
@@ -1026,10 +1028,7 @@ main {
 }
 
 .article-author {
-    font-family: var(--font-body);
-    font-style: italic;
     font-size: var(--text-lg);
-    color: var(--gray-dark);
 }
 
 /* Audio player (partials/podcast-player.html) - only on articles with a recording. */
