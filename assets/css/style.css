@@ -492,7 +492,8 @@ main {
     box-shadow: var(--shadow-lg);
 }
 
-.post-card::before {
+.post-card::before,
+.edition-banner::before {
     content: '';
     position: absolute;
     bottom: 0;
@@ -502,11 +503,16 @@ main {
     background: var(--accent);
     transform: scaleX(0);
     transition: transform var(--transition);
-    z-index: 2;
+    z-index: 1;
     pointer-events: none;
 }
 
-.post-card:hover::before {
+.post-card::before {
+    z-index: 2;
+}
+
+.post-card:hover::before,
+.edition-banner:hover::before {
     transform: scaleX(1);
 }
 
@@ -1436,24 +1442,6 @@ main {
    ============================================================ */
 .edition-banner {
     position: relative;
-}
-
-.edition-banner::before {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: var(--accent);
-    transform: scaleX(0);
-    transition: transform var(--transition);
-    z-index: 1;
-    pointer-events: none;
-}
-
-.edition-banner:hover::before {
-    transform: scaleX(1);
 }
 
 .edition-banner__image {
