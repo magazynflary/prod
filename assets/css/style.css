@@ -266,20 +266,6 @@ a:hover {
     paint-order: stroke;
 }
 
-.site-logo__img--emblem {
-    display: none;
-}
-
-@media (width < 540px) {
-    .site-logo__img--full {
-        display: none;
-    }
-
-    .site-logo__img--emblem {
-        display: block;
-    }
-}
-
 .nav-icon {
     width: clamp(0.875rem, 4.5vw, 1.75rem);
     height: clamp(0.875rem, 4.5vw, 1.75rem);
@@ -287,8 +273,7 @@ a:hover {
 }
 
 /* No hamburger menu. All five sections stay visible in the header at every
-   width; below 540 px the F emblem replaces the logo, below 380 px the menu
-   wraps to two lines. Why visible navigation beats a menu button:
+   width. Why visible navigation beats a menu button:
    - Nielsen Norman Group, "Hamburger Menus and Hidden Navigation Hurt UX"
      (2016): hidden content goes unused. On desktop, readers used hidden
      navigation about half as often as visible navigation; on phones, about
@@ -371,46 +356,6 @@ a:hover {
 
 .site-nav a:hover::after {
     transform: scaleX(1);
-}
-
-@media (width < 380px) {
-    .site-header {
-        position: static;
-    }
-
-    .header-inner {
-        display: grid;
-        grid-template-columns: auto repeat(3, 1fr);
-        row-gap: 0;
-        padding: var(--space-2) var(--space-4);
-    }
-
-    .site-logo {
-        grid-row: 1 / span 2;
-    }
-
-    .site-logo__img--emblem {
-        height: 4rem;
-        margin-block: 0;
-    }
-
-    .site-nav {
-        grid-column: 2 / -1;
-        grid-row: 1 / span 2;
-        display: grid;
-        grid-template-columns: subgrid;
-        grid-template-rows: subgrid;
-    }
-
-    .theme-toggle {
-        grid-column: -2;
-        grid-row: 2;
-    }
-
-    .nav-icon {
-        width: 1.5rem;
-        height: 1.5rem;
-    }
 }
 
 /* ============================================================
