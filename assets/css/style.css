@@ -1053,11 +1053,11 @@ main {
    and the podcast feed, each address with a copy button
    (partials/feed-address.html).
    ============================================================ */
-.subscribe-feed__title {
+.subscribe-panel__title {
     font-size: var(--text-xl);
 }
 
-.subscribe-feed__apps {
+.subscribe-panel__apps {
     padding-left: var(--space-6);
     display: flex;
     flex-direction: column;
@@ -1101,20 +1101,20 @@ main {
 }
 
 /* The newsletter's link on /subskrybuj/: a button, not stretched. */
-.subscribe-feed__link {
+.subscribe-panel__link {
     align-self: flex-start;
 }
 
 /* The podcast's platforms on /subskrybuj/ (params.podcast.platforms): a
    wrapping row of buttons. */
-.subscribe-feed__platforms {
+.subscribe-panel__platforms {
     list-style: none;
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
 }
 
-.subscribe-feed__platforms .subscribe-button {
+.subscribe-panel__platforms .subscribe-button {
     display: inline-block;
 }
 
