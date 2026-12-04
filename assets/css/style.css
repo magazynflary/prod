@@ -1145,7 +1145,11 @@ main {
 
     .article-byline { order: 1; }
     .article .article-tags { order: 2; }
-    .article-headline { order: 3; }
+
+    .article-headline {
+        order: 3;
+        align-self: stretch;
+    }
 
     .article-image-figure {
         margin-bottom: var(--space-8);
