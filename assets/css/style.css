@@ -34,11 +34,10 @@
     --black: lab(7% 0 0);
     --gray-dark: light-dark(lab(25% 0 0), lab(80% 0 0));
     --gray: light-dark(lab(45% 0 0), lab(80% 0 0));
-    --gray-soft: lab(70% 0 0);
     --gray-light: light-dark(lab(85% 0 0), lab(25% 0 0));
     --bg: light-dark(lab(98% 0 0), var(--black));
     --text: light-dark(var(--black), lab(90% 0 0));
-    --text-soft: var(--gray-soft);
+    --text-soft: lab(70% 0 0);
     --surface: light-dark(lab(100% 0 0), var(--black));
     --surface-light: light-dark(lab(85% 0 15), lab(22% 4 14));
     --on-surface-light: light-dark(var(--black), var(--white));
@@ -66,7 +65,6 @@
     --space-2: 0.5rem;
     --space-3: 0.75rem;
     --space-4: 1rem;
-    --space-5: 1.25rem;
     --space-6: 1.5rem;
     --space-8: 2rem;
     --space-12: 3rem;
@@ -565,35 +563,61 @@ main {
     aspect-ratio: 1200/350;
 }
 
-/* Title bar — sibling block below edition image, issue + title share cream bg. */
+/* Title bar — sibling block below edition image, issue + title share cream bg.
+   At every width: one line "Nr 2  2026-12-01" (the number bold, the date
+   small and letter-spaced, centred on the number's line, 12 px apart - the
+   sizes tell them apart, no separator; an edition without a date shows
+   "Nr 2" alone) above the title, which has the whole bar. */
 .edition-card__title-bar {
     background: var(--surface-light);
     color: var(--on-surface-light);
     padding: var(--space-2) var(--space-4);
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     gap: var(--space-3);
 }
 
-.edition-banner__date,
-.edition-banner__issue {
+.edition-banner__date {
     line-height: 1.7;
     margin-bottom: var(--space-2);
 }
 
-.edition-card__title-bar .post-card__issue,
+/* Neither the number nor the date breaks inside. */
+.edition-card__title-bar .edition-banner__date,
+.edition-card__title-bar .post-card__issue {
+    margin-bottom: 0;
+    white-space: nowrap;
+}
+
+.edition-card__title-bar .post-card__issue {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* Centred on the number's line, not on its baseline: measured in Chromium,
+   the middle of the date's digits is then 0.5 px from the middle of "Nr"
+   (4 px lower on the baseline). */
+.edition-card__title-bar .edition-banner__date {
+    align-self: center;
+}
+
+/* The title starts under the number (no side padding) and wraps like the
+   card titles ("balance" would split it into two short lines). Last resort:
+   a word longer than the whole bar (under ~300 px today) breaks instead of
+   sticking out of it. */
 .edition-card__title-bar .post-card__title {
+    flex-basis: 100%;
     font-size: clamp(1.75rem, 0.875rem + 4vw, 2.75rem);   /* 28 → 44px */
     line-height: 1;
-}
-
-.edition-banner__issue {
-    font-size: clamp(0.75rem, 3vw, var(--text-2xl));
-}
-
-.edition-card__title-bar .post-card__title {
     margin-bottom: 0;
+    padding-inline: 0;
     color: inherit;
+    min-width: 0;
+    overflow-wrap: break-word;
+    text-wrap: wrap;
+    text-wrap: pretty;
 }
 
 .post-card__meta,
@@ -621,6 +645,32 @@ main {
     text-transform: none;
     color: var(--gray-dark);
     padding: 0 0.5rem 0 0.5rem;
+    /* Not "balance" (the headings' default): with overflow-wrap: break-word
+       it split a word that fits ("transhumanistycz-ny" at every width).
+       "wrap" first for browsers without "pretty". */
+    text-wrap: wrap;
+    text-wrap: pretty;
+}
+
+/* In a narrow card the title gets smaller so that a long word still fits on
+   a line: the longest now, "transhumanistyczny", is 10.85 x the font size in
+   Inter 900 (a stand-in for SF Pro; DejaVu Sans, 11.8 x, may still break
+   it). That needs the card as a size container (cqi = 1% of its content
+   width), and a container paints the card's image 1 px differently - so
+   only where it matters: padded cards (not the bare cards of the home page,
+   /artykuly/, editions) with a content width under 280 px, i.e. one column
+   below 346 px, two columns 640-695 px, three columns 1024-1093 px of
+   content width; the upper bounds are 17 px higher for a classic scrollbar
+   (media queries count it in the viewport width).
+   Browsers without container queries keep 24 px. */
+@media (max-width: 362.98px), (min-width: 640px) and (max-width: 712.98px), (min-width: 1024px) and (max-width: 1110.98px) {
+    .post-card:not(.edition-card, :is(.posts-grid--no-tags, .articles-grid) .post-card) {
+        container-type: inline-size;
+    }
+
+    .post-card:not(.edition-card, :is(.posts-grid--no-tags, .articles-grid) .post-card) .post-card__title {
+        font-size: min(var(--text-2xl), calc((100cqi - 1rem) / 11));
+    }
 }
 
 .post-card__excerpt {
@@ -1157,6 +1207,20 @@ main {
     margin-bottom: var(--space-8);
     position: relative;
     display: inline-block;
+    /* Last resort: a name longer than the column breaks instead of
+       sticking out. */
+    max-width: 100%;
+    overflow-wrap: break-word;
+}
+
+/* Phones: the title is an author's name, often one long word (the longest
+   now, "Marcinkowski", is 7.9 x the font size in DejaVu Sans Bold, the
+   widest of the fonts measured), so below ~484 px it scales down with the
+   viewport to keep whole words on a line, also with a classic scrollbar. */
+@media (max-width: 639px) {
+    .page-title {
+        font-size: min(var(--text-5xl), calc((100vw - 2.25rem) / 8));
+    }
 }
 
 .page-title::after {
@@ -1429,19 +1493,11 @@ main {
     aspect-ratio: 1200/350;
 }
 
-.edition-banner__date,
-.edition-banner__issue {
+.edition-banner__date {
     font-family: var(--font-display);
     text-transform: uppercase;
-}
-
-.edition-banner__date {
     font-size: var(--text-sm);
     letter-spacing: 0.15em;
-}
-
-.edition-banner__issue {
-    letter-spacing: 0.08em;
 }
 
 /* ============================================================
@@ -1467,6 +1523,10 @@ main {
     font-size: var(--text-2xl);
     line-height: 1.1;
     margin: 0;
+    /* A word longer than the column (narrow screens) breaks instead of
+       sticking out; quotes that fit are not affected. */
+    max-width: 100%;
+    overflow-wrap: break-word;
 }
 
 @media (min-width: 769px) {
