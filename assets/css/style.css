@@ -235,6 +235,16 @@ a:hover {
     gap: var(--space-2);
 }
 
+.subscribe-panel {
+    margin-top: var(--space-8);
+    padding: var(--space-6);
+    background: var(--surface-light);
+    color: var(--on-surface-light);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
 /* ============================================================
    HEADER
    ============================================================ */
@@ -1043,16 +1053,6 @@ main {
    and the podcast feed, each address with a copy button
    (partials/feed-address.html).
    ============================================================ */
-.subscribe-feed {
-    margin-top: var(--space-8);
-    padding: var(--space-6);
-    background: var(--surface-light);
-    color: var(--on-surface-light);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-}
-
 .subscribe-feed__title {
     font-size: var(--text-xl);
 }
@@ -1257,16 +1257,6 @@ main {
    Form (partials/newsletter-form.html) on /newsletter/; the
    invitations are the subscribe ones (subscribe-cta, /subskrybuj/).
    ============================================================ */
-.newsletter-form {
-    margin-top: var(--space-8);
-    padding: var(--space-6);
-    background: var(--surface-light);
-    color: var(--on-surface-light);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-}
-
 .newsletter-form__label {
     font-weight: 700;
 }
