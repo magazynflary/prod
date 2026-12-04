@@ -81,6 +81,18 @@
     --transition: 0.2s ease;
 }
 
+@media (640px <= width) {
+    :root {
+        --text-5xl: 4rem;
+    }
+}
+
+@media (1024px <= width) {
+    :root {
+        --text-5xl: 5rem;
+    }
+}
+
 /* ============================================================
    RESET & BASE
    ============================================================ */
@@ -437,6 +449,63 @@ a:hover {
     }
 }
 
+@media (1024px <= width) {
+    .header-inner {
+        padding-inline: var(--space-4);
+        gap: var(--space-6);
+        reading-flow: flex-visual;
+    }
+
+    .theme-toggle {
+        order: 1;
+    }
+
+    .site-logo__img {
+        margin-inline: var(--space-3);
+    }
+
+    .site-nav {
+        justify-content: flex-end;
+        flex: none;
+        margin-inline-start: auto;
+    }
+
+    /* The banner's "Dołącz do nas" leads there too. */
+    .site-nav .site-nav__write {
+        display: none;
+    }
+
+    .site-nav a,
+    .theme-toggle {
+        flex-direction: row;
+        gap: var(--space-2);
+        font-size: var(--text-lg);
+        letter-spacing: 0.1em;
+        padding: 0.45em 0.9em;
+    }
+
+    .nav-icon {
+        width: 1.5em;
+        height: 1.5em;
+    }
+
+    .site-nav a::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0.9em;
+        right: 0.9em;
+        height: 2px;
+        background: var(--header-accent);
+        transform: scaleX(0);
+        transition: transform var(--transition);
+    }
+
+    .site-nav a:hover::after {
+        transform: scaleX(1);
+    }
+}
+
 /* ============================================================
    MAIN CONTENT
    ============================================================ */
@@ -446,6 +515,12 @@ main {
     max-width: var(--max-width);
     margin: 0 auto;
     padding: var(--space-8) var(--space-2);
+}
+
+@media (1024px <= width) {
+    main {
+        padding: var(--space-12) var(--space-8);
+    }
 }
 
 /* ============================================================
@@ -485,6 +560,20 @@ main {
     display: grid;
     column-gap: 1.25rem;     /* 20px */
     row-gap: 2.8125rem;      /* 45px */
+}
+
+@media (640px <= width) {
+    .posts-grid,
+    .articles-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (1024px <= width) {
+    .posts-grid,
+    .articles-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
 
 .team-grid {
@@ -1170,6 +1259,18 @@ main {
     }
 }
 
+@media (769px <= width) {
+    .article .article-content {
+        padding-left: calc(2rem + var(--space-4));
+    }
+
+    .article .article-content > .pullquote {
+        margin-left: calc(-6rem - var(--space-4));
+        flex-direction: row;
+        gap: var(--space-2);
+    }
+}
+
 /* ============================================================
    LIST PAGE
    ============================================================ */
@@ -1352,95 +1453,6 @@ main {
 [data-theme="dark"] { color-scheme: dark; }
 
 /* ============================================================
-   RESPONSIVE - TABLET
-   ============================================================ */
-@media (640px <= width) {
-    :root {
-        --text-5xl: 4rem;
-    }
-
-    .posts-grid,
-    .articles-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-}
-
-/* ============================================================
-   RESPONSIVE - DESKTOP
-   ============================================================ */
-@media (1024px <= width) {
-    :root {
-        --text-5xl: 5rem;
-    }
-
-    .header-inner {
-        padding-inline: var(--space-4);
-        gap: var(--space-6);
-        reading-flow: flex-visual;
-    }
-
-    .theme-toggle {
-        order: 1;
-    }
-
-    .site-logo__img {
-        margin-inline: var(--space-3);
-    }
-
-    .site-nav {
-        justify-content: flex-end;
-        flex: none;
-        margin-inline-start: auto;
-    }
-
-    /* The banner's "Dołącz do nas" leads there too. */
-    .site-nav .site-nav__write {
-        display: none;
-    }
-
-    .site-nav a,
-    .theme-toggle {
-        flex-direction: row;
-        gap: var(--space-2);
-        font-size: var(--text-lg);
-        letter-spacing: 0.1em;
-        padding: 0.45em 0.9em;
-    }
-
-    .nav-icon {
-        width: 1.5em;
-        height: 1.5em;
-    }
-
-    .site-nav a::after {
-        content: '';
-        position: absolute;
-        bottom: 0;
-        left: 0.9em;
-        right: 0.9em;
-        height: 2px;
-        background: var(--header-accent);
-        transform: scaleX(0);
-        transition: transform var(--transition);
-    }
-
-    .site-nav a:hover::after {
-        transform: scaleX(1);
-    }
-
-    main {
-        padding: var(--space-12) var(--space-8);
-    }
-
-    .posts-grid,
-    .articles-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-
-}
-
-/* ============================================================
    EDITION PAGE
    ============================================================ */
 .edition-banner {
@@ -1478,18 +1490,6 @@ main {
        sticking out; quotes that fit are not affected. */
     max-width: 100%;
     overflow-wrap: break-word;
-}
-
-@media (769px <= width) {
-    .article .article-content {
-        padding-left: calc(2rem + var(--space-4));
-    }
-
-    .article .article-content > .pullquote {
-        margin-left: calc(-6rem - var(--space-4));
-        flex-direction: row;
-        gap: var(--space-2);
-    }
 }
 
 /* ============================================================
