@@ -415,7 +415,10 @@ a:hover {
         z-index: 100;
         /* Keep in sync with body padding-bottom. */
         height: calc(var(--bottom-bar-height) + env(safe-area-inset-bottom));
-        padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+        padding-top: 0;
+        padding-right: max(var(--space-2), env(safe-area-inset-right), calc((100% - 40rem) / 2));
+        padding-bottom: env(safe-area-inset-bottom);
+        padding-left: max(var(--space-2), env(safe-area-inset-left), calc((100% - 40rem) / 2));
         background: var(--header-bg);
         border-top: 4px solid var(--accent);
     }
