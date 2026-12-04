@@ -20,7 +20,7 @@
 
     {{ if $nlOpen }}
     {{ with $nlPage }}
-    <section class="subscribe-feed" id="newsletter">
+    <section class="subscribe-panel" id="newsletter">
         <h2 class="subscribe-feed__title">Newsletter</h2>
         <p>Damy Ci znać o premierze każdego nowego numeru, a od czasu do czasu napiszemy też o innych ważnych sprawach.</p>
         <a class="subscribe-button subscribe-feed__link" href="{{ .RelPermalink }}">Zapisz się</a>
@@ -28,14 +28,14 @@
     {{ end }}
     {{ end }}
 
-    <section class="subscribe-feed" id="artykuly">
+    <section class="subscribe-panel" id="artykuly">
         <h2 class="subscribe-feed__title">Artykuły</h2>
         <p>Wszystkie nowe artykuły w czytniku RSS, np. Feedly, Inoreader, NetNewsWire albo Thunderbird. Wklej w nim ten adres:</p>
         {{ partial "feed-address.html" ("index.xml" | absURL) }}
     </section>
 
     {{ with site.Params.podcast.feedURL }}
-    <section class="subscribe-feed" id="podcast">
+    <section class="subscribe-panel" id="podcast">
         <h2 class="subscribe-feed__title">Podcast</h2>
         {{- with site.Params.podcast.platforms }}
         <p>Artykuły do słuchania, czytane głosem syntetycznym.</p>
@@ -58,7 +58,7 @@
     {{ end }}
 
     {{ with site.Params.social }}
-    <section class="subscribe-feed" id="media-spolecznosciowe">
+    <section class="subscribe-panel" id="media-spolecznosciowe">
         <h2 class="subscribe-feed__title">Media społecznościowe</h2>
         <ul class="subscribe-social">
             {{ range . }}<li><a href="{{ .url }}" rel="me">{{ .name }}</a></li>

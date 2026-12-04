@@ -17,7 +17,7 @@
 {{- $thanks := site.GetPage "/pages/newsletter-sprawdz-skrzynke" -}}
 {{- $privacy := site.GetPage "/pages/polityka-prywatnosci" -}}
 {{- if and $url $list }}
-<form class="newsletter-form" method="post" action="{{ $url }}/subscription/form" accept-charset="UTF-8">
+<form class="newsletter-form subscribe-panel" method="post" action="{{ $url }}/subscription/form" accept-charset="UTF-8">
     <input type="hidden" name="l" value="{{ $list }}">
     {{- with $thanks }}
     <input type="hidden" name="next" value="{{ .Permalink }}">
