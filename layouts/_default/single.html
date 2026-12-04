@@ -20,7 +20,7 @@
             <time class="article-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
             <h1 class="article-title">{{ .Title }}</h1>
             {{ with $authors }}
-            <p class="article-author">{{ partial "author-names.html" (dict "authors" .) }}</p>
+            <p class="article-author">{{ partial "author-names.html" (dict "authors" . "linkClass" "article-author-link") }}</p>
             {{ end }}
             {{ if eq .Section "artykuly" }}{{ partial "podcast-player.html" . }}{{ end }}
         </div>
