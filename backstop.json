@@ -15,6 +15,8 @@
     {"label": "subscribe", "url": "http://localhost:1313/test/subskrybuj/"},
     {"label": "about", "url": "http://localhost:1313/test/pages/about/"},
     {"label": "editions", "url": "http://localhost:1313/test/wydania/"},
+    {"label": "newsletter", "url": "http://localhost:1313/test/newsletter/"},
+    {"label": "privacy-policy", "url": "http://localhost:1313/test/polityka-prywatnosci/"},
     {"label": "nav-dark", "url": "http://localhost:1313/test/", "selectors": [".site-header", ".site-nav"], "onBeforeScript": "theme.js", "theme": "dark"},
     {"label": "nav-light", "url": "http://localhost:1313/test/", "selectors": [".site-header", ".site-nav"], "onBeforeScript": "theme.js", "theme": "light"},
     {"label": "nav-hover", "url": "http://localhost:1313/test/", "selectors": [".site-header", ".site-nav"], "onReadyScript": "interactions.js", "hoverSelector": ".site-nav a", "postInteractionWait": 300},
