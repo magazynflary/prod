@@ -891,15 +891,19 @@ main {
     color: var(--gray);
 }
 
-.article-byline .article-edition-link {
+.article-byline .article-edition-link,
+.article .article-tags .tag {
     display: block;
     font-family: var(--font-display);
     font-size: var(--text-base);
     font-variant-caps: all-small-caps;
-    font-weight: 700;
     letter-spacing: 0.04em;
     text-align: center;
     text-transform: none;
+}
+
+.article-byline .article-edition-link {
+    font-weight: 700;
     padding: var(--space-2);
 }
 
@@ -926,14 +930,7 @@ main {
 }
 
 .article .article-tags .tag {
-    text-align: center;
-    display: block;
-    font-family: var(--font-display);
-    font-size: var(--text-base);
-    font-variant-caps: all-small-caps;
     font-weight: 400;
-    letter-spacing: 0.04em;
-    text-transform: none;
 }
 
 .article-headline {
