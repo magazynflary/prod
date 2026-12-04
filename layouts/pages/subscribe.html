@@ -21,25 +21,25 @@
     {{ if $nlOpen }}
     {{ with $nlPage }}
     <section class="subscribe-panel" id="newsletter">
-        <h2 class="subscribe-feed__title">Newsletter</h2>
+        <h2 class="subscribe-panel__title">Newsletter</h2>
         <p>Damy Ci znać o premierze każdego nowego numeru, a od czasu do czasu napiszemy też o innych ważnych sprawach.</p>
-        <a class="subscribe-button subscribe-feed__link" href="{{ .RelPermalink }}">Zapisz się</a>
+        <a class="subscribe-button subscribe-panel__link" href="{{ .RelPermalink }}">Zapisz się</a>
     </section>
     {{ end }}
     {{ end }}
 
     <section class="subscribe-panel" id="artykuly">
-        <h2 class="subscribe-feed__title">Artykuły</h2>
+        <h2 class="subscribe-panel__title">Artykuły</h2>
         <p>Wszystkie nowe artykuły w czytniku RSS, np. Feedly, Inoreader, NetNewsWire albo Thunderbird. Wklej w nim ten adres:</p>
         {{ partial "feed-address.html" ("index.xml" | absURL) }}
     </section>
 
     {{ with site.Params.podcast.feedURL }}
     <section class="subscribe-panel" id="podcast">
-        <h2 class="subscribe-feed__title">Podcast</h2>
+        <h2 class="subscribe-panel__title">Podcast</h2>
         {{- with site.Params.podcast.platforms }}
         <p>Artykuły do słuchania, czytane głosem syntetycznym.</p>
-        <ul class="subscribe-feed__platforms">
+        <ul class="subscribe-panel__platforms">
             {{ range . }}<li><a class="subscribe-button" href="{{ .url }}" rel="noopener">Słuchaj na {{ .name }}</a></li>
             {{ end }}
         </ul>
@@ -48,7 +48,7 @@
         <p>Artykuły do słuchania, czytane głosem syntetycznym. Wklej ten adres w aplikacji podcastowej:</p>
         {{- end }}
         {{ partial "feed-address.html" . }}
-        <ul class="subscribe-feed__apps">
+        <ul class="subscribe-panel__apps">
             <li><strong>Apple Podcasts</strong> – Biblioteka, menu „…”, „Obserwuj program przez URL”.</li>
             <li><strong>AntennaPod</strong> – „Dodaj podcast”, „Dodaj podcast przez adres RSS”.</li>
             <li><strong>Pocket Casts</strong> – wklej adres w wyszukiwarce.</li>
@@ -59,7 +59,7 @@
 
     {{ with site.Params.social }}
     <section class="subscribe-panel" id="media-spolecznosciowe">
-        <h2 class="subscribe-feed__title">Media społecznościowe</h2>
+        <h2 class="subscribe-panel__title">Media społecznościowe</h2>
         <ul class="subscribe-social">
             {{ range . }}<li><a href="{{ .url }}" rel="me">{{ .name }}</a></li>
             {{ end }}
