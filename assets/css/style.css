@@ -498,6 +498,85 @@ a:hover {
     }
 }
 
+/* Phones whose browser has no Popover API (iOS Safari < 17, Chrome < 114,
+   Firefox < 125): the "Menu" button cannot open the menu, so the menu stays
+   in the header - on its own row under the logo and "Styl", wrapping onto a
+   second row when needed, every item at least 44 x 44 px. The header does
+   not stick to the top here, as it is two or three rows tall. Browsers with
+   the API skip this block. Very old browsers without @supports selector()
+   (Safari 14.1 / Chrome 83 / Firefox 69, MDN) may skip it too and keep the
+   squeezed header (~0.06% of traffic, accepted).
+   These browsers are old, so only old features: flexbox, flex-wrap, order
+   (iOS 9), @supports (iOS 9), custom properties (iOS 10); fixed sizes, no
+   clamp() (iOS 13.4, Firefox 75), no flex gap (iOS 14.5), no :has() (iOS
+   15.4), no container queries (iOS 16) - caniuse; physical padding and
+   margins, not padding-inline / margin-block (Chrome 87 - MDN; Chrome 83-86
+   do read this block). */
+@supports not selector(:popover-open) {
+    @media (max-width: 639px) {
+        .site-header {
+            position: static;
+        }
+
+        .header-inner {
+            flex-wrap: wrap;
+            padding-left: var(--space-4);
+            padding-right: var(--space-4);
+        }
+
+        /* The logo leaves room for "Styl" (44 px + the 8 px gap), so both
+           stay on the first row; it narrows below ~220 px (135.5 px logo
+           + 52 px + 32 px header padding). */
+        .site-logo {
+            flex-shrink: 1;
+            min-width: 0;
+            max-width: calc(100% - 52px);
+        }
+
+        .site-logo__img {
+            height: calc(1em + 2 * var(--space-2));
+            margin-top: calc(-1 * var(--space-2));
+            margin-bottom: calc(-1 * var(--space-2));
+            min-width: 0;
+            max-width: 100%;
+        }
+
+        /* .header-inner: the general .theme-toggle rule comes later in
+           this file. "Styl" is a 44 x 44 px target like the menu items. */
+        .header-inner .theme-toggle {
+            justify-content: center;
+            min-width: 44px;
+            min-height: 44px;
+            font-size: var(--text-2xs);
+        }
+
+        .site-nav,
+        .site-nav[popover] {
+            order: 1;
+            flex: 0 0 100%;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 100%;
+            margin: var(--space-3) 0 0;
+            overflow: visible;
+        }
+
+        .site-nav a {
+            flex: 1 0 auto;
+            justify-content: center;
+            min-width: 44px;
+            min-height: 44px;
+            font-size: var(--text-2xs);
+        }
+
+        .site-nav .nav-icon,
+        .header-inner .theme-toggle .nav-icon {
+            width: 1.25rem;
+            height: 1.25rem;
+        }
+    }
+}
+
 /* ============================================================
    MAIN CONTENT
    ============================================================ */
