@@ -272,8 +272,8 @@ a:hover {
     flex-shrink: 0;
 }
 
-/* No hamburger menu. All five sections stay visible in the header at every
-   width. Why visible navigation beats a menu button:
+/* No hamburger menu. All sections stay visible at every width. Why visible
+   navigation beats a menu button:
    - Nielsen Norman Group, "Hamburger Menus and Hidden Navigation Hurt UX"
      (2016): hidden content goes unused. On desktop, readers used hidden
      navigation about half as often as visible navigation; on phones, about

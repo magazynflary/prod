@@ -140,10 +140,6 @@
                 {{ partial "site-logo.html" . }}
             </a>
             <nav class="site-nav" aria-label="Menu główne">
-                <a href="{{ .Site.Home.Permalink }}">
-                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="4" y="2" width="16" height="20"/><rect x="7" y="6" width="10" height="2" fill="white" opacity="0.4"/><rect x="7" y="10" width="10" height="1" fill="white" opacity="0.3"/><rect x="7" y="13" width="10" height="1" fill="white" opacity="0.3"/><rect x="7" y="16" width="6" height="1" fill="white" opacity="0.3"/></svg>
-                    <span>Artykuły</span>
-                </a>
                 <a href="{{ with site.GetPage "/wydania" }}{{ .RelPermalink }}{{ end }}">
                     <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="2" y="2" width="9" height="9"/><rect x="13" y="2" width="9" height="9" opacity="0.6"/><rect x="2" y="13" width="9" height="9" opacity="0.6"/><rect x="13" y="13" width="9" height="9"/></svg>
                     <span>Wydania</span>

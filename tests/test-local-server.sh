@@ -139,9 +139,8 @@ test_http "Strona ma charset UTF-8" "http://localhost:$PORT/" "UTF-8"
 test_http "Strona ma viewport" "http://localhost:$PORT/" "viewport"
 test_http "Strona ma link do CSS" "http://localhost:$PORT/" "/css/style.min"
 
-# Test 8: Nawigacja (Artykuły = home page, baseof.html)
+# Test 8: Nawigacja (the logo links to the home page, baseof.html)
 test_http "Nawigacja zawiera link do strony głównej" "http://localhost:$PORT/" "href=\"http://localhost:$PORT/\""
-test_http "Nawigacja zawiera tekst Artykuły w nav" "http://localhost:$PORT/" '<span>Artykuły</span>'
 test_http "Nawigacja zawiera link Wydania" "http://localhost:$PORT/" 'href="/wydania/"'
 test_http "Nawigacja zawiera tekst Wydania w nav" "http://localhost:$PORT/" '<span>Wydania</span>'
 
