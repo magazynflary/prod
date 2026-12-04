@@ -237,7 +237,6 @@ a:hover {
 }
 
 .site-logo {
-    font-size: var(--text-2xl);
     color: var(--header-text);
     display: flex;
     align-items: center;
@@ -246,9 +245,8 @@ a:hover {
 
 .site-logo__img {
     display: block;
-    height: calc(1em + 2 * var(--space-4));
+    height: clamp(3rem, 15vw, 3.5rem);
     width: auto;
-    margin-block: calc(-1 * var(--space-4));
     overflow: visible;
 }
 
@@ -267,8 +265,8 @@ a:hover {
 }
 
 .nav-icon {
-    width: clamp(0.875rem, 4.5vw, 1.75rem);
-    height: clamp(0.875rem, 4.5vw, 1.75rem);
+    width: 1.5rem;
+    height: 1.5rem;
     flex-shrink: 0;
 }
 
@@ -324,7 +322,8 @@ a:hover {
     align-items: center;
     gap: var(--space-half);
     font-family: var(--font-display);
-    font-size: var(--text-2xs);
+    font-size: clamp(0.625rem, 3.2vw, 0.75rem);
+    line-height: 1.2;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--header-text);
@@ -346,20 +345,35 @@ a:hover {
     opacity: 1;
 }
 
-.site-nav a::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: var(--space-3);
-    right: var(--space-3);
-    height: 2px;
-    background: var(--header-accent);
-    transform: scaleX(0);
-    transition: transform var(--transition);
-}
+@media (width < 1024px) {
+    :root {
+        --bottom-bar-height: 3.5rem;
+    }
 
-.site-nav a:hover::after {
-    transform: scaleX(1);
+    body {
+        /* End of body should not be covered by the navigation bar. Keep in sync with .site-nav height. */
+        padding-bottom: calc(var(--bottom-bar-height) + env(safe-area-inset-bottom));
+    }
+
+    .site-header {
+        position: static;
+    }
+
+    .site-nav {
+        position: fixed;
+        inset: auto 0 0;
+        z-index: 100;
+        /* Keep in sync with body padding-bottom. */
+        height: calc(var(--bottom-bar-height) + env(safe-area-inset-bottom));
+        padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+        background: var(--header-bg);
+        border-top: 4px solid var(--accent);
+    }
+
+    .site-nav a {
+        flex: 1;
+        justify-content: center;
+    }
 }
 
 /* ============================================================
@@ -1449,25 +1463,23 @@ main {
     }
 
     .header-inner {
-        padding: var(--space-5) var(--space-8);
+        padding-inline: var(--space-4);
         gap: var(--space-6);
     }
 
-    .site-logo {
-        font-size: var(--text-4xl);
-    }
-
-    /* The same size as the former <img> with padding: an inline SVG scales
-       its drawing to the padded box, so the space is a margin here. */
     .site-logo__img {
-        height: calc(1em + 2 * var(--space-5) - 2 * var(--space-3));
-        margin: calc(-1 * var(--space-5) + var(--space-3)) var(--space-3);
+        margin-inline: var(--space-3);
     }
 
     .site-nav {
         justify-content: flex-end;
         flex: none;
         margin-inline-start: auto;
+    }
+
+    /* The banner's "Dołącz do nas" leads there too. */
+    .site-nav .site-nav__write {
+        display: none;
     }
 
     .site-nav a,
@@ -1485,8 +1497,19 @@ main {
     }
 
     .site-nav a::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
         left: 0.9em;
         right: 0.9em;
+        height: 2px;
+        background: var(--header-accent);
+        transform: scaleX(0);
+        transition: transform var(--transition);
+    }
+
+    .site-nav a:hover::after {
+        transform: scaleX(1);
     }
 
     main {
@@ -1694,5 +1717,6 @@ main {
     body {
         background: white;
         color: black;
+        padding-bottom: 0;
     }
 }
