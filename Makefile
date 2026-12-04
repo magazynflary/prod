@@ -62,14 +62,21 @@ validate-ready:
 BACKSTOP_HUGO_ENV = HUGO_PARAMS_NEWSLETTER_URL=http://localhost:1313/test/no-listmonk \
 	HUGO_PARAMS_NEWSLETTER_LISTUUID=00000000-0000-0000-0000-000000000000
 
+# Another server on port 1313 (e.g. make hugo-cms) would be tested instead:
+# our Hugo would fall back to another port, without the settings above.
+BACKSTOP_PORT_CHECK = if curl -so /dev/null http://localhost:1313/; then \
+	echo "port 1313 in use: stop the other Hugo server first" >&2; exit 1; fi
+
 # make hugo in the background for the run; pkill: make does not pass the kill on to hugo.
 backstop-ref:
-	@$(BACKSTOP_HUGO_ENV) $(MAKE) hugo > /tmp/hugo-backstop.log 2>&1 & trap 'pkill -P $$!' EXIT; \
+	@$(BACKSTOP_PORT_CHECK); \
+	$(BACKSTOP_HUGO_ENV) $(MAKE) hugo > /tmp/hugo-backstop.log 2>&1 & trap 'pkill -P $$!' EXIT; \
 	until curl -so /dev/null http://localhost:1313/; do kill -0 $$! || exit 1; sleep 0.5; done; \
 	npx -p backstopjs backstop reference
 
 backstop-test:
-	@$(BACKSTOP_HUGO_ENV) $(MAKE) hugo > /tmp/hugo-backstop.log 2>&1 & trap 'pkill -P $$!' EXIT; \
+	@$(BACKSTOP_PORT_CHECK); \
+	$(BACKSTOP_HUGO_ENV) $(MAKE) hugo > /tmp/hugo-backstop.log 2>&1 & trap 'pkill -P $$!' EXIT; \
 	until curl -so /dev/null http://localhost:1313/; do kill -0 $$! || exit 1; sleep 0.5; done; \
 	npx -p backstopjs backstop test
 
