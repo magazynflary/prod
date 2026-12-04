@@ -1380,6 +1380,11 @@ main {
     .header-inner {
         padding-inline: var(--space-4);
         gap: var(--space-6);
+        reading-flow: flex-visual;
+    }
+
+    .theme-toggle {
+        order: 1;
     }
 
     .site-logo__img {
