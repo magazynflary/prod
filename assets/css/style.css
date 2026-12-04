@@ -130,6 +130,11 @@ input, textarea, button {
     color: var(--on-accent);
 }
 
+:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+}
+
 /* ============================================================
    TYPOGRAPHY
    ============================================================ */
@@ -213,13 +218,6 @@ a:hover {
     background: var(--accent-dark);
 }
 
-.subscribe-button:focus-visible {
-    outline: 3px solid var(--focus);
-    outline-offset: 2px;
-}
-
-/* Address to subscribe with: feed URL (feed-address.html), e-mail
-   (newsletter-form.html). Next to a .button in a wrapping row. */
 .subscribe-address {
     flex: 1 1 16rem;
     min-width: 0;
@@ -229,11 +227,6 @@ a:hover {
     background: var(--surface);
     border: 2px solid var(--text);
     border-radius: 0;
-}
-
-.subscribe-address:focus-visible {
-    outline: 3px solid var(--focus);
-    outline-offset: 2px;
 }
 
 /* ============================================================
@@ -1052,11 +1045,6 @@ main {
     font-size: var(--text-sm);
 }
 
-.article-audio__subscribe:focus-visible {
-    outline: 3px solid var(--focus);
-    outline-offset: 2px;
-}
-
 .feed-address [hidden] {
     display: none;
 }
@@ -1267,11 +1255,6 @@ main {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
-}
-
-.newsletter-form__consent input:focus-visible {
-    outline: 3px solid var(--focus);
-    outline-offset: 2px;
 }
 
 .newsletter-form__consent {
