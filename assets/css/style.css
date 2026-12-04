@@ -1017,6 +1017,22 @@ main {
     font-size: var(--text-lg);
 }
 
+.article .article-content {
+    grid-column: 2;
+    grid-row: 3;
+    font-size: var(--text-base);
+}
+
+.article .article-content > p:first-of-type::first-letter {
+    font-family: var(--font-display);
+    font-size: 4.5em;
+    line-height: 0.75;
+    float: left;
+    margin-right: 0.06em;
+    margin-top: 0.04em;
+    color: var(--text-soft);
+}
+
 /* Audio player (partials/podcast-player.html) - only on articles with a recording. */
 .article-audio {
     display: flex;
@@ -1067,7 +1083,32 @@ main {
     font-size: var(--text-sm);
 }
 
-/* End of an article (partials/subscribe-cta.html). */
+.subscribe-panel__link {
+    align-self: flex-start;
+}
+
+.subscribe-panel__platforms {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.subscribe-panel__platforms .subscribe-button {
+    display: inline-block;
+}
+
+.subscribe-social {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+}
+
+.subscribe-social a {
+    font-weight: 700;
+}
+
 .subscribe-cta {
     grid-column: 1 / -1;
     grid-row: 5;
@@ -1085,51 +1126,6 @@ main {
 .subscribe-cta__text {
     flex: 1 1 20rem;
     margin: 0;
-}
-
-.subscribe-social {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-6);
-}
-
-.subscribe-social a {
-    font-weight: 700;
-}
-
-/* The newsletter's link on /subskrybuj/: a button, not stretched. */
-.subscribe-panel__link {
-    align-self: flex-start;
-}
-
-/* The podcast's platforms on /subskrybuj/ (params.podcast.platforms): a
-   wrapping row of buttons. */
-.subscribe-panel__platforms {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-}
-
-.subscribe-panel__platforms .subscribe-button {
-    display: inline-block;
-}
-
-.article .article-content {
-    grid-column: 2;
-    grid-row: 3;
-    font-size: var(--text-base);
-}
-
-.article .article-content > p:first-of-type::first-letter {
-    font-family: var(--font-display);
-    font-size: 4.5em;
-    line-height: 0.75;
-    float: left;
-    margin-right: 0.06em;
-    margin-top: 0.04em;
-    color: var(--text-soft);
 }
 
 @media (width < 769px) {
