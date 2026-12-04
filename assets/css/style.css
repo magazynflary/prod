@@ -49,7 +49,6 @@
     --font-display: var(--font-body);
 
     /* Type Scale - Mobile First */
-    --text-2xs: 0.5rem;
     --text-xs: 0.75rem;
     --text-sm: 0.875rem;
     --text-base: 1.0625rem;
@@ -371,21 +370,25 @@ a:hover {
     min-width: 0;
 }
 
-.site-nav a {
+.site-nav a,
+.theme-toggle {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: var(--space-half);
+    padding: var(--space-1);
     font-family: var(--font-display);
     font-size: clamp(0.625rem, 3.2vw, 0.75rem);
-    line-height: 1.2;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--header-text);
-    padding: var(--space-1);
-    position: relative;
     opacity: 0.85;
     transition: opacity var(--transition);
+}
+
+.site-nav a {
+    line-height: 1.2;
+    position: relative;
 }
 
 .site-nav .site-nav__write span {
@@ -1348,19 +1351,7 @@ main {
 .theme-toggle {
     background: none;
     border: none;
-    color: var(--header-text);
     cursor: pointer;
-    padding: var(--space-1);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-half);
-    font-family: var(--font-display);
-    font-size: var(--text-2xs);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    opacity: 0.85;
-    transition: opacity var(--transition);
     flex-shrink: 0;
 }
 
