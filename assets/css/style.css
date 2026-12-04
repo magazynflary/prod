@@ -229,6 +229,12 @@ a:hover {
     border-radius: 0;
 }
 
+.address-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
 /* ============================================================
    HEADER
    ============================================================ */
@@ -1059,12 +1065,6 @@ main {
     font-size: var(--text-sm);
 }
 
-.feed-address {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-}
-
 .feed-address__url {
     font-size: var(--text-sm);
 }
@@ -1269,12 +1269,6 @@ main {
 
 .newsletter-form__label {
     font-weight: 700;
-}
-
-.newsletter-form__row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
 }
 
 .newsletter-form__consent {

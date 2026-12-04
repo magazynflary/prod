@@ -1,7 +1,7 @@
 {{- /* A feed address to copy: the address as selectable text, a "copy" button
        and a plain link. The button needs JavaScript and the Clipboard API; it
        stays hidden without them, the address can still be selected by hand. */ -}}
-<div class="feed-address">
+<div class="address-row">
     <input class="subscribe-address feed-address__url" type="text" value="{{ . }}" readonly aria-label="Adres feedu" onfocus="this.select()">
     <button class="subscribe-button" type="button" hidden>Kopiuj adres</button>
 </div>
