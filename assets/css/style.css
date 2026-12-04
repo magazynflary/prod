@@ -1236,11 +1236,27 @@ main {
     width: 100%;
     max-width: var(--max-width);
     margin: 0 auto;
-    display: flex;
-    justify-content: space-between;
+    padding-block: var(--space-4);
+    display: grid;
     align-items: center;
-    flex-wrap: wrap;
-    gap: var(--space-4);
+    gap: var(--space-2) var(--space-6);
+}
+
+@media (640px <= width) {
+    .footer-inner {
+        grid-template-columns: auto auto;
+        justify-content: space-between;
+    }
+
+    .footer-inner > :nth-child(even) {
+        justify-self: end;
+    }
+}
+
+@media (1024px <= width) {
+    .footer-inner {
+        grid-template-columns: repeat(4, auto);
+    }
 }
 
 .footer-text,
