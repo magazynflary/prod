@@ -12,8 +12,8 @@
 {{- $nl := site.Params.newsletter | default dict }}
 {{- $nlPage := site.GetPage "/pages/newsletter" }}
 {{- $nlOpen := and $nl.url $nl.listuuid $nlPage }}
-<div class="subscribe-page">
-    <h1 class="subscribe-page__title">{{ .Title }}</h1>
+<div class="text-page">
+    <h1 class="text-page__title">{{ .Title }}</h1>
     <div class="article-content">
         {{ partial "polish-orphans.html" .Content }}
     </div>

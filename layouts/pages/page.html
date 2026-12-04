@@ -1,8 +1,8 @@
 {{ define "main" }}
 {{- /* A plain text page (layout: page): the title and the text from the
-       CMS - e.g. the privacy policy. Same column as the newsletter page. */ -}}
-<div class="newsletter-page">
-    <h1 class="newsletter-page__title">{{ .Title }}</h1>
+       CMS - e.g. the privacy policy. */ -}}
+<div class="text-page">
+    <h1 class="text-page__title">{{ .Title }}</h1>
     <div class="article-content">
         {{ partial "polish-orphans.html" .Content }}
     </div>
