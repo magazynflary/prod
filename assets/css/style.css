@@ -73,6 +73,8 @@
     /* Layout */
     --max-width: 1280px;
     --content-width: 720px;
+    --card-image-aspect: 390/290;
+    --banner-aspect: 1200/350;
 
     /* Effects */
     --shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
@@ -545,7 +547,7 @@ main {
 .post-card__image-wrapper {
     width: calc(100% + 2 * var(--space-6));
     margin: calc(-1 * var(--space-6)) calc(-1 * var(--space-6)) var(--space-4) calc(-1 * var(--space-6));
-    aspect-ratio: 390/290;
+    aspect-ratio: var(--card-image-aspect);
     overflow: hidden;
     transform: translateZ(0);
 }
@@ -560,7 +562,7 @@ main {
 }
 
 .post-card__image {
-    aspect-ratio: 390/290;
+    aspect-ratio: var(--card-image-aspect);
 }
 
 .articles-grid {
@@ -574,7 +576,7 @@ main {
 .edition-card .post-card__image-wrapper,
 .edition-banner__image-wrapper {
     position: relative;
-    aspect-ratio: 1200/350;
+    aspect-ratio: var(--banner-aspect);
     overflow: hidden;
 }
 
@@ -585,7 +587,7 @@ main {
 
 .edition-card .post-card__image {
     /* object-position is computed against the img box, not the wrapper — must match wrapper ratio. */
-    aspect-ratio: 1200/350;
+    aspect-ratio: var(--banner-aspect);
 }
 
 /* Title bar — sibling block below edition image, issue + title share cream bg.
@@ -782,7 +784,7 @@ main {
 
 .post-card--featured .post-card__image-wrapper,
 .post-card--featured .post-card__image {
-    aspect-ratio: 1200/350;
+    aspect-ratio: var(--banner-aspect);
 }
 
 /* Mobile single-column: separate featured from rest with a red rule. */
@@ -838,7 +840,7 @@ main {
 }
 
 .article-image-figure .article-image {
-    aspect-ratio: 1200/350;
+    aspect-ratio: var(--banner-aspect);
 }
 
 .article-image-credit {
@@ -1467,7 +1469,7 @@ main {
 }
 
 .edition-banner__image {
-    aspect-ratio: 1200/350;
+    aspect-ratio: var(--banner-aspect);
 }
 
 .edition-banner__date {
