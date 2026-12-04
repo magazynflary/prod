@@ -334,6 +334,10 @@ a:hover {
     transition: opacity var(--transition);
 }
 
+.site-nav .site-nav__write {
+    color: var(--header-accent);
+}
+
 .site-nav a:hover,
 .site-nav a:focus-visible,
 .theme-toggle:hover,
