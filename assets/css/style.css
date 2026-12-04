@@ -10,35 +10,38 @@
    CSS CUSTOM PROPERTIES
    ============================================================ */
 :root {
-    /* Color Palette - Light (default). Dark overrides in [data-theme="dark"]. */
+    /* Theme: system preference unless the toggle sets data-theme.
+       light-dark(light value, dark value) per token. */
+    color-scheme: light dark;
+
     /* Accent: the logo's orange. --accent fills (buttons, tags, bars,
        borders) with --on-accent text on it; --accent-text for text on the
        page background, darker in the light theme for contrast (5.2:1);
        --focus for focus outlines (at least 3:1). */
-    --accent: #e58c23;
+    --accent: light-dark(#e58c23, lab(66.78% 29.64 64.71));
     --accent-dark: lab(56.78% 29.64 64.71);
-    --accent-text: lab(45% 32 62);
+    --accent-text: light-dark(lab(45% 32 62), lab(66.78% 29.64 64.71));
     --focus: var(--accent-text);
     /* Header: light in the light theme, black in the dark one; the logo is
        inline SVG (partials/site-logo.html), so its subtitle and outline
        follow the theme. */
     --header-bg: var(--bg);
-    --header-text: var(--text);
-    --header-accent: var(--accent-text);
-    --logo-subtitle: lab(7% 0 0);
-    --logo-outline: lab(7% 0 0);
+    --header-text: light-dark(var(--text), var(--white));
+    --header-accent: light-dark(var(--accent-text), #e58c23);
+    --logo-subtitle: light-dark(lab(7% 0 0), #ececec);
+    --logo-outline: light-dark(lab(7% 0 0), transparent);
     --white: lab(95% 0 15);
     --black: lab(7% 0 0);
-    --gray-dark: lab(25% 0 0);
-    --gray: lab(45% 0 0);
+    --gray-dark: light-dark(lab(25% 0 0), lab(80% 0 0));
+    --gray: light-dark(lab(45% 0 0), lab(80% 0 0));
     --gray-soft: lab(70% 0 0);
-    --gray-light: lab(85% 0 0);
-    --bg: lab(98% 0 0);
-    --text: var(--black);
+    --gray-light: light-dark(lab(85% 0 0), lab(25% 0 0));
+    --bg: light-dark(lab(98% 0 0), var(--black));
+    --text: light-dark(var(--black), lab(90% 0 0));
     --text-soft: var(--gray-soft);
-    --surface: lab(100% 0 0);
-    --surface-light: lab(85% 0 15);
-    --on-surface-light: var(--black);
+    --surface: light-dark(lab(100% 0 0), var(--black));
+    --surface-light: light-dark(lab(85% 0 15), lab(22% 4 14));
+    --on-surface-light: light-dark(var(--black), var(--white));
     --on-accent: var(--black);
 
     /* Typography - System Fonts Only */
@@ -1390,55 +1393,13 @@ main {
 [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
 
-/* ============================================================
-   DARK THEME
-   ============================================================ */
 @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-        --accent: lab(66.78% 29.64 64.71);
-        --accent-dark: lab(56.78% 29.64 64.71);
-        --accent-text: lab(66.78% 29.64 64.71);
-        --focus: var(--accent-text);
-        --header-bg: var(--black);
-        --header-text: var(--white);
-        --header-accent: #e58c23;
-        --logo-subtitle: #ececec;
-        --logo-outline: none;
-        --gray-dark: lab(80% 0 0);
-        --gray: lab(80% 0 0);
-        --gray-light: lab(25% 0 0);
-        --bg: lab(7% 0 0);
-        --text: lab(90% 0 0);
-        --surface: lab(7% 0 0);
-        --surface-light: lab(22% 4 14);
-        --on-surface-light: var(--white);
-        --on-accent: var(--black);
-    }
-
     :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: none; }
     :root:not([data-theme="light"]) .theme-toggle .icon-sun { display: block; }
 }
 
-[data-theme="dark"] {
-    --accent: lab(66.78% 29.64 64.71);
-    --accent-dark: lab(56.78% 29.64 64.71);
-    --accent-text: lab(66.78% 29.64 64.71);
-    --focus: var(--accent-text);
-    --header-bg: var(--black);
-    --header-text: var(--white);
-    --header-accent: #e58c23;
-    --logo-subtitle: #ececec;
-    --logo-outline: none;
-    --gray-dark: lab(80% 0 0);
-    --gray: lab(80% 0 0);
-    --gray-light: lab(25% 0 0);
-    --bg: lab(7% 0 0);
-    --text: lab(98% 0 0);
-    --surface: lab(7% 0 0);
-    --surface-light: lab(22% 4 14);
-    --on-surface-light: var(--white);
-    --on-accent: var(--black);
-}
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }
 
 /* ============================================================
    RESPONSIVE - TABLET
