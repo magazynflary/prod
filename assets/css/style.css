@@ -119,6 +119,9 @@ img {
     display: block;
 }
 
+[hidden] {
+    display: none;
+}
 
 article, section, header, footer, nav, main, div, a, span, img,
 input, textarea, button {
@@ -994,10 +997,6 @@ main {
     width: 100%;
 }
 
-.article-audio [hidden] {
-    display: none;
-}
-
 .article-audio__subscribe {
     font-size: var(--text-sm);
     color: var(--gray);
@@ -1041,10 +1040,6 @@ main {
 
 .feed-address__url {
     font-size: var(--text-sm);
-}
-
-.feed-address [hidden] {
-    display: none;
 }
 
 /* End of an article (partials/subscribe-cta.html). */
