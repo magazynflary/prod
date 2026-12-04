@@ -722,9 +722,14 @@ main {
 /* ============================================================
    SINGLE ARTICLE
    ============================================================ */
-.about-page {
+.text-page {
     max-width: var(--content-width);
     margin: 0 auto;
+}
+
+.text-page__title {
+    font-size: var(--text-3xl);
+    margin-bottom: var(--space-6);
 }
 
 .article-meta {
@@ -1001,16 +1006,6 @@ main {
    and the podcast feed, each address with a copy button
    (partials/feed-address.html).
    ============================================================ */
-.subscribe-page {
-    max-width: var(--content-width);
-    margin: 0 auto;
-}
-
-.subscribe-page__title {
-    font-size: var(--text-3xl);
-    margin-bottom: var(--space-6);
-}
-
 .subscribe-feed {
     margin-top: var(--space-8);
     padding: var(--space-6);
@@ -1227,16 +1222,6 @@ main {
    Form (partials/newsletter-form.html) on /newsletter/; the
    invitations are the subscribe ones (subscribe-cta, /subskrybuj/).
    ============================================================ */
-.newsletter-page {
-    max-width: var(--content-width);
-    margin: 0 auto;
-}
-
-.newsletter-page__title {
-    font-size: var(--text-3xl);
-    margin-bottom: var(--space-6);
-}
-
 .newsletter-form {
     margin-top: var(--space-8);
     padding: var(--space-6);
