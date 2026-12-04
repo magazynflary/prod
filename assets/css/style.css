@@ -185,10 +185,6 @@ blockquote {
     font-style: italic;
 }
 
-.article-date {
-    font-weight: 400;
-}
-
 /* ============================================================
    LINKS
    ============================================================ */
@@ -603,11 +599,6 @@ main {
     gap: var(--space-3);
 }
 
-.edition-banner__date {
-    line-height: 1.7;
-    margin-bottom: var(--space-2);
-}
-
 /* Neither the number nor the date breaks inside. */
 .edition-card__title-bar .edition-banner__date,
 .edition-card__title-bar .post-card__issue {
@@ -1013,11 +1004,16 @@ main {
     gap: var(--space-3);
 }
 
-.article-date {
+.article-date,
+.edition-banner__date {
     font-family: var(--font-display);
     font-size: var(--text-sm);
     letter-spacing: 0.15em;
     text-transform: uppercase;
+}
+
+.article-date {
+    font-weight: 400;
     color: var(--gray-dark);
 }
 
@@ -1469,13 +1465,6 @@ main {
 
 .edition-banner__image {
     aspect-ratio: var(--banner-aspect);
-}
-
-.edition-banner__date {
-    font-family: var(--font-display);
-    text-transform: uppercase;
-    font-size: var(--text-sm);
-    letter-spacing: 0.15em;
 }
 
 /* ============================================================
