@@ -197,6 +197,27 @@ a:hover {
     color: var(--accent-text);
 }
 
+.subscribe-button {
+    padding: var(--space-3) var(--space-6);
+    font: inherit;
+    font-weight: 700;
+    color: var(--on-accent);
+    background: var(--accent);
+    border: none;
+    cursor: pointer;
+    transition: background var(--transition);
+}
+
+.subscribe-button:hover {
+    color: var(--on-accent);
+    background: var(--accent-dark);
+}
+
+.subscribe-button:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+}
+
 /* ============================================================
    HEADER
    ============================================================ */
@@ -1021,23 +1042,7 @@ main {
     border-radius: 0;
 }
 
-.feed-address__copy {
-    padding: var(--space-3) var(--space-6);
-    font: inherit;
-    font-weight: 700;
-    color: var(--on-accent);
-    background: var(--accent);
-    border: none;
-    cursor: pointer;
-    transition: background var(--transition);
-}
-
-.feed-address__copy:hover {
-    background: var(--accent-dark);
-}
-
 .feed-address__url:focus-visible,
-.feed-address__copy:focus-visible,
 .article-audio__subscribe:focus-visible {
     outline: 3px solid var(--focus);
     outline-offset: 2px;
@@ -1080,24 +1085,6 @@ main {
     font-weight: 700;
 }
 
-.subscribe-cta__link {
-    padding: var(--space-3) var(--space-6);
-    font-weight: 700;
-    color: var(--on-accent);
-    background: var(--accent);
-    transition: background var(--transition);
-}
-
-.subscribe-cta__link:hover {
-    color: var(--on-accent);
-    background: var(--accent-dark);
-}
-
-.subscribe-cta__link:focus-visible {
-    outline: 3px solid var(--focus);
-    outline-offset: 2px;
-}
-
 /* The newsletter's link on /subskrybuj/: a button, not stretched. */
 .subscribe-feed__link {
     align-self: flex-start;
@@ -1114,7 +1101,7 @@ main {
     gap: var(--space-2);
 }
 
-.subscribe-feed__platforms .subscribe-cta__link {
+.subscribe-feed__platforms .subscribe-button {
     display: inline-block;
 }
 
@@ -1285,26 +1272,9 @@ main {
 }
 
 .newsletter-form__input:focus-visible,
-.newsletter-form__consent input:focus-visible,
-.newsletter-form__submit:focus-visible {
+.newsletter-form__consent input:focus-visible {
     outline: 3px solid var(--focus);
     outline-offset: 2px;
-}
-
-.newsletter-form__submit {
-    padding: var(--space-3) var(--space-6);
-    font: inherit;
-    font-weight: 700;
-    color: var(--on-accent);
-    background: var(--accent);
-    border: none;
-    cursor: pointer;
-    transition: background var(--transition);
-}
-
-.newsletter-form__submit:hover {
-    color: var(--on-accent);
-    background: var(--accent-dark);
 }
 
 .newsletter-form__consent {
