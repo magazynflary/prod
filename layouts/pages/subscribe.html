@@ -23,7 +23,7 @@
     <section class="subscribe-feed" id="newsletter">
         <h2 class="subscribe-feed__title">Newsletter</h2>
         <p>Damy Ci znać o premierze każdego nowego numeru, a od czasu do czasu napiszemy też o innych ważnych sprawach.</p>
-        <a class="subscribe-cta__link subscribe-feed__link" href="{{ .RelPermalink }}">Zapisz się</a>
+        <a class="subscribe-button subscribe-feed__link" href="{{ .RelPermalink }}">Zapisz się</a>
     </section>
     {{ end }}
     {{ end }}
@@ -40,7 +40,7 @@
         {{- with site.Params.podcast.platforms }}
         <p>Artykuły do słuchania, czytane głosem syntetycznym.</p>
         <ul class="subscribe-feed__platforms">
-            {{ range . }}<li><a class="subscribe-cta__link" href="{{ .url }}" rel="noopener">Słuchaj na {{ .name }}</a></li>
+            {{ range . }}<li><a class="subscribe-button" href="{{ .url }}" rel="noopener">Słuchaj na {{ .name }}</a></li>
             {{ end }}
         </ul>
         <p>Albo wklej ten adres w innej aplikacji podcastowej:</p>
