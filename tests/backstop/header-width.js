@@ -23,7 +23,9 @@ module.exports = async (page, scenario, viewport) => {
 
     const headerInner = document.querySelector('.header-inner');
     const headerStyle = getComputedStyle(headerInner);
-    const headerItems = [...headerInner.children].filter(isVisible);
+    // The menu fixed to the bottom of a phone screen is not in the header row.
+    const headerItems = [...headerInner.children].filter((item) => isVisible(item)
+      && getComputedStyle(item).position !== 'fixed');
     const itemWidths = headerItems.map((item) => item.matches('.site-nav')
       ? sum([...item.children].filter(isVisible).map(maxContentWidth))
       : maxContentWidth(item));
