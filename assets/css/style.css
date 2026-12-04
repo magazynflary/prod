@@ -1245,9 +1245,8 @@ main {
     }
 }
 
-.footer-text,
-.footer-quote,
-.footer-email {
+.footer-inner > .footer-text,
+.footer-inner > .footer-quote {
     font-size: var(--text-sm);
     opacity: 0.7;
 }
