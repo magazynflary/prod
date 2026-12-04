@@ -374,6 +374,10 @@ a:hover {
         flex: 1;
         justify-content: center;
     }
+
+    .theme-toggle span {
+        display: none;
+    }
 }
 
 /* ============================================================
@@ -1370,13 +1374,9 @@ main {
     font-size: var(--text-2xs);
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    opacity: 0.7;
+    opacity: 0.85;
     transition: opacity var(--transition);
     flex-shrink: 0;
-}
-
-.theme-toggle:hover {
-    opacity: 1;
 }
 
 .theme-toggle .icon-sun {
