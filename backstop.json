@@ -12,6 +12,10 @@
   "scenarios": [
     {"label": "home", "url": "http://localhost:1313/test/", "hideSelectors": [".posts-grid"]},
     {"label": "article-with-audio", "url": "http://localhost:1313/test/2026/03/20/reforma-czy-rewolucja-z-przypisami-redakcji/"},
+    {"label": "article-lead-fifo", "url": "http://localhost:1313/test/2026/11/20/kolejka-fifo-i-sprawiedliwość-społeczna/"},
+    {"label": "article-lead-gc", "url": "http://localhost:1313/test/2026/11/27/garbage-collector-czyli-praca-której-nie-widać/"},
+    {"label": "article-lead-truncated", "url": "http://localhost:1313/test/2026/12/04/umowa-śmieciowa-w-pliku-readme/"},
+    {"label": "author-cards-lead", "url": "http://localhost:1313/test/autorzy/olga-zabicka/"},
     {"label": "subscribe", "url": "http://localhost:1313/test/subskrybuj/"},
     {"label": "about", "url": "http://localhost:1313/test/pages/about/"},
     {"label": "editions", "url": "http://localhost:1313/test/wydania/"},
@@ -38,7 +42,7 @@
     "ci_report": "backstop_data/ci_report"
   },
   "engine": "puppeteer",
-  "engineOptions": {"args": ["--no-sandbox"]},
+  "engineOptions": {"args": ["--disable-lcd-text", "--font-render-hinting=none", "--force-device-scale-factor=1"]},
   "report": ["browser"],
   "openReport": false,
   "asyncCaptureLimit": 4,
