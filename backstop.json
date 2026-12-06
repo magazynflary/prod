@@ -21,16 +21,18 @@
     {"label": "editions", "url": "http://localhost:1313/test/wydania/"},
     {"label": "newsletter", "url": "http://localhost:1313/test/newsletter/"},
     {"label": "privacy-policy", "url": "http://localhost:1313/test/polityka-prywatnosci/"},
-    {"label": "nav-dark", "url": "http://localhost:1313/test/", "selectors": [".site-header", ".site-nav"], "onBeforeScript": "theme.js", "theme": "dark"},
-    {"label": "nav-light", "url": "http://localhost:1313/test/", "selectors": [".site-header", ".site-nav"], "onBeforeScript": "theme.js", "theme": "light"},
+    {"label": "nav-dark", "url": "http://localhost:1313/test/", "selectors": [".site-header", ".site-nav"]},
+    {"label": "nav-light", "url": "http://localhost:1313/test/", "selectors": [".site-header", ".site-nav"], "theme": "light"},
     {"label": "nav-hover", "url": "http://localhost:1313/test/", "selectors": [".site-header", ".site-nav"], "onReadyScript": "interactions.js", "hoverSelector": ".site-nav a", "postInteractionWait": 300},
     {"label": "nav-200", "url": "http://localhost:1313/test/", "selectors": ["viewport"], "hideSelectors": [".posts-grid"], "viewports": [{"label": "phone-200", "width": 200, "height": 400}]},
     {"label": "nav-over-footer", "url": "http://localhost:1313/test/", "selectors": ["viewport"], "hideSelectors": [".posts-grid"], "onReadyScript": "interactions.js", "scrollToSelector": ".site-footer"}
   ],
   "scenarioDefaults": {
     "selectors": ["document"],
+    "onBeforeScript": "theme.js",
+    "theme": "dark",
     "onReadyScript": "header-width.js",
-    "delay": 500,
+    "delay": 0,
     "misMatchThreshold": 0.1,
     "requireSameDimensions": true
   },
@@ -42,9 +44,9 @@
     "ci_report": "backstop_data/ci_report"
   },
   "engine": "puppeteer",
-  "engineOptions": {"args": ["--disable-lcd-text", "--font-render-hinting=none", "--force-device-scale-factor=1"]},
+  "engineOptions": {"headless": "shell","args": ["--disable-lcd-text", "--font-render-hinting=none", "--force-device-scale-factor=1"]},
   "report": ["browser"],
   "openReport": false,
-  "asyncCaptureLimit": 4,
-  "asyncCompareLimit": 20
+  "asyncCaptureLimit": 10,
+  "asyncCompareLimit": 50
 }
