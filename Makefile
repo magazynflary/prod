@@ -1,4 +1,4 @@
-.PHONY: help test test-phase1 test-server test-cms test-links test-production validate-ready hugo hugo-cms cms build hugo-build purge-css clean backstop-ref backstop-test backstop-approve
+.PHONY: help test test-phase1 test-server test-cms test-links test-production validate-ready hugo hugo-cms cms build hugo-build purge-css lint-css clean backstop-ref backstop-test backstop-approve
 
 help:
 	@echo "Dostępne komendy:"
@@ -13,6 +13,7 @@ help:
 	@echo "  make test-links       - Uruchom testy integralności odnośników"
 	@echo "  make test-production  - Test buildu produkcyjnego"
 	@echo "  make validate-ready   - Sprawdź czy projekt gotowy do GitHub Pages"
+	@echo "  make lint-css         - Sprawdź CSS (stylelint, bez zmian w plikach)"
 	@echo "  make backstop-ref     - Zrzuty referencyjne (przed zmianami)"
 	@echo "  make backstop-test    - Porównaj z referencją (po zmianach)"
 	@echo "  make backstop-approve - Zatwierdź nowe zrzuty jako referencję"
@@ -35,6 +36,10 @@ hugo-build:
 
 purge-css:
 	npx purgecss --config purgecss.config.js
+
+lint-css:
+	npx -p stylelint@18 -p stylelint-config-recommended@19 -c \
+		'stylelint --config-basedir "$$(dirname "$$(dirname "$$(command -v stylelint)")")" "assets/css/**/*.css"'
 
 test: test-phase1 test-server test-cms test-links test-production backstop-test
 
