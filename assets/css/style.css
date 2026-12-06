@@ -1252,8 +1252,18 @@ main {
         gap: var(--space-4);
     }
 
-    .article-byline { order: 1; }
-    .article .article-tags { order: 2; }
+    .article-byline {
+        order: 1;
+        border-right: none;
+        padding-right: 0;
+    }
+
+    .article .article-tags {
+        order: 2;
+        flex-direction: row;
+        border-right: none;
+        padding-right: 0;
+    }
 
     .article-headline {
         order: 3;
@@ -1264,22 +1274,11 @@ main {
         margin-bottom: var(--space-8);
     }
 
-    .article-byline {
-        border-right: none;
-        padding-right: 0;
-    }
-
     /* Mobile: bio off — too wide for narrow column.
        Author hidden — duplicates headline author. */
     .article-byline__bio,
     .article-byline__author {
         display: none;
-    }
-
-    .article .article-tags {
-        flex-direction: row;
-        border-right: none;
-        padding-right: 0;
     }
 }
 

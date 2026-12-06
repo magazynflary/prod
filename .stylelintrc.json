@@ -1,0 +1,7 @@
+{
+  "extends": "stylelint-config-recommended",
+  "rules": {
+    "selector-max-universal": 0,
+    "no-descending-specificity": null
+  }
+}
