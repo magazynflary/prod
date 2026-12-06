@@ -794,6 +794,14 @@ main {
 .post-card__excerpt {
     color: var(--gray-dark);
     line-height: 1.6;
+    font-size: var(--text-sm);
+}
+
+.post-card__lead {
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    color: var(--gray-dark);
+    padding: 0 0.5rem;
 }
 
 .post-card__author-link,
@@ -1113,6 +1121,12 @@ main {
 
 .article-author {
     font-size: var(--text-lg);
+}
+
+.article-lead {
+    font-size: var(--text-sm);
+    line-height: 1.4;
+    color: var(--gray-dark);
 }
 
 .article .article-content {
