@@ -23,7 +23,7 @@
     {"label": "privacy-policy", "url": "http://localhost:1313/test/polityka-prywatnosci/"},
     {"label": "nav-dark", "url": "http://localhost:1313/test/", "selectors": [".site-header", ".site-nav"]},
     {"label": "nav-light", "url": "http://localhost:1313/test/", "selectors": [".site-header", ".site-nav"], "theme": "light"},
-    {"label": "nav-hover", "url": "http://localhost:1313/test/", "selectors": [".site-header", ".site-nav"], "onReadyScript": "interactions.js", "hoverSelector": ".site-nav a", "postInteractionWait": 300},
+    {"label": "nav-hover", "url": "http://localhost:1313/test/", "selectors": [".site-header", ".site-nav"], "onReadyScript": "interactions.js", "hoverSelector": ".site-nav a"},
     {"label": "nav-200", "url": "http://localhost:1313/test/", "selectors": ["viewport"], "hideSelectors": [".posts-grid"], "viewports": [{"label": "phone-200", "width": 200, "height": 400}]},
     {"label": "nav-over-footer", "url": "http://localhost:1313/test/", "selectors": ["viewport"], "hideSelectors": [".posts-grid"], "onReadyScript": "interactions.js", "scrollToSelector": ".site-footer"}
   ],
