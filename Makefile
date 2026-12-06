@@ -38,10 +38,10 @@ purge-css:
 	npx purgecss --config purgecss.config.js
 
 lint-css:
-	npx -p stylelint@18 -p stylelint-config-recommended@19 -c \
+	npx --yes -p stylelint@18 -p stylelint-config-recommended@19 -c \
 		'stylelint --config-basedir "$$(dirname "$$(dirname "$$(command -v stylelint)")")" "assets/css/**/*.css"'
 
-test: test-phase1 test-server test-cms test-links test-production backstop-test
+test: test-phase1 test-server test-cms test-links test-production backstop-test lint-css
 
 test-phase1:
 	@./tests/test-phase1.sh
