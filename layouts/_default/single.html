@@ -22,6 +22,7 @@
             {{ with $authors }}
             <p class="article-author">{{ partial "author-names.html" (dict "authors" . "linkClass" "article-author-link") }}</p>
             {{ end }}
+            {{ with .Params.lead }}<p class="article-lead">{{ partial "article-lead.html" . }}</p>{{ end }}
             {{ if eq .Section "artykuly" }}{{ partial "podcast-player.html" . }}{{ end }}
         </div>
 
