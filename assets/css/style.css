@@ -386,7 +386,7 @@ a:hover {
     gap: var(--space-half);
     padding: var(--space-1);
     font-family: var(--font-display);
-    font-size: clamp(0.625rem, 3.2vw, 0.75rem);
+    font-size: min(3.2vw, 0.75rem);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--header-text);
@@ -446,6 +446,16 @@ a:hover {
 
     .theme-toggle span {
         display: none;
+    }
+}
+
+@media (width < 320px) {
+    .header-inner {
+        padding-inline: var(--space-2);
+    }
+
+    .site-logo__img {
+        height: min(20vw, 3rem);
     }
 }
 
