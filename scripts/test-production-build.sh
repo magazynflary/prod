@@ -26,10 +26,15 @@ HUGO_ENVIRONMENT=production hugo \
   --gc \
   --minify \
   --buildFuture \
-  --baseURL "https://USERNAME.github.io/REPO/"
+  --baseURL "https://magazynflary.pl/"
 
 echo ""
 echo -e "${GREEN}✓ Build zakończony pomyślnie${NC}"
+echo ""
+
+# Konfiguracja Decap CMS (public/config.yml) = assets/decap/config.yml
+echo "Sprawdzanie konfiguracji CMS..."
+python3 scripts/check-decap-config.py public/ --environment production
 echo ""
 
 # Sprawdzenie outputu
@@ -59,5 +64,5 @@ echo -e "${GREEN}=========================================${NC}"
 echo ""
 echo "Pliki w public/ są gotowe do deployment na GitHub Pages."
 echo ""
-echo "UWAGA: baseURL jest ustawiony na placeholder."
-echo "Przed pushem na GitHub zmień USERNAME/REPO w hugo.toml"
+echo "baseURL: https://magazynflary.pl/ - jak w CI dla magazynflary/prod (build"
+echo "production z innym hostem kończy się błędem, layouts/partials/decap-config.html)."

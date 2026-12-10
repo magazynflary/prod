@@ -1,4 +1,4 @@
-.PHONY: help test test-phase1 test-server test-cms test-links test-production validate-ready hugo hugo-cms cms build hugo-build purge-css clean backstop-ref backstop-test backstop-approve
+.PHONY: help test test-phase1 test-server test-cms test-decap-config test-links test-production validate-ready hugo hugo-cms cms build hugo-build purge-css clean backstop-ref backstop-test backstop-approve
 
 help:
 	@echo "Dostępne komendy:"
@@ -11,6 +11,7 @@ help:
 	@echo "  make test-server      - Uruchom testy lokalnego serwera"
 	@echo "  make test-cms         - Uruchom testy Decap CMS"
 	@echo "  make test-links       - Uruchom testy integralności odnośników"
+	@echo "  make test-decap-config - Konfiguracja CMS z Hugo (production i test)"
 	@echo "  make test-production  - Test buildu produkcyjnego"
 	@echo "  make validate-ready   - Sprawdź czy projekt gotowy do GitHub Pages"
 	@echo "  make backstop-ref     - Zrzuty referencyjne (przed zmianami)"
@@ -52,6 +53,12 @@ test-cms:
 test-links:
 	HUGO_ENVIRONMENT=test hugo --buildDrafts --buildFuture --quiet --cleanDestinationDir
 	cd tests/reference-integrity && go test -count=1 -v .
+
+test-decap-config:
+	hugo --gc --minify --quiet --baseURL https://magazynflary.pl/ -d tmp/decap-production
+	python3 scripts/check-decap-config.py tmp/decap-production --environment production
+	HUGO_ENVIRONMENT=test hugo --gc --minify --quiet --baseURL https://example.github.io/test/ -d tmp/decap-test
+	python3 scripts/check-decap-config.py tmp/decap-test --environment test
 
 test-production:
 	@./scripts/test-production-build.sh

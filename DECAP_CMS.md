@@ -9,10 +9,52 @@ Decap CMS (dawniej Netlify CMS) to open-source'owy system zarządzania treścią
 | Plik | Rola |
 |------|------|
 | `static/admin/index.html` | Interfejs Decap CMS + logika JS (kadr obrazka, kompresja) |
-| `static/config.yml` | Konfiguracja: backend, kolekcje, pola |
+| `assets/decap/config.yml` | Konfiguracja: backend, kolekcje, pola (źródło; Hugo publikuje z niej `/config.yml`) |
+| `layouts/partials/decap-config.html` | Generuje `/config.yml` dla środowiska Hugo i pilnuje osłon |
+| `config/test/hugo.toml` (`[params.decap]`) | Wartości CMS-a strony testowej |
 | `assets/images/uploads/` | Nadesłane obrazki |
 
-Widgety i pola: `static/admin/index.html`. Kolekcje i backend: `static/config.yml`.
+Widgety i pola: `static/admin/index.html`. Kolekcje i backend: `assets/decap/config.yml`.
+
+## Konfiguracja generowana przez Hugo
+
+Decap czyta `/config.yml`. Ten plik nie leży w repozytorium: Hugo czyta
+`assets/decap/config.yml` jako dane, wstawia wartości środowiska i publikuje
+wynik jako JSON (`jsonify`; JSON jest poprawnym YAML-em, Decap go czyta).
+Edytuje się tylko `assets/decap/config.yml`. Wartości, które Decap czyta
+inaczej w YAML 1.1 i 1.2 (`yes`/`no`/`on`/`off`, daty, liczby z zerem na
+początku), trzeba ująć w cudzysłów - `make test-decap-config` odmawia.
+
+Środowiska (`HUGO_ENVIRONMENT`):
+
+| Środowisko | Kiedy | `/config.yml` |
+|------|------|------|
+| `production` | magazynflary.pl (CI `magazynflary/prod`) | wartości z `assets/decap/config.yml` (magazynflary/prod) |
+| `test` | strona testowa (zmienna repozytorium `HUGO_ENVIRONMENT=test`) | jak wyżej + `[params.decap]` z `config/test/hugo.toml` |
+| `preview` | podglądy gałęzi na serwerze | brak; przekierowanie `/admin/` na produkcję robi nginx serwera podglądów (repozytorium infrastructure, gałąź feature/preview-site - planowane, nie w tym repozytorium) |
+| `development` | lokalny `hugo server` | wartości produkcji, `local_backend` |
+
+`[params.decap]` w `config/test/hugo.toml` - wszystkie pięć wymagane:
+`repo`, `site_id` (site DecapBridge: oba endpointy `/sites/<id>/pkce` i
+`/sites/<id>/token`), `site_url`, `media_folder` (`assets-test` albo w nim) i
+`content_dir` (`content-test` albo w nim; każdy `folder` kolekcji
+`content/...` -> `<content_dir>/...`). Obie ścieżki są normalizowane (`\`,
+`//`, `./`, `..`, `/` na początku) i publikowane w tej postaci.
+
+Osłony (build kończy się błędem):
+- środowisko spoza `production`, `test`, `preview`, `development`;
+- build `production` z baseURL innym niż `https://magazynflary.pl/`
+  (lokalnie: `--baseURL https://magazynflary.pl/`);
+- tożsamość produkcji (`magazynflary/prod` albo jej site DecapBridge,
+  dowolna wielkość liter) poza magazynflary.pl i poza lokalnym `hugo server`;
+- w `test` brak któregoś z pięciu ustawień albo `content_dir`/`media_folder`
+  (po normalizacji) poza `content-test`/`assets-test`. `site_id` musi być identyfikatorem
+  site'u DecapBridge (UUID).
+
+`<base href>` panelu ustawia mały skrypt na początku `static/admin/index.html`:
+katalog przed końcowym `admin/` w adresie strony, zawsze ścieżka w tej samej
+domenie. Ten sam plik działa pod `/`, `/test/` i w podkatalogach; od `<base>`
+zależą względne adresy `config.yml` i `public_folder` (`images/uploads`).
 
 ## Tryby pracy
 
@@ -138,7 +180,7 @@ Strona **Polityka prywatności** (`/polityka-prywatnosci/`, kolekcja „Strony�
 
 ### Zmiana providera uwierzytelniania
 
-Wystarczy edytować `static/config.yml`:
+Wystarczy edytować `assets/decap/config.yml` (dla strony testowej - `[params.decap]` w `config/test/hugo.toml`):
 
 ```yaml
 # GitHub OAuth
@@ -160,7 +202,8 @@ backend:
 
 ### Test lokalny (bez GitHuba):
 ```bash
-make test-cms        # Walidacja static/config.yml.
+make test-cms        # Walidacja assets/decap/config.yml.
+make test-decap-config  # /config.yml z Hugo = źródło (+ wartości test).
 make hugo-cms        # Uruchamia serwer z lokalnym proxy CMS.
 ```
 
@@ -177,14 +220,15 @@ Po push do GitHub otwórz: https://dlrzin.github.io/admin/
 - Sprawdź czy CDN Decap CMS jest dostępny
 
 ### "Error loading config.yml"
-- Sprawdź składnię YAML: `make test-cms` (waliduje `static/config.yml`)
+- Sprawdź składnię YAML: `make test-cms` (waliduje `assets/decap/config.yml`)
+- Sprawdź, czy build nie zgłosił błędu `decap-config:` (osłony) i czy `/config.yml` istnieje (w `preview` go nie ma)
 - Sprawdź czy backend repo jest poprawny
 - Sprawdź wcięcia (YAML wymaga spacji, nie tabów)
 
 ### Nie mogę się zalogować
 - Sprawdź uprawnienia w GitHub repo
 - Sprawdź czy OAuth App jest skonfigurowana
-- Sprawdź czy backend w config.yml jest poprawny
+- Sprawdź czy backend w `assets/decap/config.yml` (albo `[params.decap]` na stronie testowej) jest poprawny
 
 ### Zmiany nie publikują się
 - Sprawdź czy PR został zmergowany
@@ -200,7 +244,7 @@ Po push do GitHub otwórz: https://dlrzin.github.io/admin/
 
 ### Dodanie nowej kolekcji
 
-W `static/config.yml` dodaj:
+W `assets/decap/config.yml` dodaj:
 
 ```yaml
 collections:

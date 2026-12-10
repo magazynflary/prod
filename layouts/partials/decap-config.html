@@ -1,0 +1,110 @@
+{{- /*
+  Publishes /config.yml for Decap CMS (/admin/) from assets/decap/config.yml,
+  with the values of the Hugo environment merged in, and guards the build.
+  Outputs nothing. Called once per build from baseof.html (partialCached).
+
+  assets/decap/config.yml holds the production values (magazynflary/prod).
+  An environment may override them in params.decap (config/<env>/hugo.toml):
+    repo, site_id (DecapBridge site: auth_endpoint /sites/<id>/pkce and
+    auth_token_endpoint /sites/<id>/token), site_url, media_folder, and
+    content_dir (every collection folder "content/..." -> "<content_dir>/...").
+  The file is JSON (jsonify), which Decap's YAML parser reads as YAML.
+
+  Guards (fail closed):
+  g1 the environment must be production, test, preview or development;
+  g2 the production identity (repo magazynflary/prod or its DecapBridge
+     site, any letter case) is published only when baseURL's host is
+     magazynflary.pl, or by a local hugo server in development;
+  g3 a production build must have baseURL host magazynflary.pl;
+  g4 in test all five overrides are required, site_id a UUID; content_dir and media_folder, normalised, must be
+     content-test[/...] and assets-test[/...] - the normalised value is
+     what gets published.
+  g5 static/config.yml must not exist (any environment): the generated
+     /config.yml would silently replace it, and edits made there (e.g. on a
+     branch older than the move to assets/decap/config.yml) would be lost.
+  preview (branch previews on the VPS) publishes no config.yml.
+*/ -}}
+{{- $env := hugo.Environment -}}
+{{- $allowed := slice "production" "test" "preview" "development" -}}
+{{- if not (in $allowed $env) -}}
+  {{- errorf "decap-config: unknown Hugo environment %q (allowed: %s)" $env (delimit $allowed ", ") -}}
+{{- end -}}
+{{- $host := (urls.Parse site.BaseURL).Hostname -}}
+{{- if and (eq $env "production") (ne $host "magazynflary.pl") -}}
+  {{- errorf "decap-config: a production build must use baseURL https://magazynflary.pl/, not %q (pass --baseURL, or use HUGO_ENVIRONMENT=test/preview)" site.BaseURL -}}
+{{- end -}}
+
+{{- if os.FileExists "static/config.yml" -}}
+  {{- errorf "decap-config: static/config.yml exists again; the CMS config is assets/decap/config.yml now (Hugo generates /config.yml from it and would drop static/config.yml silently) - move its changes there and delete it" -}}
+{{- end -}}
+
+{{- $devServer := and (eq $env "development") hugo.IsServer -}}
+
+{{- if ne $env "preview" -}}
+  {{- $cfg := resources.Get "decap/config.yml" | transform.Unmarshal -}}
+  {{- $p := site.Params.decap | default dict -}}
+  {{- if eq $env "test" -}}
+    {{- range $k := slice "repo" "site_id" "site_url" "media_folder" "content_dir" -}}
+      {{- if not (index $p $k) -}}
+        {{- errorf "decap-config: environment test needs params.decap.%s (config/test/hugo.toml); without it the test CMS would use production's value" $k -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- /* content_dir and media_folder, wherever set: normalised (backslashes,
+         "//", "./", "..", leading "/") and published only inside the test
+         directories - an allow-list, so nothing Decap could resolve to
+         content/ or assets/ gets through. */ -}}
+  {{- $dirs := newScratch -}}
+  {{- range $k, $root := dict "content_dir" "content-test" "media_folder" "assets-test" -}}
+    {{- with index $p $k -}}
+      {{- $v := strings.TrimLeft "/" (path.Clean (replace . "\\" "/")) -}}
+      {{- if not (or (eq $v $root) (hasPrefix $v (printf "%s/" $root))) -}}
+        {{- errorf "decap-config: params.decap.%s = %q (normalised %q) must be %s or inside it; the test CMS must not write to production content" $k . $v $root -}}
+      {{- end -}}
+      {{- $dirs.Set $k $v -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $s := newScratch -}}
+
+  {{- range $k, $v := $cfg.backend -}}
+    {{- $s.SetInMap "backend" $k $v -}}
+  {{- end -}}
+  {{- with $p.repo -}}{{- $s.SetInMap "backend" "repo" . -}}{{- end -}}
+  {{- with $p.site_id -}}
+    {{- $s.SetInMap "backend" "auth_endpoint" (printf "/sites/%s/pkce" .) -}}
+    {{- $s.SetInMap "backend" "auth_token_endpoint" (printf "/sites/%s/token" .) -}}
+    {{- if not (findRE `^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$` .) -}}
+      {{- errorf "decap-config: params.decap.site_id %q is not a DecapBridge site id (a UUID)" . -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- $cols := slice -}}
+  {{- range $c := $cfg.collections -}}
+    {{- $cs := newScratch -}}
+    {{- range $k, $v := $c -}}{{- $cs.SetInMap "c" $k $v -}}{{- end -}}
+    {{- with $dirs.Get "content_dir" -}}
+      {{- if not (and (isset $c "folder") (hasPrefix $c.folder "content/")) -}}
+        {{- errorf "decap-config: collection %q has no folder under content/; cannot move it to %s" $c.name . -}}
+      {{- end -}}
+      {{- $cs.SetInMap "c" "folder" (printf "%s/%s" . (strings.TrimPrefix "content/" $c.folder)) -}}
+    {{- end -}}
+    {{- $cols = $cols | append ($cs.Get "c") -}}
+  {{- end -}}
+
+  {{- range $k, $v := $cfg -}}
+    {{- $s.SetInMap "cfg" $k $v -}}
+  {{- end -}}
+  {{- $s.SetInMap "cfg" "backend" ($s.Get "backend") -}}
+  {{- $s.SetInMap "cfg" "collections" $cols -}}
+  {{- with $p.site_url -}}{{- $s.SetInMap "cfg" "site_url" . -}}{{- end -}}
+  {{- with $dirs.Get "media_folder" -}}{{- $s.SetInMap "cfg" "media_folder" . -}}{{- end -}}
+
+  {{- $json := $s.Get "cfg" | jsonify (dict "indent" "  ") -}}
+  {{- $low := lower $json -}}
+  {{- $prodIdentity := or (strings.Contains $low "magazynflary/prod") (strings.Contains $low "8b3c8614-d54a-4114-aeba-972f2f7a5383") -}}
+  {{- if and $prodIdentity (ne $host "magazynflary.pl") (not $devServer) -}}
+    {{- errorf "decap-config: the production CMS identity (magazynflary/prod) may be published only on magazynflary.pl or by a local hugo server; environment %q, baseURL %q" $env site.BaseURL -}}
+  {{- end -}}
+  {{- $r := resources.FromString "config.yml" $json -}}
+  {{- $_ := $r.RelPermalink -}}
+{{- end -}}

@@ -6,7 +6,8 @@
 #   articles are in assets-test/, added on top of assets/.
 # - No newsletter form: the production listmonk URL from hugo.toml is
 #   blanked here (an empty url shows the "coming soon" note). The repository
-#   variable NEWSLETTER_URL (deploy.yml) may set the TESTING server's URL.
+#   variable NEWSLETTER_URL (the test site's workflow) may set the TESTING
+#   server's URL.
 # - noindex, robots.txt "Disallow: /" and no counter.dev come from the
 #   templates (hugo.IsProduction in layouts/_default/baseof.html and
 #   layouts/robots.txt).
@@ -28,3 +29,13 @@ target = "assets"
 
 [params.newsletter]
 url = ""
+
+# Decap CMS of the test site (layouts/partials/decap-config.html merges these
+# over assets/decap/config.yml): the sandbox repository magazynflary/test.
+[params.decap]
+repo = "magazynflary/test"
+# The test site's own DecapBridge site (login: /test/admin/).
+site_id = "32054268-d9b6-40e8-94cf-38dba49564d4"
+site_url = "https://magazynflary.github.io/test"
+media_folder = "assets-test/images/uploads"
+content_dir = "content-test"

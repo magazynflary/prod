@@ -163,7 +163,7 @@ medium-test/
 
 ### Faza 3: Decap CMS Integration (Priorytet: ŚREDNI)
 - [x] Instalacja Decap CMS
-- [x] Konfiguracja static/config.yml
+- [x] Konfiguracja assets/decap/config.yml
 - [x] Definicja kolekcji (posts, editions, authors, pages)
 - [x] Konfiguracja widgetów i pól (focal-point, sources-editor, citekey, relation)
 - [x] Setup editorial workflow
