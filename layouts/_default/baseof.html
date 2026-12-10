@@ -49,7 +49,7 @@
       {{- end -}}
     {{- end -}}
     {{- if not $socialImageSrc -}}
-      {{- $socialImageSrc = "images/logo.png" -}}
+      {{- $socialImageSrc = "images/logo.webp" -}}
     {{- end -}}
     {{- $src := strings.TrimLeft "/" $socialImageSrc -}}
     {{- $isExternal := or (hasPrefix $src "http://") (hasPrefix $src "https://") -}}
@@ -118,7 +118,7 @@
         "name": "{{ .Site.Title }}",
         "logo": {
           "@type": "ImageObject",
-          "url": "{{ "images/logo.png" | absURL }}"
+          "url": "{{ "images/logo.webp" | absURL }}"
         }
       }
     }
@@ -184,7 +184,7 @@
         <div class="footer-inner">
             <span class="footer-text">&copy; {{ now.Year }} {{ .Site.Title }}</span>
             <span class="footer-quote">{{ .Site.Params.description }}</span>
-            <a href="mailto:redakcja@magazynflary.pl" class="footer-email">redakcja@magazynflary.pl</a>
+            <span class="footer-quote">Dołącz do nas: <a href="mailto:redakcja@magazynflary.pl" class="footer-email">redakcja@magazynflary.pl</a></span>
             {{- with site.GetPage "/pages/polityka-prywatnosci" }}
             <a href="{{ .RelPermalink }}" class="footer-quote footer-email">Polityka prywatności</a>
             {{- end }}
