@@ -52,6 +52,13 @@ Osłony (build kończy się błędem):
   (po normalizacji) poza `content-test`/`assets-test`. `site_id` musi być identyfikatorem
   site'u DecapBridge (UUID).
 
+Strona testowa to repozytorium-piaskownica [`magazynflary/test`](https://github.com/magazynflary/test) ze zmienną
+`HUGO_ENVIRONMENT=test`. Buduje gałąź tego repozytorium wpisaną w jego pliku
+`source-ref`, akcją `.github/actions/site-build` z tej gałęzi, a
+`content-test/` i `assets-test/` zasiewa z niej do siebie (tam pisze testowy
+CMS). Kiedy treści testowe się odświeżają:
+[README piaskownicy](https://github.com/magazynflary/test#readme).
+
 `<base href>` panelu ustawia mały skrypt na początku `static/admin/index.html`:
 katalog przed końcowym `admin/` w adresie strony, zawsze ścieżka w tej samej
 domenie. Ten sam plik działa pod `/`, `/test/` i w podkatalogach; od `<base>`
