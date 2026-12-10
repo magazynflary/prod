@@ -86,22 +86,35 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: 'latest'
+          extended: true
+
       # The test site must never point at the production newsletter server
       # (sign-ups from staging would go to the real list). prod builds with
-      # this same file (ported from test), hence the repository condition -
-      # fail closed: the step runs everywhere except magazynflary/prod (a
-      # fork or a renamed test repository is checked too).
+      # this same file, hence the repository condition - fail closed: the
+      # step runs everywhere except magazynflary/prod (a fork or a renamed
+      # test repository is checked too).
+      # It checks the effective configuration Hugo builds with in this
+      # environment (hugo config: hugo.toml + config/<HUGO_ENVIRONMENT>/ +
+      # HUGO_PARAMS_*): hugo.toml keeps the production URL, config/test/
+      # blanks it, and a test site built as "production" fails here.
       # The host is compared the way a browser would read the form's action:
       # any case, backslashes as slashes, scheme-relative "//host", a
-      # trailing dot, %-escapes, userinfo and port ignored. hugo.toml keys
-      # are read case-insensitively, as Hugo does ([params.Newsletter] URL).
+      # trailing dot, %-escapes, userinfo and port ignored. Keys are read
+      # case-insensitively, as Hugo does ([params.Newsletter] URL).
       - name: Newsletter points at the testing server only
         if: github.repository != 'magazynflary/prod'
         env:
+          HUGO_ENVIRONMENT: ${{ github.repository == 'magazynflary/prod' && 'production' || vars.HUGO_ENVIRONMENT || 'production' }}
           NEWSLETTER_URL: ${{ vars.NEWSLETTER_URL }}
         run: |
-          python3 - <<'EOF'
-          import os, re, sys, tomllib, unicodedata, urllib.parse
+          if [ -n "$NEWSLETTER_URL" ]; then export HUGO_PARAMS_NEWSLETTER_URL="$NEWSLETTER_URL"; fi
+          hugo config --format json > "$RUNNER_TEMP/hugo-config.json"
+          python3 - "$RUNNER_TEMP/hugo-config.json" <<'EOF'
+          import json, os, re, sys, unicodedata, urllib.parse
 
           PRODUCTION = "newsletter.magazynflary.pl"
 
@@ -120,22 +133,16 @@ jobs:
                   v = unicodedata.normalize("NFKC", urllib.parse.unquote(v))
                   yield v.strip().lower().rstrip(".")
 
-          with open("hugo.toml", "rb") as f:
-              config = tomllib.load(f)
-          toml_urls = [str(v) for v in values(values(values([config], "params"), "newsletter"), "url")]
+          with open(sys.argv[1], encoding="utf-8") as f:
+              config = json.load(f)
+          config_urls = [str(v) for v in values(values(values([config], "params"), "newsletter"), "url")]
           env_url = os.environ.get("NEWSLETTER_URL", "")
-          for url in [env_url, *toml_urls]:
+          for url in [env_url, *config_urls]:
               if PRODUCTION in hosts(url):
-                  print(f"::error::The newsletter URL '{url}' (repository variable NEWSLETTER_URL or hugo.toml [params.newsletter] url) is the PRODUCTION server. The test site may point only at the testing server.")
+                  print(f"::error::The newsletter URL '{url}' (repository variable NEWSLETTER_URL or [params.newsletter] url in environment {os.environ['HUGO_ENVIRONMENT']}) is the PRODUCTION server. The test site may point only at the testing server.")
                   sys.exit(1)
-          print("Newsletter URL:", env_url or next(filter(None, toml_urls), "") or "(none - coming soon)")
+          print("Newsletter URL:", env_url or next(filter(None, config_urls), "") or "(none - coming soon)")
           EOF
-
-      - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
-        with:
-          hugo-version: 'latest'
-          extended: true
 
       - name: Setup Pages
         id: pages
@@ -144,15 +151,20 @@ jobs:
       - name: Build with Hugo
         env:
           HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
-          HUGO_ENVIRONMENT: production
+          # magazynflary/prod is always "production", whatever the variables
+          # say (an org-level or mistyped HUGO_ENVIRONMENT must not turn
+          # magazynflary.pl into the test site). Elsewhere the repository
+          # variable decides, e.g. HUGO_ENVIRONMENT=test (config/test/).
+          # ("a && 'production' || b" is safe: 'production' is never falsy.)
+          HUGO_ENVIRONMENT: ${{ github.repository == 'magazynflary/prod' && 'production' || vars.HUGO_ENVIRONMENT || 'production' }}
           HUGO_PARAMS_PODCAST_EPISODESURL: ${{ env.PODCAST_EPISODES_URL }}
           HUGO_PARAMS_PODCAST_FEEDURL: ${{ env.PODCAST_FEED_URL }}
           # Newsletter form target (hugo.toml [params.newsletter]). Exported
           # only when set - an empty HUGO_PARAMS_* would blank the hugo.toml
           # value. No URL or list UUID = "coming soon", no form.
-          # test: hugo.toml is empty; both variables hold the TESTING
-          # server's URL and list UUID only (the guard step above enforces
-          # it). prod: hugo.toml holds the production URL and only
+          # test: config/test/ blanks the URL; both variables hold the
+          # TESTING server's URL and list UUID only (the guard step above
+          # enforces it). prod: hugo.toml holds the production URL and only
           # NEWSLETTER_LIST_UUID is set. NEWSLETTER_URL is never set on prod:
           # it would override hugo.toml, and the guard does not run there.
           NEWSLETTER_URL: ${{ vars.NEWSLETTER_URL }}

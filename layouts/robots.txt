@@ -1,4 +1,8 @@
 User-agent: *
+{{ if hugo.IsProduction -}}
 Disallow: /admin/
 
 Sitemap: {{ "sitemap.xml" | absURL }}
+{{ else -}}
+Disallow: /
+{{ end -}}

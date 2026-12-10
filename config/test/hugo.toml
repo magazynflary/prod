@@ -1,0 +1,30 @@
+# Hugo environment "test" (HUGO_ENVIRONMENT=test): the test site and branch
+# previews. Merged over the root hugo.toml; production never reads it.
+#
+# - Only the test content: content-test/ replaces content/ (a mount for a
+#   component replaces its default mount). Images used only by the test
+#   articles are in assets-test/, added on top of assets/.
+# - No newsletter form: the production listmonk URL from hugo.toml is
+#   blanked here (an empty url shows the "coming soon" note). The repository
+#   variable NEWSLETTER_URL (deploy.yml) may set the TESTING server's URL.
+# - noindex, robots.txt "Disallow: /" and no counter.dev come from the
+#   templates (hugo.IsProduction in layouts/_default/baseof.html and
+#   layouts/robots.txt).
+
+[[module.mounts]]
+source = "content-test"
+target = "content"
+# Uses the cite/bibliography shortcodes, which exist only in magazynflary/test
+# (not ported to prod yet): drop this line when they are.
+files = ["! artykuly/cwierc-gigabajta-solidarnosci.md"]
+
+[[module.mounts]]
+source = "assets"
+target = "assets"
+
+[[module.mounts]]
+source = "assets-test"
+target = "assets"
+
+[params.newsletter]
+url = ""

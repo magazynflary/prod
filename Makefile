@@ -41,14 +41,16 @@ test: test-phase1 test-server test-cms test-links
 test-phase1:
 	@./tests/test-phase1.sh
 
+# test-server and test-links check the test articles (content-test/), which
+# only the Hugo environment test builds.
 test-server:
-	@./tests/test-local-server.sh
+	@HUGO_ENVIRONMENT=test ./tests/test-local-server.sh
 
 test-cms:
 	@./tests/test-decap-cms.sh
 
 test-links:
-	hugo --buildDrafts --buildFuture --quiet
+	HUGO_ENVIRONMENT=test hugo --buildDrafts --buildFuture --quiet --cleanDestinationDir
 	cd tests/reference-integrity && go test -count=1 -v .
 
 test-production:
