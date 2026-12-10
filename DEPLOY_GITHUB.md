@@ -22,25 +22,30 @@ Powinieneś zobaczyć: `✓ Projekt gotowy do GitHub Pages!`
 1. Przejdź na https://github.com/organizations/TWOJA-ORG/repositories/new
 2. Postępuj jak w opcji A
 
-## Krok 2: Zaktualizuj baseURL
+## Krok 2: baseURL
 
-Edytuj `hugo.toml`:
+`hugo.toml` ma `baseURL = 'https://magazynflary.pl/'` i tak zostaje. Build
+na GitHubie podaje Hugo adres strony z ustawień Pages (`--baseURL` z
+`actions/configure-pages`), a build produkcyjny z innym hostem niż
+`magazynflary.pl` kończy się błędem (osłona g3 w
+`layouts/partials/decap-config.html`, `DECAP_CMS.md`). Usunięcie własnej
+domeny w Settings > Pages zatrzyma więc każdy build produkcyjny - celowo:
+strona z tożsamością CMS-a produkcji nie wyjdzie pod innym adresem.
 
-```toml
-# Dla repo osobistego:
-baseURL = 'https://USERNAME.github.io/REPO/'
+Strona testowa (`magazynflary.github.io/test/`) po przejściu na piaskownicę
+(planowane, `DECAP_CMS.md`) będzie się budować w środowisku `test`, bez
+zmiany `hugo.toml` (`config/test/hugo.toml`).
 
-# Dla repo organizacji:
-baseURL = 'https://ORG-NAME.github.io/REPO/'
+## Budowanie lokalne
 
-# Dla custom domain (opcjonalnie):
-baseURL = 'https://twoja-domena.pl/'
-```
-
-Przykład:
-```toml
-baseURL = 'https://jankowalski.github.io/gazeta/'
-```
+- Build produkcyjny: `hugo --minify --baseURL https://magazynflary.pl/`
+  (to adres z `hugo.toml`; build produkcyjny z innym hostem, np. z
+  `HUGO_BASEURL` albo `--baseURL` strony testowej, zatrzyma osłona g3).
+- Treści testowe (`content-test/`, `assets-test/`):
+  `HUGO_ENVIRONMENT=test hugo server`; strona jest pod
+  http://localhost:1313/ (nie pod `/test/`).
+- `make hugo` (lokalny `hugo server`, środowisko `development`) pokazuje
+  prawdziwe artykuły z `content/`, też pod http://localhost:1313/.
 
 ## Krok 3: Dodaj Remote i Push
 
