@@ -14,8 +14,9 @@
     <link rel="alternate" type="application/rss+xml" title="{{ site.Title }} – podcast" href="{{ . }}">
     {{- end }}
     {{- if not hugo.IsProduction }}
-    {{- /* The test site and branch previews (HUGO_ENVIRONMENT=test, see
-           config/test/) and local previews are never indexed. */}}
+    {{- /* Nothing but production is indexed: the test site (test, see
+           config/test/), the server previews (preview, preview-test) and
+           local previews. */}}
     <meta name="robots" content="noindex, nofollow">
     {{- else if .Params.noindex }}
     <meta name="robots" content="noindex">

@@ -1,5 +1,6 @@
-# Hugo environment "test" (HUGO_ENVIRONMENT=test): the test site and branch
-# previews. Merged over the root hugo.toml; production never reads it.
+# Hugo environment "test" (HUGO_ENVIRONMENT=test): the test site (branch
+# previews on the server use preview-test, config/preview-test/). Merged over
+# the root hugo.toml; production never reads it.
 #
 # - Only the test content: content-test/ replaces content/ (a mount for a
 #   component replaces its default mount). Images used only by the test

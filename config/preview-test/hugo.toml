@@ -1,0 +1,33 @@
+# Hugo environment "preview-test" (hugo --environment preview-test): branch
+# previews on the preview server (/galaz/prod/<branch>/), on the test
+# articles. Merged over the root hugo.toml; production never reads it.
+#
+# - Only the test content, as in config/test/: content-test/ replaces
+#   content/, assets-test/ is added on top of assets/.
+# - No newsletter form: the production listmonk URL from hugo.toml is
+#   blanked here (an empty url shows the "coming soon" note).
+# - No Decap CMS: a branch preview runs the branch's own code, so it must not
+#   publish a working CMS config - there is deliberately no [params.decap]
+#   here, and layouts/partials/decap-config.html publishes no config.yml in
+#   preview-test (as in preview, the release preview on the real articles).
+# - noindex, robots.txt "Disallow: /" and no counter.dev come from the
+#   templates (hugo.IsProduction in layouts/_default/baseof.html and
+#   layouts/robots.txt).
+
+[[module.mounts]]
+source = "content-test"
+target = "content"
+# Uses the cite/bibliography shortcodes, which exist only in magazynflary/test
+# (not ported to prod yet): drop this line when they are (also in config/test/).
+files = ["! artykuly/cwierc-gigabajta-solidarnosci.md"]
+
+[[module.mounts]]
+source = "assets"
+target = "assets"
+
+[[module.mounts]]
+source = "assets-test"
+target = "assets"
+
+[params.newsletter]
+url = ""

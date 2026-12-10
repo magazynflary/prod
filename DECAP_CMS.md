@@ -31,7 +31,8 @@ początku), trzeba ująć w cudzysłów - `make test-decap-config` odmawia.
 |------|------|------|
 | `production` | magazynflary.pl (CI `magazynflary/prod`) | wartości z `assets/decap/config.yml` (magazynflary/prod) |
 | `test` | strona testowa (zmienna repozytorium `HUGO_ENVIRONMENT=test`) | jak wyżej + `[params.decap]` z `config/test/hugo.toml` |
-| `preview` | podglądy gałęzi na serwerze | brak; przekierowanie `/admin/` na produkcję robi nginx serwera podglądów (repozytorium infrastructure, gałąź feature/preview-site - planowane, nie w tym repozytorium) |
+| `preview` | podgląd wydania na serwerze (master + szkice CMS-a, prawdziwe artykuły) | brak; przekierowanie `/admin/` na produkcję robi nginx serwera podglądów (repozytorium infrastructure, gałąź feature/preview-site - planowane, nie w tym repozytorium) |
+| `preview-test` | podglądy gałęzi na serwerze (`/galaz/prod/<gałąź>/`, artykuły testowe; `config/preview-test/hugo.toml`) | brak - podgląd gałęzi uruchamia jej kod, więc nie dostaje działającej konfiguracji CMS-a |
 | `development` | lokalny `hugo server` | wartości produkcji, `local_backend` |
 
 `[params.decap]` w `config/test/hugo.toml` - wszystkie pięć wymagane:
@@ -42,7 +43,7 @@ początku), trzeba ująć w cudzysłów - `make test-decap-config` odmawia.
 `//`, `./`, `..`, `/` na początku) i publikowane w tej postaci.
 
 Osłony (build kończy się błędem):
-- środowisko spoza `production`, `test`, `preview`, `development`;
+- środowisko spoza `production`, `test`, `preview`, `preview-test`, `development`;
 - build `production` z baseURL innym niż `https://magazynflary.pl/`
   (lokalnie: `--baseURL https://magazynflary.pl/`);
 - tożsamość produkcji (`magazynflary/prod` albo jej site DecapBridge,
@@ -221,7 +222,7 @@ Po push do GitHub otwórz: https://dlrzin.github.io/admin/
 
 ### "Error loading config.yml"
 - Sprawdź składnię YAML: `make test-cms` (waliduje `assets/decap/config.yml`)
-- Sprawdź, czy build nie zgłosił błędu `decap-config:` (osłony) i czy `/config.yml` istnieje (w `preview` go nie ma)
+- Sprawdź, czy build nie zgłosił błędu `decap-config:` (osłony) i czy `/config.yml` istnieje (w `preview` i `preview-test` go nie ma)
 - Sprawdź czy backend repo jest poprawny
 - Sprawdź wcięcia (YAML wymaga spacji, nie tabów)
 

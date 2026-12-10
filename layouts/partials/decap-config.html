@@ -11,7 +11,8 @@
   The file is JSON (jsonify), which Decap's YAML parser reads as YAML.
 
   Guards (fail closed):
-  g1 the environment must be production, test, preview or development;
+  g1 the environment must be production, test, preview, preview-test or
+     development;
   g2 the production identity (repo magazynflary/prod or its DecapBridge
      site, any letter case) is published only when baseURL's host is
      magazynflary.pl, or by a local hugo server in development;
@@ -22,10 +23,12 @@
   g5 static/config.yml must not exist (any environment): the generated
      /config.yml would silently replace it, and edits made there (e.g. on a
      branch older than the move to assets/decap/config.yml) would be lost.
-  preview (branch previews on the VPS) publishes no config.yml.
+  preview (release preview on the server, real articles) and preview-test
+  (branch previews on the server, test articles) publish no config.yml:
+  a server preview runs branch code, so it gets no working CMS config.
 */ -}}
 {{- $env := hugo.Environment -}}
-{{- $allowed := slice "production" "test" "preview" "development" -}}
+{{- $allowed := slice "production" "test" "preview" "preview-test" "development" -}}
 {{- if not (in $allowed $env) -}}
   {{- errorf "decap-config: unknown Hugo environment %q (allowed: %s)" $env (delimit $allowed ", ") -}}
 {{- end -}}
@@ -40,7 +43,7 @@
 
 {{- $devServer := and (eq $env "development") hugo.IsServer -}}
 
-{{- if ne $env "preview" -}}
+{{- if not (in (slice "preview" "preview-test") $env) -}}
   {{- $cfg := resources.Get "decap/config.yml" | transform.Unmarshal -}}
   {{- $p := site.Params.decap | default dict -}}
   {{- if eq $env "test" -}}
