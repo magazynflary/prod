@@ -96,9 +96,6 @@ Znane ograniczenia strony testowej:
   pozostają dostępne dla wyszukiwarek; pliki skopiowane ze `static/` nie
   mają `noindex, nofollow` (pliki weryfikacyjne nie mają żadnego,
   `wydania/2/index.html` ma własne `noindex`).
-- Dopóki artykuł z bibliografią (`cwierc-gigabajta-solidarnosci.md`) jest
-  wyłączony w `config/test/hugo.toml`, brakuje go też w testowym
-  `podcast-index.json`.
 
 `<base href>` panelu ustawia mały skrypt na początku `static/admin/index.html`:
 katalog przed końcowym `admin/` w adresie strony, zawsze ścieżka w tej samej
