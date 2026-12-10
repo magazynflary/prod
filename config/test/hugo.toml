@@ -16,9 +16,6 @@
 [[module.mounts]]
 source = "content-test"
 target = "content"
-# Uses the cite/bibliography shortcodes, which exist only in magazynflary/test
-# (not ported to prod yet): drop this line when they are.
-files = ["! artykuly/cwierc-gigabajta-solidarnosci.md"]
 
 [[module.mounts]]
 source = "assets"
