@@ -22,6 +22,8 @@ rm -rf public/ resources/ .hugo_build.lock
 # Symulacja buildu jak na GitHub Actions
 echo ""
 echo "Buildowanie Hugo (production mode)..."
+# S1: no content-test/ or assets-test/ among the production mounts.
+python3 scripts/check-production-mounts.py --environment production
 HUGO_ENVIRONMENT=production hugo \
   --gc \
   --minify \

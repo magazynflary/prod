@@ -130,6 +130,9 @@ runs:
       run: |
         if [ -n "$NEWSLETTER_URL" ]; then export HUGO_PARAMS_NEWSLETTER_URL="$NEWSLETTER_URL"; fi
         if [ -n "$NEWSLETTER_LIST_UUID" ]; then export HUGO_PARAMS_NEWSLETTER_LISTUUID="$NEWSLETTER_LIST_UUID"; fi
+        # S1: in production, no content-test/ or assets-test/ among the
+        # effective mounts (same environment and HUGO_* as the build below).
+        /usr/bin/python3 scripts/check-production-mounts.py --environment "$HUGO_ENVIRONMENT"
         hugo \
           --minify \
           --buildFuture \
