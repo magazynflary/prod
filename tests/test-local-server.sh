@@ -45,12 +45,12 @@ test_http() {
 
     if echo "$response" | grep -q "$expected"; then
         echo -e "${GREEN}PASS${NC}"
-        ((PASSED++))
+        PASSED=$((PASSED + 1))
         return 0
     else
         echo -e "${RED}FAIL${NC}"
         echo "  Oczekiwano: $expected"
-        ((FAILED++))
+        FAILED=$((FAILED + 1))
         return 1
     fi
 }
@@ -67,12 +67,12 @@ test_http_status() {
 
     if [ "$status" = "$expected_status" ]; then
         echo -e "${GREEN}PASS${NC}"
-        ((PASSED++))
+        PASSED=$((PASSED + 1))
         return 0
     else
         echo -e "${RED}FAIL${NC}"
         echo "  Oczekiwano: $expected_status, otrzymano: $status"
-        ((FAILED++))
+        FAILED=$((FAILED + 1))
         return 1
     fi
 }
@@ -149,20 +149,20 @@ echo -n "Test: HTML ma prawidłowy Content-Type... "
 content_type=$(curl -s -I http://localhost:$PORT/ | grep -i "content-type" | grep -i "text/html")
 if [ ! -z "$content_type" ]; then
     echo -e "${GREEN}PASS${NC}"
-    ((PASSED++))
+    PASSED=$((PASSED + 1))
 else
     echo -e "${RED}FAIL${NC}"
-    ((FAILED++))
+    FAILED=$((FAILED + 1))
 fi
 
 echo -n "Test: CSS ma prawidłowy Content-Type... "
 css_content_type=$(curl -s -I "$CSS_URL" | grep -i "content-type" | grep -i "text/css")
 if [ ! -z "$css_content_type" ]; then
     echo -e "${GREEN}PASS${NC}"
-    ((PASSED++))
+    PASSED=$((PASSED + 1))
 else
     echo -e "${RED}FAIL${NC}"
-    ((FAILED++))
+    FAILED=$((FAILED + 1))
 fi
 
 # Podsumowanie
