@@ -1,0 +1,7 @@
+# PyYAML for scripts/check-decap-config.py in CI (.github/actions/site-build):
+# pinned with the hashes of its CPython 3.12 Linux wheels (x86_64, aarch64),
+# installed with pip --require-hashes --only-binary :all:. To update: the new
+# version and both wheel hashes from https://pypi.org/project/PyYAML/#files.
+PyYAML==6.0.4 \
+    --hash=sha256:93bfb2459195406a518e2f487a9bbf01df240175f31e06f5a252ac6734c7bbf0 \
+    --hash=sha256:45e37dd647db9d67b757444c74060c064ace5fdaa08f42bf4fda3812275d423e

@@ -4,7 +4,20 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
-  <base href="/">
+  <script>
+    // <base href> = the site root, the path before the final admin/ - the
+    // same file works at /, /test/, /galaz/... Relative
+    // URLs depend on it: config.yml and public_folder "images/uploads".
+    // Always a same-origin path: exactly one leading "/" (a path starting
+    // with "//" would otherwise name another host); "/" if the path has
+    // another shape.
+    (function () {
+      var m = location.pathname.match(/^(.*\/)admin\/(index\.html)?$/);
+      var base = document.createElement('base');
+      base.href = '/' + (m ? m[1] : '/').replace(/^\/+/, '');
+      document.head.appendChild(base);
+    })();
+  </script>
   <title>Flary content management</title>
   <script src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js"></script>
   <script>

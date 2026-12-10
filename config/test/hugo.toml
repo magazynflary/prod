@@ -1,0 +1,42 @@
+# Hugo environment "test" (HUGO_ENVIRONMENT=test): the test site (branch
+# previews on the server use preview-test, config/preview-test/). Merged over
+# the root hugo.toml; production never reads it.
+#
+# - Only the test content: content-test/ replaces content/ (a mount for a
+#   component replaces its default mount). Images used only by the test
+#   articles are in assets-test/, added on top of assets/.
+# - No newsletter form: the production listmonk URL from hugo.toml is
+#   blanked here (an empty url shows the "coming soon" note). The repository
+#   variable NEWSLETTER_URL (the test site's workflow) may set the TESTING
+#   server's URL.
+# - noindex, robots.txt "Disallow: /" and no counter.dev come from the
+#   templates (hugo.IsProduction in layouts/_default/baseof.html and
+#   layouts/robots.txt).
+
+[[module.mounts]]
+source = "content-test"
+target = "content"
+# Uses the cite/bibliography shortcodes, which exist only in magazynflary/test
+# (not ported to prod yet): drop this line when they are.
+files = ["! artykuly/cwierc-gigabajta-solidarnosci.md"]
+
+[[module.mounts]]
+source = "assets"
+target = "assets"
+
+[[module.mounts]]
+source = "assets-test"
+target = "assets"
+
+[params.newsletter]
+url = ""
+
+# Decap CMS of the test site (layouts/partials/decap-config.html merges these
+# over assets/decap/config.yml): the sandbox repository magazynflary/test.
+[params.decap]
+repo = "magazynflary/test"
+# The test site's own DecapBridge site (login: /test/admin/).
+site_id = "32054268-d9b6-40e8-94cf-38dba49564d4"
+site_url = "https://magazynflary.github.io/test"
+media_folder = "assets-test/images/uploads"
+content_dir = "content-test"

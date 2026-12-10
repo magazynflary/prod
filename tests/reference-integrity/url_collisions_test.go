@@ -10,7 +10,7 @@ import (
 
 // Reserved top-level paths. Article `url:` must not start with these — collision
 // with Hugo section/asset output would silently overwrite files.
-// Keep in sync with the `pattern` regex on the `url` field in static/config.yml.
+// Keep in sync with the `pattern` regex on the `url` field in assets/decap/config.yml.
 var reservedTopLevelPaths = []string{
 	"artykuly", "autorzy", "pages", "tags", "wydania",
 	"admin", "css", "images", "subskrybuj", "newsletter", "polityka-prywatnosci",
