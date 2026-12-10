@@ -3,7 +3,8 @@
 # Automatyczne testy - Serwer lokalny Hugo
 # Test treści strony na localhost:$PORT
 
-set -e
+# No set -e: a failed check is counted (FAILED) and the script goes on to
+# the summary, which exits 1 if any check failed.
 
 FAILED=0
 PASSED=0
