@@ -80,9 +80,11 @@ test-production:
 validate-ready:
 	@./scripts/validate-github-ready.sh
 
+# The test articles (content-test/) exist only in the Hugo environment test.
 # Placeholder listmonk so /newsletter/ renders the form; its captcha script
 # then 404s on the local server instead of waiting on the network.
-BACKSTOP_HUGO_ENV = HUGO_PARAMS_NEWSLETTER_URL=http://localhost:1313/test/no-listmonk \
+BACKSTOP_HUGO_ENV = HUGO_ENVIRONMENT=test \
+	HUGO_PARAMS_NEWSLETTER_URL=http://localhost:1313/no-listmonk \
 	HUGO_PARAMS_NEWSLETTER_LISTUUID=00000000-0000-0000-0000-000000000000
 
 # Another server on port 1313 (e.g. make hugo-cms) would be tested instead:
