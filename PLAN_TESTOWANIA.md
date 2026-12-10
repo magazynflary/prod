@@ -91,7 +91,7 @@ Otwórz: https://username.github.io/repo/
 
 ### Test 3.1: Pliki CMS utworzone
 ```bash
-ls static/admin/index.html static/config.yml
+ls static/admin/index.html assets/decap/config.yml
 # Oczekiwane: oba pliki istnieją.
 ```
 
@@ -103,13 +103,13 @@ Otwórz: http://localhost:1313/admin/
 
 ### Test 3.3: Konfiguracja CMS poprawna
 ```bash
-cat static/config.yml
+cat assets/decap/config.yml
 # Sprawdź: backend, collections, media_folder skonfigurowane
 ```
 
 ### Test 3.4: Kolekcje zdefiniowane
 ```yaml
-# W static/config.yml sprawdź istnienie (name: to identyfikator, nie etykieta UI):
+# W assets/decap/config.yml sprawdź istnienie (name: to identyfikator, nie etykieta UI):
 collections:
   - name: "posts"     # artykuły
   - name: "editions"  # wydania
@@ -138,7 +138,7 @@ Panel CMS > Upload obrazka > wybierz plik >5 MB
 
 ### Kryteria sukcesu Fazy 3:
 - [x] Panel /admin/ dostępny
-- [x] Konfiguracja static/config.yml bez błędów składni
+- [x] Konfiguracja assets/decap/config.yml bez błędów składni
 - [x] Wszystkie kolekcje widoczne w panelu (Artykuły, Wydania, Autorzy, Strony)
 - [x] Widgety edycji działają (markdown, image, date, focal-point)
 - [x] Editorial workflow tworzy PR
@@ -150,7 +150,7 @@ Panel CMS > Upload obrazka > wybierz plik >5 MB
 
 ### Test 4.1: DecapBridge skonfigurowany
 ```bash
-grep -A5 "backend:" static/config.yml
+grep -A5 "backend:" assets/decap/config.yml
 # Oczekiwane: base_url wskazuje na DecapBridge
 ```
 
@@ -169,7 +169,7 @@ Po zalogowaniu sprawdź:
 
 ### Test 4.4: Test alternatywnego providera
 ```
-# Edytuj static/config.yml — zmień backend na GitHub OAuth (bez base_url)
+# Edytuj assets/decap/config.yml — zmień backend na GitHub OAuth (bez base_url)
 # Sprawdź, czy CMS dalej działa (z innym auth)
 # Przywróć DecapBridge po teście
 ```
