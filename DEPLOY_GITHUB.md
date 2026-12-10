@@ -32,9 +32,9 @@ na GitHubie podaje Hugo adres strony z ustawień Pages (`--baseURL` z
 domeny w Settings > Pages zatrzyma więc każdy build produkcyjny - celowo:
 strona z tożsamością CMS-a produkcji nie wyjdzie pod innym adresem.
 
-Strona testowa (`magazynflary.github.io/test/`) po przejściu na piaskownicę
-(planowane, `DECAP_CMS.md`) będzie się budować w środowisku `test`, bez
-zmiany `hugo.toml` (`config/test/hugo.toml`).
+Strona testowa (`magazynflary.github.io/test/`, piaskownica, `DECAP_CMS.md`)
+buduje się w środowisku `test`, bez zmiany `hugo.toml`
+(`config/test/hugo.toml`).
 
 ## Budowanie lokalne
 
