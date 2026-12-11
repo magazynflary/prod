@@ -21,6 +21,7 @@ noindex: false
 ---
 Państwo narodowe, które w triumfalnym pochodzie globalizacji wydawało się powoli odchodzić na drugi plan wyobraźni politycznej, wraca w chwale. Dyskusje krążą wokół suwerenności, zdolności mobilizowania zasobów, projekcji siły. Przyjrzyjmy się źródłom potęgi państwa narodowego, a także ograniczeniom wpisanym w jego naturę. Może klucz do pytania o naszą przyszłość leży w przeszłości?
 
+>
 > Moloch niepojęte więzienie! Moloch bezduszny karcer skrzyżowanych piszczeli i Kongres płaczu! Moloch, którego budowle są wyrokiem! Moloch wielki kamień wojny! Moloch ogłuszonych rządów!
 >
 > Moloch o umyśle czystej maszynerii! Moloch, którego krew to krążący pieniądz! Moloch, którego palce to dziesięć armii! Moloch, którego piersi to ludożercza prądnica! Moloch, którego ucho to dymiący grób!
