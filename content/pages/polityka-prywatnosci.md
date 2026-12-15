@@ -1,6 +1,6 @@
 ---
 title: "Polityka prywatności"
-date: 2026-11-21T12:00:00
+date: 2026-12-15T00:00:00
 draft: false
 layout: page
 url: /polityka-prywatnosci/
@@ -49,9 +49,23 @@ wizyta została już policzona (sessionStorage, znika po zamknięciu
 karty). Robimy to w naszym prawnie uzasadnionym interesie, jakim jest
 wiedza, czy i jak strona jest czytana (art. 6 ust. 1 lit. f RODO).
 
+**Statystyki na naszym serwerze.** Przez najbliższe cztery miesiące
+liczymy odwiedziny równolegle także sami – programem GoatCounter na
+naszym serwerze w Niemczech (Contabo GmbH). Zapisujemy tylko zbiorcze
+liczby: które strony są czytane i jak daleko, skąd przychodzą
+czytelnicy, z jakich urządzeń i krajów. Twój adres IP i nazwa
+przeglądarki służą jedynie do odróżnienia kolejnych wizyt i ustalenia
+kraju; nie zapisujemy ich – poza dziennikami błędów serwera,
+przechowywanymi najwyżej miesiąc. Zaszyfrowane kopie zapasowe
+przechowuje Hetzner Online GmbH (Niemcy), najwyżej przez około
+6 miesięcy. Licznik nie używa plików cookies. Podstawą jest nasz
+prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO). Zliczanie
+możesz wyłączyć w tej przeglądarce [tym linkiem](#toggle-site-stats).
+
 **Ustawienia w przeglądarce.** Jeśli przełączysz motyw jasny/ciemny,
-zapamiętujemy Twój wybór w pamięci Twojej przeglądarki (localStorage).
-Ta informacja nie jest nigdzie wysyłana. Sami nie używamy plików cookies.
+zapamiętujemy Twój wybór w pamięci Twojej przeglądarki (localStorage);
+tak samo wyłączenie zliczania (wyżej). Te informacje nie są nigdzie
+wysyłane. Sami nie używamy plików cookies.
 
 ## Nagrania audio
 
