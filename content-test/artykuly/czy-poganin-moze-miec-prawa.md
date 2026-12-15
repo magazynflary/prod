@@ -21,6 +21,18 @@ Szlachetna zasada, że wszyscy mają prawa, regularnie zatrzymuje się w połowi
 
 Włodkowic miał rację w 1415 roku. De las Casas miał rację w 1550 roku. Nikt ich nie słuchał przez odpowiednio długi czas — do momentu, kiedy słuchanie zaczęło leżeć w interesie silniejszych.
 
+Redakcja testowa wyróżnia trzy etapy tej drogi:
+
+1. **Teoria** — zasada zostaje zapisana i wszyscy się z nią zgadzają.
+
+2. **Wyjątek** — okazuje się, że zasada nie dotyczy akurat tych, na których komuś zależy.
+
+3. **Praktyka** — po kilku stuleciach wyjątek staje się sam zasadą.
+
+> Prawo, które obowiązuje tylko wtedy, gdy nikomu nie przeszkadza, jest raczej życzeniem niż prawem.
+>
+> Tak przynajmniej mówi fikcyjny protokół z posiedzenia redakcji.
+
 ## Wniosek redakcji testowej
 
 Redakcja *Flar* zwraca uwagę, że powyższy tekst jest artykułem testowym, który używa historycznych pytań do sprawdzenia, czy formularz edycji w CMS-ie poprawnie zapisuje artykuły przypisane do wydania i autora.
