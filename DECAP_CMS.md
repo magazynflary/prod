@@ -199,7 +199,7 @@ W akapicie „Statystyki na naszym serwerze” link `(#toggle-site-stats)` wył�
 
 ## Statystyki odwiedzin
 
-Odwiedziny liczy nasz GoatCounter na `static.magazynflary.pl`, tylko w buildzie `production` (magazynflary.pl). Przez czteromiesięczną fazę równoległą obok niego działa counter.dev (`layouts/_default/baseof.html`). Liczone są: odsłona strony (dopiero gdy karta jest widoczna), zdarzenia głębokości czytania (niżej), a bez JavaScriptu odsłona przez niewidoczny obrazek (`<noscript>`). Gdy przeglądarka wysyła Global Privacy Control albo Do Not Track, skrypt nie wysyła nic, a obrazek serwer ignoruje (counter.dev tych sygnałów nie uwzględnia). Serwer: `docs/site-stats.md` w repo infrastruktury.
+Odwiedziny liczy nasz GoatCounter na `static.magazynflary.pl`, tylko w buildzie `production` (magazynflary.pl). Przez czteromiesięczną fazę równoległą obok niego działa counter.dev (`layouts/_default/baseof.html`). Liczone są: odsłona strony (dopiero gdy karta jest widoczna), razem z nią zdarzenie `session` (tytuł „Sesja”, bez strony odsyłającej i bez części adresu po „?”), zdarzenia głębokości czytania (niżej), a bez JavaScriptu odsłona przez niewidoczny obrazek (`<noscript>`). Gdy przeglądarka wysyła Global Privacy Control albo Do Not Track, skrypt nie wysyła nic, a obrazek serwer ignoruje (counter.dev tych sygnałów nie uwzględnia). Serwer: `docs/site-stats.md` w repo infrastruktury.
 
 **Ustawienie:** `[params.stats] endpoint` w `hugo.toml` (adres `/count`); puste = brak statystyk. Zmienna środowiskowa `HUGO_PARAMS_STATS_ENDPOINT` je nadpisuje.
 
@@ -230,13 +230,13 @@ Dla worktree dopisz przed oboma poleceniami `SITE=.worktrees/prod--<temat>`.
 4. `reading-depth.js` podmienia publiczne `goatcounter.get_data` na otoczkę, która usuwa `q` ze zdarzeń. Sprawdź, czy `window.goatcounter.url` nadal woła `window.goatcounter.get_data`, czy puste wartości nadal nie są wysyłane (`urlencode`) i czy `filter()` nadal sprawdza `skipgc` (w v2.7.0 wiersze 126, 71 i 119). Inaczej zdarzenia po cichu przestaną iść albo znów wyślą `q`.
 5. Uruchom test lokalny; najważniejsze są przypadki głębokości (g-m).
 
-**Czytanie panelu:** zdarzenia są w GoatCounterze zwykłymi ścieżkami i wchodzą do każdego widżetu: Totals, Sizes, Browsers, Referrers (każde zdarzenie dodaje wiersz bez strony odsyłającej), Locations. Odsłony bez zdarzeń pokazuje filtr `is:pageview` (działa na wszystkie widżety) albo ustawienie `no-events` widżetu Totals (tylko ten widżet); wynika to z kodu GoatCountera v2.7.0, w panelu niesprawdzone. GoatCounter nie liczy surowych odsłon, tylko wizyty: każda para (sesja, ścieżka) raz, więc ta sama strona otwarta kilka razy w jednej sesji to jedna wizyta.
+**Czytanie panelu:** zdarzenia są w GoatCounterze zwykłymi ścieżkami i wchodzą do każdego widżetu: Totals, Sizes, Browsers, Referrers (każde zdarzenie dodaje wiersz bez strony odsyłającej), Locations. Odsłony bez zdarzeń pokazuje filtr `is:pageview` (działa na wszystkie widżety) albo ustawienie `no-events` widżetu Totals (tylko ten widżet); filtr `is:pageview` sprawdzony w panelu. GoatCounter nie liczy surowych odsłon, tylko wizyty: każda para (sesja, ścieżka) raz, więc ta sama strona otwarta kilka razy w jednej sesji to jedna wizyta. Sesja to adres IP i przeglądarka czytelnika, najwyżej 8 godzin, więc wiersz `session` pokazuje liczbę sesji dziennie; `is:pageview` go ukrywa, jak inne zdarzenia. Liczb odsłon poszczególnych stron ani zdarzeń głębokości to zdarzenie nie zmienia, ale Totals bez filtra rośnie o mniej więcej jedną wizytę na sesję. Czytelników bez JavaScriptu (liczy ich obrazek `<noscript>`) w wierszu `session` nie ma.
 
 **Znane ograniczenia:**
 - `#toggle-goatcounter` (wbudowany w `count.js`) nadal działa przy wczytaniu strony i pokazuje okienko `alert()`; dlatego nasz link ma inną nazwę.
 - Przeglądarka, w której localStorage jest zablokowany: nasz licznik nie liczy nic (`filter()` w `count.js` rzuca wyjątek), a wyłączanie pokazuje, że ustawienia nie da się zapisać.
 - Na krótkiej stronie, której koniec widać od razu, 100 idzie przy wczytaniu: znaczy „strona pokazana w całości”, nie „przeczytana”.
-- Ścieżki zdarzeń kończą się ukośnikiem, a GoatCounter zapisuje ścieżki stron bez niego.
+- Ścieżki zdarzeń głębokości kończą się ukośnikiem, a GoatCounter zapisuje ścieżki stron bez niego.
 - Obrazek `<noscript>` wysyła tytuł strony (np. „Subskrybuj”), skrypt - `document.title` („Subskrybuj | Flary”), więc tytuł ścieżki w panelu może się zmieniać.
 - Obrazki w tekście ładowane leniwie, bez podanych wymiarów, przesuwają znaczniki głębokości po załadowaniu.
 - Zdarzenia głębokości na tej samej stronie po wyłączeniu licznika nie są testowane (według kodu `filter()` w `count.js` je zatrzymuje).

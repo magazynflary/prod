@@ -85,6 +85,17 @@
         try { gc.count(vars); } catch (e) { /* not counted */ }
     }
 
+    // An event sends no referrer and no query string: the page view already
+    // carries them, and the dashboard would count them again per event.
+    // count.js takes the query string from location.search with no option to
+    // leave it out; an empty value is not sent at all. Page views keep it.
+    var getData = gc.get_data;
+    gc.get_data = function (vars) {
+        var data = getData(vars);
+        if (vars && vars.event) data.q = '';
+        return data;
+    };
+
     // The page view, once the page is visible: a tab opened in the background
     // or a page the browser prerenders counts only when it is shown (what
     // count.js does when it counts by itself).
@@ -106,23 +117,12 @@
     // placed in % of the box (position: relative in style.css), are watched
     // by one IntersectionObserver; 100 sits at the bottom edge, so it fires
     // once the last line is on screen. Without IntersectionObserver no depth.
-    // An event sends no referrer and no query string: the page view already
-    // carries them, and the dashboard would count them again per step.
     function countDepth() {
         if (!('IntersectionObserver' in window)) return;
         var box = document.querySelector('[data-depth]');
         var steps = box ? box.getAttribute('data-depth').split(',') : ['100'];
         box = box || document.querySelector('main');
         if (!box) return;
-
-        // count.js takes the query string from location.search with no
-        // option to leave it out; an empty value is not sent at all.
-        var getData = gc.get_data;
-        gc.get_data = function (vars) {
-            var data = getData(vars);
-            if (vars && vars.event) data.q = '';
-            return data;
-        };
 
         var counted = {};
         var observer = new IntersectionObserver(function (entries) {
@@ -154,8 +154,13 @@
         });
     }
 
+    // Sessions: GoatCounter counts each (session, path) pair once, the session
+    // being the visitor's IP and browser for up to 8 hours, so one constant
+    // path sent with every page view counts sessions. Nothing is stored in
+    // the browser and nothing beyond the page view is sent.
     whenVisible(function () {
         send();
+        send({ path: 'session', title: 'Sesja', referrer: '', event: true });
         countDepth();
     });
 })();
