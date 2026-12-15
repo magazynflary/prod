@@ -28,7 +28,7 @@ Po automatyzacji pracy przemysłowej – procesie, na końcu którego majaczą 
 
 Czy stoimy u progu świata „po pracy”? Czy jesteśmy w stanie wrócić do pracy jako sposobu uwolnienia ludzkiego potencjału i tworzenia lepszej przyszłości? Zapraszamy do dyskusji!
 
-**Zbieramy teksty do numeru 3/2026 magazynu „Flary”: Żadnej pracy się nie boję!**
+**Zbieramy teksty do numeru 1/2027 magazynu „Flary”: Żadnej pracy się nie boję!**
 
 Teksty o objętości do 2000-2500 słów przyjmujemy na **redakcja@magazynflary.pl** do **10 stycznia 2027**.
 
