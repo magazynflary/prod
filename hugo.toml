@@ -118,3 +118,9 @@ listUUID = ""
 # ALTCHA proof-of-work captcha (self-hosted by listmonk, no third
 # party). Must match listmonk -> Settings -> Security -> CAPTCHA.
 captcha = true
+
+[params.stats]
+# Our GoatCounter's count endpoint (layouts/partials/site-stats.html), used in
+# the production build only; empty = no statistics. The environment variable
+# HUGO_PARAMS_STATS_ENDPOINT overrides it, e.g. for a local test.
+endpoint = 'https://static.magazynflary.pl/count'

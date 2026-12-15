@@ -588,6 +588,13 @@ main {
     padding: var(--space-8) var(--space-2);
 }
 
+/* The reading-depth markers (assets/js/reading-depth.js) are placed in % of
+   the [data-depth] box, or of main on pages without one. */
+main,
+[data-depth] {
+    position: relative;
+}
+
 /* ============================================================
    HOMEPAGE
    ============================================================ */

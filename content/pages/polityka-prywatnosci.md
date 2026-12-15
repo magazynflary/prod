@@ -1,6 +1,6 @@
 ---
 title: "Polityka prywatności"
-date: 2026-11-21T12:00:00
+date: 2026-12-15T00:00:00
 draft: false
 layout: page
 url: /polityka-prywatnosci/
@@ -49,9 +49,18 @@ wizyta została już policzona (sessionStorage, znika po zamknięciu
 karty). Robimy to w naszym prawnie uzasadnionym interesie, jakim jest
 wiedza, czy i jak strona jest czytana (art. 6 ust. 1 lit. f RODO).
 
-**Ustawienia w przeglądarce.** Jeśli przełączysz motyw jasny/ciemny,
-zapamiętujemy Twój wybór w pamięci Twojej przeglądarki (localStorage).
-Ta informacja nie jest nigdzie wysyłana. Sami nie używamy plików cookies.
+**Statystyki na naszym serwerze.** Przez najbliższe cztery miesiące
+liczymy odwiedziny równolegle także sami – programem GoatCounter na
+naszym serwerze w Niemczech (Contabo GmbH). Zapisujemy tylko zbiorcze
+liczby: które strony są czytane i jak daleko, skąd przychodzą
+czytelnicy, z jakich urządzeń i krajów. Twój adres IP i nazwa
+przeglądarki służą jedynie do odróżnienia kolejnych wizyt i ustalenia
+kraju; nie zapisujemy ich – poza dziennikami błędów serwera,
+przechowywanymi najwyżej miesiąc. Zaszyfrowane kopie zapasowe
+przechowuje Hetzner Online GmbH (Niemcy), najwyżej przez około
+6 miesięcy. Licznik nie używa plików cookies. Podstawą jest nasz
+prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO). Zliczanie
+możesz wyłączyć w tej przeglądarce [tym linkiem](#toggle-site-stats).
 
 ## Nagrania audio
 
@@ -67,58 +76,33 @@ prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO).
 
 ## Newsletter
 
-**Jakie dane.** Twój adres e-mail, informacja, na jakie listy jesteś
-zapisany(-a), oraz daty i godziny zapisu i potwierdzenia (to dowód Twojej
-zgody). Nie prosimy o imię ani żadne inne dane.
+**Jakie dane i na jakiej podstawie.** Twój adres e-mail, listy, na które
+się zapisujesz, oraz czas zapisu i jego potwierdzenia. Podstawą jest
+Twoja zgoda (art. 6 ust. 1 lit. a RODO), którą potwierdzasz linkiem
+w wiadomości od nas. Możesz ją wycofać w każdej chwili linkiem do
+wypisania się, który jest w każdej wiadomości – bez wpływu na wysyłki
+sprzed wycofania.
 
-**Podstawa.** Twoja zgoda (art. 6 ust. 1 lit. a RODO) – wyrażasz ją
-w formularzu i potwierdzasz, klikając link w wiadomości, którą od nas
-dostajesz (tzw. double opt-in). Zgodę możesz wycofać w każdej chwili,
-klikając link do wypisania się w każdej wiadomości – bez wpływu na
-zgodność z prawem wysyłek sprzed wycofania.
+**Jak długo.** Do wypisania się; potem usuwamy adres po 30 dniach,
+a zapisy niepotwierdzone – 30 dni od zapisu. Zaszyfrowane kopie
+zapasowe znikają najpóźniej po około 6 miesiącach. Adres, na który
+wiadomość zostanie trwale odrzucona albo oznaczona jako spam, trafia na
+listę blokad Amazon SES; na Twoją prośbę usuniemy go z niej.
 
-**Bez śledzenia.** Nie sprawdzamy, czy i kiedy otwierasz nasze
-wiadomości ani w co klikasz – w wiadomościach nie ma pikseli śledzących
-ani przekierowań linków.
+**Kto przetwarza dane.** Newsletter działa na naszym serwerze
+w Niemczech (Contabo GmbH), kopie zapasowe przechowuje Hetzner Online
+GmbH (Niemcy), a wiadomości wysyła Amazon Web Services EMEA SARL
+(Luksemburg) z regionu w Szwecji. Ewentualne przekazanie danych do USA
+zabezpieczają standardowe klauzule umowne (art. 46 ust. 2 lit. c RODO)
+i EU-U.S. Data Privacy Framework (art. 45 RODO). Dostawcy przetwarzają
+dane wyłącznie na nasze zlecenie.
 
-**Jak długo.** Do czasu wypisania się. Po wypisaniu usuwamy Twój adres
-z bazy po **30 dniach**; tak samo zapisy, których nikt nie potwierdził –
-po 30 dniach od zapisu. Kopie zapasowe bazy, przechowywane w Hetzner
-Online GmbH, są szyfrowane i znikają najpóźniej po około **6 miesiącach**.
-Jeśli będziemy musieli odtworzyć bazę z kopii zapasowej, usuniemy z niej
-osoby wypisane przed wykonaniem tej kopii; jeśli wypisanie nastąpiło tuż
-przed awarią, możesz dostać od nas jeszcze jedną wiadomość – wtedy
-wypisz się ponownie albo napisz do nas. Jeśli wiadomość na Twój adres
-zostanie trwale odrzucona albo oznaczysz ją jako spam, Amazon SES
-zapisze adres na liście blokowanych, żebyśmy więcej na niego nie
-wysyłali; na Twoją prośbę usuniemy go z tej listy.
-
-**Kto jeszcze ma dostęp.** Newsletter działa na naszym serwerze
-w Niemczech, wynajmowanym od Contabo GmbH, kopie zapasowe są
-przechowywane – zaszyfrowane – także w Niemczech, w Hetzner Online GmbH,
-a wiadomości wysyłamy wyłącznie za pośrednictwem usługi
-Amazon SES, którą świadczy Amazon Web Services EMEA SARL (Luksemburg),
-w regionie eu-north-1 – dane są przetwarzane w Sztokholmie (Szwecja).
-Spółka dominująca Amazon Web Services ma siedzibę w USA; ewentualne
-przekazanie danych do USA zabezpieczają standardowe klauzule umowne
-przyjęte przez Komisję Europejską (art. 46 ust. 2 lit. c RODO) oraz
-udział Amazon w programie EU-U.S. Data Privacy Framework (art. 45 RODO).
-Dostawcy tych usług przetwarzają dane wyłącznie na nasze zlecenie.
-Dzienniki serwera zapisują odwiedziny stron newslettera (potwierdzenie
-zapisu, wypisanie, podgląd wiadomości w przeglądarce) oraz pobranie logo
-wyświetlanego w naszych wiadomościach – logo jest takie samo dla
-wszystkich, a wpisów w dziennikach nie przypisujemy do adresów e-mail.
-Strona zapisu na newsletter pobiera z naszego serwera zabezpieczenie
-przed automatami (ALTCHA), dlatego już samo jej otwarcie zapisuje
-w dziennikach serwera adres IP, nazwę przeglądarki, adres strony
-i stronę, z której przychodzisz; dzienniki usuwamy po 14 dniach.
-Podstawą dla tych dzienników nie jest zgoda, tylko nasz prawnie
-uzasadniony interes – bezpieczeństwo i działanie usługi (art. 6 ust. 1
-lit. f RODO).
-
-Samodzielnie możesz w każdej chwili pobrać swoje dane albo je usunąć –
-na stronie, na którą prowadzi link do wypisania się w stopce każdej
-wiadomości.
+**Dzienniki serwera.** Otwarcie stron newslettera (formularz zapisu,
+potwierdzenie, wypisanie, podgląd wiadomości) oraz pobranie logo
+z naszych wiadomości zapisuje w dziennikach serwera adres IP, nazwę
+przeglądarki, adres strony i stronę, z której przychodzisz; usuwamy je
+po 14 dniach. Podstawą jest nasz prawnie uzasadniony
+interes – bezpieczeństwo i działanie usługi (art. 6 ust. 1 lit. f RODO).
 
 ## Gdy do nas piszesz
 

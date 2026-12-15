@@ -36,7 +36,9 @@
 
     {{ partial "article-image.html" . }}
 
-    <div class="article-content">
+    {{- /* data-depth: the reading-depth events (assets/js/reading-depth.js), in
+           % of this box; 25/50/75 only for texts of 1000 words or more. */}}
+    <div class="article-content" data-depth="{{ if ge .WordCount 1000 }}25,50,75,100{{ else }}100{{ end }}">
         {{ partial "polish-orphans.html" .Content }}
     </div>
     {{ if eq .Section "artykuly" }}
