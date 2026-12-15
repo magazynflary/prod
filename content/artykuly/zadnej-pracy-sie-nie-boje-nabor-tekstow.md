@@ -37,29 +37,19 @@ Teksty o objętości do 2000-2500 słów przyjmujemy na **redakcja@magazynflary.
 Przyjmujemy:
 
 - felietony
-
 - eseje
-
 - reportaże
-
 - komentarze
-
 - recenzje
 
 **Co warto wiedzieć, zanim zaczniesz pisać?**
 
 - [Pod tym linkiem znajdziesz BRIEF dla autorów – cenna lektura na początek](https://docs.google.com/document/u/0/d/1zPvcZApbm2pbWNvJJ9F_0BF_-gtbQ9Nn/edit)
-
 - Sugerowana długość: do 2000-2500 słów.
-
 - Rozpocznij artykuł leadem – swego rodzaju zaproszeniem do dalszej lektury. Nie powinien być za długi. Ma wzbudzić ciekawość, ale nie zdradzić przedwcześnie za dużo.
-
 - Podziel tekst na logiczne sekcje ze śródtytułami.
-
 - Wszystkie teksty publikujemy pod imieniem i nazwiskiem.
-
 - Formatowanie tekstu (wielkość, rodzaj czcionki czy interlinia) jest drugorzędne. Zostanie ono ujednolicone w szablonie do publikacji, nie musisz się nim przejmować.
-
 - Oczekujemy zasadniczo artykułów oryginalnych, niepublikowanych wcześniej w innych miejscach. Jeśli masz własnego bloga, substacka, możesz zamieścić swój artykuł na tym kanale, ale dopiero po opublikowaniu go w magazynie „Flary” i z jasnym wskazaniem, że pierwotnie tam się pojawił oraz linkiem.
 
 **Jaką ścieżkę przejdzie Twój artykuł?**
@@ -67,11 +57,8 @@ Przyjmujemy:
 Po przeczytaniu Twojego tekstu zdecydujemy o tym, czy zostanie opublikowany w tym numerze. Jeśli tak, tekst przejdzie przez kilka par oczu i wspólnie, we współpracy z Tobą, przygotujemy go do publikacji. Po kolei czeka go:
 
 1. **zatwierdzenie do publikacji** – dostaniesz od nas informację, czy tekst został przyjęty do redakcji
-
 2. **redakcja i autoryzacja** – tutaj możesz spodziewać się sugestii odnośnie do kompozycji, struktury lub rozwinięcia poszczególnych wątków; przygotuj się do pracy nad tekstem – może być potrzebnych kilka rund poprawek. To proces!
-
 3. **korekta językowa** – wyłapanie literówek i chochlików drukarskich
-
 4. **publikacja** na magazynflary.pl
 
 Nie musisz mieć doświadczenia autorskiego. Pomożemy Ci dopracować tekst i przejść przez cały proces.
