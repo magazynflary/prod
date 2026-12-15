@@ -195,6 +195,53 @@ Strona **Newsletter** (`/newsletter/`) ma formularz zapisu, który wysyła adres
 
 Strona **Polityka prywatności** (`/polityka-prywatnosci/`, kolekcja „Strony”) jest podlinkowana w stopce i pod formularzem newslettera. **Nie zmieniaj jej adresu.** Gdy zmieniasz jej tekst, ustaw w polu „Data” dzień zmiany – strona pokazuje tę datę jako „Ostatnia zmiana”. Tekst musi zgadzać się z tym, co naprawdę dzieje się z danymi (serwery, dostawcy, okresy przechowywania): przed zmianą tekstu i gdy zmienia się praktyka, zapytaj Dominika.
 
+W akapicie „Statystyki na naszym serwerze” link `(#toggle-site-stats)` wyłącza i ponownie włącza nasz licznik odwiedzin w przeglądarce czytelnika (opis niżej, w „Statystykach odwiedzin”). Zmieniając tekst, zostaw cel linku dokładnie taki, jaki jest: `(#toggle-site-stats)`.
+
+## Statystyki odwiedzin
+
+Odwiedziny liczy nasz GoatCounter na `static.magazynflary.pl`, tylko w buildzie `production` (magazynflary.pl). Przez czteromiesięczną fazę równoległą obok niego działa counter.dev (`layouts/_default/baseof.html`). Liczone są: odsłona strony (dopiero gdy karta jest widoczna), zdarzenia głębokości czytania (niżej), a bez JavaScriptu odsłona przez niewidoczny obrazek (`<noscript>`). Gdy przeglądarka wysyła Global Privacy Control albo Do Not Track, skrypt nie wysyła nic, a obrazek serwer ignoruje (counter.dev tych sygnałów nie uwzględnia). Serwer: `docs/site-stats.md` w repo infrastruktury.
+
+**Ustawienie:** `[params.stats] endpoint` w `hugo.toml` (adres `/count`); puste = brak statystyk. Zmienna środowiskowa `HUGO_PARAMS_STATS_ENDPOINT` je nadpisuje.
+
+**Pliki:**
+- `assets/js/count.js` - skrypt GoatCountera, niezmieniona przypięta kopia (wersja i sha256 w komentarzu partiala);
+- `assets/js/reading-depth.js` - kiedy liczyć, głębokość czytania, wyłączanie;
+- `layouts/partials/site-stats.html` - oba skrypty jako jeden plik `js/site-stats.js` z odciskiem i SRI (nigdy z serwera statystyk) oraz obrazek `<noscript>`.
+
+**Zdarzenia głębokości czytania:** ścieżka `depth/25|50|75|100/<ścieżka strony>`, tytuł „Przeczytano N%: <tytuł strony>”. Progi strony ustawia atrybut `data-depth` w `layouts/_default/single.html` (25/50/75 tylko dla tekstów od określonej tam liczby słów); strona bez `data-depth` wysyła tylko 100, gdy na ekranie pojawi się koniec `main`. Zdarzenie idzie, gdy niewidoczny znacznik w danym miejscu treści (100 - jej dolna krawędź) wejdzie na ekran, każdy próg raz na wczytanie strony, bez strony odsyłającej i bez części adresu po „?” (`countDepth` w `reading-depth.js`). Bez IntersectionObserver zdarzeń nie ma.
+
+**Wyłączanie:** link `#toggle-site-stats` (polityka prywatności) zapisuje w przeglądarce `localStorage.skipgc = 't'`, klucz, który `count.js` sprawdza przed każdym wysłaniem; drugie kliknięcie go usuwa. Za akapitem z linkiem skrypt pokazuje stan. Działa tylko z JavaScriptem.
+
+**Test lokalny:** `tests/site-stats-check.js` (co sprawdza - w nagłówku pliku). Serwuje `public/` z buildu produkcyjnego na porcie 1314 (musi być wolny) i nie wypuszcza żadnego zapytania poza komputer. Z katalogu workspace'u Flary (`~/dev/flary`, tam leży plik compose); bez `SITE` compose bierze `./prod`:
+
+```bash
+podman compose -p flary-agent --profile build run --rm build
+HUGO_PORT=1314 podman compose -p flary-agent --profile backstop run --rm -e NODE_PATH=/usr/local/lib/node_modules/backstopjs/node_modules --entrypoint node backstop /src/tests/site-stats-check.js
+```
+
+Dla worktree dopisz przed oboma poleceniami `SITE=.worktrees/prod--<temat>`.
+
+`hugo server` się do tego nie nadaje: poza `production` partial nic nie wstawia, a w `production` build zatrzymuje osłona `decap-config` (baseURL musi być `https://magazynflary.pl/`).
+
+**Aktualizacja `count.js`:**
+1. Pobierz `public/count.js` z nowego tagu (tu v2.7.0): `curl -s https://raw.githubusercontent.com/arp242/goatcounter/v2.7.0/public/count.js -o assets/js/count.js`.
+2. `git hash-object assets/js/count.js` musi dać to samo co `gh api 'repos/arp242/goatcounter/contents/public/count.js?ref=v2.7.0' --jq .sha`.
+3. Wpisz tag i wynik `sha256sum assets/js/count.js` do komentarza w `layouts/partials/site-stats.html`.
+4. `reading-depth.js` podmienia publiczne `goatcounter.get_data` na otoczkę, która usuwa `q` ze zdarzeń. Sprawdź, czy `window.goatcounter.url` nadal woła `window.goatcounter.get_data`, czy puste wartości nadal nie są wysyłane (`urlencode`) i czy `filter()` nadal sprawdza `skipgc` (w v2.7.0 wiersze 126, 71 i 119). Inaczej zdarzenia po cichu przestaną iść albo znów wyślą `q`.
+5. Uruchom test lokalny; najważniejsze są przypadki głębokości (g-m).
+
+**Czytanie panelu:** zdarzenia są w GoatCounterze zwykłymi ścieżkami i wchodzą do każdego widżetu: Totals, Sizes, Browsers, Referrers (każde zdarzenie dodaje wiersz bez strony odsyłającej), Locations. Odsłony bez zdarzeń pokazuje filtr `is:pageview` (działa na wszystkie widżety) albo ustawienie `no-events` widżetu Totals (tylko ten widżet); wynika to z kodu GoatCountera v2.7.0, w panelu niesprawdzone. GoatCounter nie liczy surowych odsłon, tylko wizyty: każda para (sesja, ścieżka) raz, więc ta sama strona otwarta kilka razy w jednej sesji to jedna wizyta.
+
+**Znane ograniczenia:**
+- `#toggle-goatcounter` (wbudowany w `count.js`) nadal działa przy wczytaniu strony i pokazuje okienko `alert()`; dlatego nasz link ma inną nazwę.
+- Przeglądarka, w której localStorage jest zablokowany: nasz licznik nie liczy nic (`filter()` w `count.js` rzuca wyjątek), a wyłączanie pokazuje, że ustawienia nie da się zapisać.
+- Na krótkiej stronie, której koniec widać od razu, 100 idzie przy wczytaniu: znaczy „strona pokazana w całości”, nie „przeczytana”.
+- Ścieżki zdarzeń kończą się ukośnikiem, a GoatCounter zapisuje ścieżki stron bez niego.
+- Obrazek `<noscript>` wysyła tytuł strony (np. „Subskrybuj”), skrypt - `document.title` („Subskrybuj | Flary”), więc tytuł ścieżki w panelu może się zmieniać.
+- Obrazki w tekście ładowane leniwie, bez podanych wymiarów, przesuwają znaczniki głębokości po załadowaniu.
+- Zdarzenia głębokości na tej samej stronie po wyłączeniu licznika nie są testowane (według kodu `filter()` w `count.js` je zatrzymuje).
+- Bez JavaScriptu wyłączyć licznika się nie da; obrazek liczy wtedy dalej (poza GPC/DNT).
+
 ## Dostęp dla redaktorów
 
 ### Lokalnie (test):
