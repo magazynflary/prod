@@ -14,6 +14,8 @@ description: Czy stoimy u progu świata „po pracy”? Czy jesteśmy w stanie w
   przyszłości? Zapraszmy do dyskusji!
 noindex: false
 ---
+Biura przenoszą się do domów, a w fabrykach gasną światła, bo nie ma już komu świecić.
+
 >Jestem kobietą pracującą, żadnej pracy się nie boję!
 
 *Czterdziestolatek* (Jerzy Gruza, 1975–1978)
