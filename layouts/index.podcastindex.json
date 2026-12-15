@@ -14,7 +14,7 @@
       the file name);
     * description = the "Opis dla wyszukiwarek" field; without it the lead,
       i.e. the first paragraph with text - the one the article page shows as
-      the lead (CSS .article-content p:first-of-type) - skipping pull quotes,
+      the lead (CSS .article-content > p:first-of-type) - skipping pull quotes,
       block quotes and image-only paragraphs; without any paragraph the
       summary. description_source says which: description | lead | summary.
 */ -}}
