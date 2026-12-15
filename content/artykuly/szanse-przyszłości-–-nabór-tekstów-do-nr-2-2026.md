@@ -1,8 +1,9 @@
 ---
 edition: "2"
-author: [joanna-pędzich-opioła]
+author:
+  - joanna-pędzich-opioła
 title: Przyszłość już tu jest – nabór tekstów do nr 2/2026
-url: /cfp/
+url: ""
 date: 2026-09-21T11:30:00
 draft: false
 tags:
