@@ -1,7 +1,7 @@
 ---
 edition: "3"
 author:
-  - redakcja
+  - piotr-domański
 title: Żadnej pracy się nie boję – nabór tekstów do nr 1/2027
 url: /cfp/
 date: 2026-12-15T11:03:00
