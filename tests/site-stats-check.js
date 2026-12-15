@@ -7,11 +7,18 @@
 // For a worktree, put SITE=.worktrees/prod--<topic> in front of both.
 // Rerun it after every count.js upgrade, the depth cases g-m most of all.
 //
+// Guarantees:
+// G1 one `session` event per counted page view, right after it: path session, title Sesja, no referrer, no query string (a, f-i, k, l, n).
+// G2 the page view unchanged: once per page, referrer and query string kept (a, d, f, l).
+// G3 depth events unchanged (g-m).
+// G4 nothing at all with GPC, Do Not Track, the opt-out or on localhost (b, c, e, j, n-q).
+//
 // What it guards (case letters below):
 // a-f page view: once per page; none with GPC (b) or Do Not Track (c); the pixel without JavaScript (d); none on localhost (e); only once a hidden tab is shown (f).
+// a-n session event: one after every page view sent by the script, none where the page view is not sent; none from the pixel (d).
 // g-i reading depth: 25/50/75/100 on a long article, only 100 on a short article, Subskrybuj and the home page, at phone and desktop width; each step once; the layout does not move.
-// j-k no depth events with GPC or Do Not Track, none without IntersectionObserver.
-// l   depth events send no referrer and no query string; the page view keeps both.
+// j-k no depth events with GPC or Do Not Track, none without IntersectionObserver; the session event still goes without it (k).
+// l   depth and session events send no referrer and no query string; the page view keeps both.
 // m   each step counts once even when the observer delivers its entries twice.
 // n-q the #toggle-site-stats opt-out: a click switches off and on, later pages send nothing; the hash opened or typed toggles once and is cleared; with GPC only the signal text; blocked storage: the cannot-be-saved text, no exception.
 // every case: no request leaves the machine, no alert(), no error from the statistics scripts.
@@ -116,14 +123,19 @@ async function run(browser, { name, url, js = true, init = null, after = null, v
     await sleep(500);
     const gcReady = js ? await page.evaluate(() => typeof (window.goatcounter && window.goatcounter.count)) : 'n/a';
     const pathname = new URL(url).pathname;
-    // Page views have no e=; depth events carry e=true and p=depth/NN/<path>.
-    const views = intercepted.filter((r) => !new URL(r.url).searchParams.get('e'));
+    // Page views have no e=; depth events carry e=true and p=depth/NN/<path>,
+    // the session event e=true and p=session.
+    const kind = (r) => { const q = new URL(r.url).searchParams;
+        return !q.get('e') ? 'view' : q.get('p') === 'session' ? 'session' : 'depth'; };
+    const kinds = intercepted.map(kind);
+    const fields = (r) => { const q = new URL(r.url).searchParams; return { p: q.get('p'), t: q.get('t'), r: q.get('r'), q: q.get('q') }; };
+    const views = intercepted.filter((r) => kind(r) === 'view');
     const ps = views.map((r) => new URL(r.url).searchParams.get('p'));
-    const events = intercepted.filter((r) => new URL(r.url).searchParams.get('e'))
-        .map((r) => { const q = new URL(r.url).searchParams; return { p: q.get('p'), t: q.get('t'), r: q.get('r'), q: q.get('q') }; });
+    const events = intercepted.filter((r) => kind(r) === 'depth').map(fields);
+    const sessions = intercepted.filter((r) => kind(r) === 'session').map(fields);
     const viewRQ = views.map((r) => { const q = new URL(r.url).searchParams; return { r: q.get('r'), q: q.get('q') }; });
     await context.close();
-    return { name, url, js, intercepted: intercepted.length, views: views.length, events, viewRQ, dialogs,
+    return { name, url, js, intercepted: intercepted.length, views: views.length, events, sessions, kinds, viewRQ, dialogs,
         types: intercepted.map((r) => r.type + '/' + r.method),
         seen: seen.length, ps, pathOk: ps.every((p) => p === pathname), pathname, bundle, gcReady,
         errors, leaked, pending: [...pending.values()], aborted: [...new Set(aborted)], extra };
@@ -145,13 +157,16 @@ async function run(browser, { name, url, js = true, init = null, after = null, v
         window.__vis = 'hidden';
         Object.defineProperty(Document.prototype, 'visibilityState', { get: () => window.__vis, configurable: true });
     };
+    // Session events among the endpoint requests from index `from` on.
+    const sessionsIn = (intercepted, from) => intercepted.slice(from)
+        .filter((r) => { const q = new URL(r.url).searchParams; return q.get('e') && q.get('p') === 'session'; }).length;
     const showLater = async (page, intercepted) => {
         const before = intercepted.length;
         const marksHidden = await page.evaluate(() => document.querySelectorAll('span[data-depth-step]').length);
         await page.evaluate(() => { window.__vis = 'visible'; document.dispatchEvent(new Event('visibilitychange')); });
         await sleep(1000);
         const marksShown = await page.evaluate(() => document.querySelectorAll('span[data-depth-step]').length);
-        return { whileHidden: before, afterShown: intercepted.length, marksHidden, marksShown };
+        return { whileHidden: before, afterShown: intercepted.length, sessionsShown: sessionsIn(intercepted, before), marksHidden, marksShown };
     };
     // Reading depth: scroll down in steps of a third of the viewport, back to
     // the top, down again. After each step the fired steps must be exactly
@@ -159,7 +174,7 @@ async function run(browser, { name, url, js = true, init = null, after = null, v
     // early, none missed); each step once. Then the markers are removed and
     // the box and page heights compared (markers must not change layout).
     const depthEvents = (intercepted) => intercepted
-        .filter((r) => new URL(r.url).searchParams.get('e'))
+        .filter((r) => new URL(r.url).searchParams.get('e') && new URL(r.url).searchParams.get('p') !== 'session')
         .map((r) => new URL(r.url).searchParams.get('p').split('/')[1]);
     const scrollDepth = async (page, intercepted) => {
         const state = () => page.evaluate(() => {
@@ -234,7 +249,7 @@ async function run(browser, { name, url, js = true, init = null, after = null, v
     const visit = async (page, p) => { await page.goto(`${base}${p}`, { waitUntil: 'load' }); await sleep(1200); };
     const clickFlow = async (page, intercepted) => {
         const out = {};
-        out.load = await look(page); out.loadHits = intercepted.length;
+        out.load = await look(page); out.loadHits = intercepted.length; out.loadSessions = sessionsIn(intercepted, 0);
         await page.click(LINK); await sleep(400);
         out.click1 = await look(page);
         let n = intercepted.length;
@@ -247,7 +262,7 @@ async function run(browser, { name, url, js = true, init = null, after = null, v
         out.click2 = await look(page);
         n = intercepted.length;
         await visit(page, '/subskrybuj/'); await toEnd(page);
-        out.onNextPageHits = intercepted.length - n;
+        out.onNextPageHits = intercepted.length - n; out.onNextPageSessions = sessionsIn(intercepted, n);
         return out;
     };
     const openFlow = async (page, intercepted) => {
@@ -276,10 +291,11 @@ async function run(browser, { name, url, js = true, init = null, after = null, v
         get() { throw new DOMException('blocked', 'SecurityError'); }, configurable: true });
     const optOutCases = [
         { name: 'n click on the policy link: off, next pages silent, click again: on', url: `${base}${POLICY}`,
-            after: clickFlow, check: (x) => x.load.status.join() === ON && x.load.statusAfterLinkParagraph && x.loadHits === 1
+            after: clickFlow, check: (x) => x.load.status.join() === ON && x.load.statusAfterLinkParagraph
+                && x.loadHits === 2 && x.loadSessions === 1
                 && x.click1.status.join() === OFF && x.click1.skip === 't' && x.click1.hash === '' && x.click1.history === x.load.history
                 && x.offNextPageHits === 0 && x.offPolicyHits === 0 && x.reload.status.join() === OFF
-                && x.click2.status.join() === ON && x.click2.skip === null && x.onNextPageHits === 2 },
+                && x.click2.status.join() === ON && x.click2.skip === null && x.onNextPageHits === 3 && x.onNextPageSessions === 1 },
         { name: 'o open the policy with #toggle-site-stats: one toggle, no alert, hash cleared, history unchanged',
             url: `${base}${POLICY}#toggle-site-stats`, init: recordHistory, after: openFlow,
             check: (x) => x.open.status.join() === OFF && x.open.skip === 't' && x.open.hash === '' && x.open.history === x.open.h0
@@ -346,12 +362,18 @@ async function run(browser, { name, url, js = true, init = null, after = null, v
             console.log((ok ? 'PASS ' : 'FAIL ') + JSON.stringify(r));
             continue;
         }
-        let ok = r.views === c.want && r.seen === r.intercepted && r.intercepted === c.want + depth.length
+        // The session event follows every page view the script sends; the
+        // pixel (no JavaScript) sends none.
+        const wantSessions = c.js === false ? 0 : c.want;
+        let ok = r.views === c.want && r.seen === r.intercepted && r.intercepted === c.want + wantSessions + depth.length
+            && r.sessions.length === wantSessions
+            && (wantSessions === 0 || r.kinds.slice(0, 2).join() === 'view,session')
+            && r.sessions.every((s) => s.p === 'session' && s.t === 'Sesja' && s.r === null && s.q === null)
             && (c.rq ? r.ps.every((p) => p === r.pathname + '?utm_campaign=test') : r.pathOk)
             && r.errors.length === 0 && r.leaked.length === 0 && r.pending.length === 0;
         if (c.js !== false) ok = ok && r.bundle === 200 && r.gcReady === 'function';
-        if (c.after === showLater) ok = ok && r.extra.whileHidden === 0 && r.extra.afterShown === 1
-            && r.extra.marksHidden === 0 && r.extra.marksShown === 1;
+        if (c.after === showLater) ok = ok && r.extra.whileHidden === 0 && r.extra.afterShown === 2
+            && r.extra.sessionsShown === 1 && r.extra.marksHidden === 0 && r.extra.marksShown === 1;
         if (c.after === scrollDepth) {
             const enc = new URL(c.url).pathname;   // percent-encoded, as location.pathname
             ok = ok && r.extra.final.join() === depth.join() && r.extra.firstPass.join() === depth.join()
