@@ -1,0 +1,22 @@
+{{- /* Site statistics on our GoatCounter ([params.stats] endpoint), in the
+       production build only. Called with (dict "page" . "part" "head") in
+       <head> and (dict "page" . "part" "body") first in <body>.
+       head: one script, count.js + reading-depth.js, from our own files with
+       SRI. assets/js/count.js is GoatCounter's public/count.js of tag
+       v2.7.0 unmodified, sha256
+       030ad75a7c80a04107a9b91f79e4b1572da0a583a80a9b67e111b310da11cbe9;
+       no_onload: reading-depth.js decides whether and when to count.
+       body: a pixel for readers without JavaScript; the server ignores it for
+       GPC and Do Not Track. */}}
+{{- $endpoint := "" -}}
+{{- with site.Params.stats }}{{ $endpoint = .endpoint }}{{ end -}}
+{{- if and hugo.IsProduction $endpoint -}}
+  {{- if eq .part "head" -}}
+    {{- $js := slice (resources.Get "js/count.js") (resources.Get "js/reading-depth.js") | resources.Concat "js/site-stats.js" | minify | fingerprint }}
+    <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" data-goatcounter="{{ $endpoint }}" data-goatcounter-settings='{"no_onload":true}'></script>
+  {{- else if eq .part "body" -}}
+    {{- with .page }}
+    <noscript><img src="{{ $endpoint }}?p={{ .RelPermalink }}&t={{ .Title }}" alt="" width="1" height="1" style="position:absolute"></noscript>
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
