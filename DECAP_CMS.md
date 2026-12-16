@@ -30,7 +30,7 @@ początku), trzeba ująć w cudzysłów - `make test-decap-config` odmawia.
 | Środowisko | Kiedy | `/config.yml` |
 |------|------|------|
 | `production` | magazynflary.pl (CI `magazynflary/prod`) | wartości z `assets/decap/config.yml` (magazynflary/prod) |
-| `test` | strona testowa `magazynflary.github.io/test/` po przejściu na piaskownicę (planowane; jej workflow buduje zawsze `test`) | jak wyżej + `[params.decap]` z `config/test/hugo.toml` |
+| `test` | strona testowa `magazynflary.github.io/test/` (piaskownica `magazynflary/test`; jej workflow buduje zawsze `test`) | jak wyżej + `[params.decap]` z `config/test/hugo.toml` |
 | `preview` | podgląd wydania na serwerze (master + szkice CMS-a, prawdziwe artykuły) | brak; przekierowanie `/admin/` na produkcję robi nginx serwera podglądów (repozytorium infrastructure, gałąź feature/preview-site - planowane, nie w tym repozytorium) |
 | `preview-test` | podglądy gałęzi na serwerze (`/galaz/prod/<gałąź>/`, artykuły testowe; `config/preview-test/hugo.toml`) | brak - podgląd gałęzi uruchamia jej kod, więc nie dostaje działającej konfiguracji CMS-a |
 | `development` | lokalny `hugo server` | wartości produkcji, `local_backend` |
@@ -73,13 +73,13 @@ montowaniach produkcji, nieznane środowisko, zły adres, brak ustawienia w
 `test`, `config.yml` w podglądzie, powrót `static/config.yml`) i sprawdza,
 że każda z tych osłon zatrzymuje build swoim komunikatem.
 
-Strona testowa stanie się piaskownicą: repozytorium
+Strona testowa to piaskownica: repozytorium
 [`magazynflary/test`](https://github.com/magazynflary/test) bez kodu strony
-(planowane; do tego czasu ma własną kopię kodu). Jej workflow zbuduje zawsze
-w środowisku `test` gałąź tego repozytorium wpisaną w pliku `source-ref`,
-akcją `.github/actions/site-build` z tej gałęzi, a `content-test/` i
-`assets-test/` zasieje z niej do siebie (tam pisze testowy CMS). Kiedy treści
-testowe będą się odświeżać, opisze README piaskownicy.
+(od 2026-12-10). Jej workflow buduje zawsze w środowisku `test` gałąź tego
+repozytorium wpisaną w pliku `source-ref`, akcją `.github/actions/site-build`
+z tej gałęzi, a `content-test/` i `assets-test/` zasiewa z niej do siebie
+(tam pisze testowy CMS). Kiedy treści testowe się odświeżają i jak
+przetestować gałąź, opisuje README piaskownicy.
 
 Treści testowe mają jeden dom: `content-test/` i `assets-test/` w tym
 repozytorium (artykuły, autorzy, wydania i strony z fikcyjnymi danymi;
@@ -183,7 +183,7 @@ Nagrania nie leżą w tym repo, tylko na serwerze `audio.magazynflary.pl`. Feed 
 - `https://audio.magazynflary.pl/episodes.json`: `episodes` to przypisane nagrania, `not_in_feed` to pliki poza feedem z powodem, `warnings` to uwagi do artykułów (np. brak opisu).
 - `https://audio.magazynflary.pl/manifest.json`, sekcja `ignored`: pliki o złej nazwie lub w złym formacie.
 
-**Dla programistów:** `/podcast-index.json` (`layouts/index.podcastindex.json`) to kontrakt z serwerem. Odtwarzacz: `layouts/partials/podcast-player.html`, lista nagrań: `layouts/partials/podcast-episodes.html` (z serwera audio, a gdy nie odpowiada, z kopii `/podcast-episodes.json` opublikowanej przez poprzedni build), build produkcji: `.github/workflows/deploy.yml` (cron co godzinę, który GitHub uruchamiał 1-3 razy dziennie w dniach 2026-11-26..12-10; buduje tylko, gdy zmieniła się lista nagrań). Strona testowa po przejściu na piaskownicę (planowane) nie będzie miała harmonogramu: jej odtwarzacze odświeżą się przy jej następnym przebiegu (publikacja w testowym CMS-ie, zmiana `source-ref`, ręczne uruchomienie). Adres listy na stronie testowej ustawia zmienna repozytorium testowego `PODCAST_EPISODES_URL` (Settings → Secrets and variables → Actions → Variables); bez niej używany jest serwer produkcyjny. Nie zmieniaj nazw ani znaczenia pól i nie ograniczaj liczby artykułów: artykuł, którego brak w pliku, traci odcinek w podcaście. Szczegóły po stronie serwera: `docs/audio-hosting.md` w repo infrastruktury.
+**Dla programistów:** `/podcast-index.json` (`layouts/index.podcastindex.json`) to kontrakt z serwerem. Odtwarzacz: `layouts/partials/podcast-player.html`, lista nagrań: `layouts/partials/podcast-episodes.html` (z serwera audio, a gdy nie odpowiada, z kopii `/podcast-episodes.json` opublikowanej przez poprzedni build), build produkcji: `.github/workflows/deploy.yml` (cron co godzinę, który GitHub uruchamiał 1-3 razy dziennie w dniach 2026-11-26..12-10; buduje tylko, gdy zmieniła się lista nagrań). Strona testowa (piaskownica) nie ma harmonogramu: jej odtwarzacze odświeżają się przy jej następnym przebiegu (publikacja w testowym CMS-ie, zmiana `source-ref`, ręczne uruchomienie). Adres listy na stronie testowej ustawia zmienna repozytorium testowego `PODCAST_EPISODES_URL` (Settings → Secrets and variables → Actions → Variables); bez niej używany jest serwer produkcyjny. Nie zmieniaj nazw ani znaczenia pól i nie ograniczaj liczby artykułów: artykuł, którego brak w pliku, traci odcinek w podcaście. Szczegóły po stronie serwera: `docs/audio-hosting.md` w repo infrastruktury.
 
 ## Newsletter
 
