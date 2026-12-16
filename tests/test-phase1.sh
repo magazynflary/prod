@@ -52,7 +52,7 @@ test_assert "Plik .gitignore istnieje" "[ -f .gitignore ]"
 # Test 1.3: Konfiguracja Hugo poprawna
 test_assert "hugo.toml zawiera title" "grep -q 'title' hugo.toml"
 test_assert "hugo.toml zawiera baseURL" "grep -q 'baseURL' hugo.toml"
-test_assert "hugo.toml zawiera languageCode" "grep -q 'languageCode' hugo.toml"
+test_assert "hugo.toml zawiera locale" "grep -q '^locale' hugo.toml"
 
 # Test 1.4: Layouts utworzone
 test_assert "Layout baseof.html istnieje" "[ -f layouts/_default/baseof.html ]"
@@ -61,7 +61,7 @@ test_assert "Layout single.html istnieje" "[ -f layouts/_default/single.html ]"
 test_assert "Layout index.html istnieje" "[ -f layouts/index.html ]"
 
 # Test 1.5: CSS
-test_assert "CSS style.css istnieje" "[ -f static/css/style.css ]"
+test_assert "CSS style.css istnieje" "[ -f assets/css/style.css ]"
 test_assert "baseof.html linkuje CSS" "grep -q 'style.css' layouts/_default/baseof.html"
 
 # Test 1.6: Przykładowa treść
@@ -86,7 +86,8 @@ fi
 # Test 1.9: Katalog public/ został utworzony
 test_assert "Build stworzył katalog public/" "[ -d public ]"
 test_assert "public/index.html istnieje" "[ -f public/index.html ]"
-test_assert "public/css/style.css istnieje" "[ -f public/css/style.css ]"
+# Fingerprinted by Hugo Pipes (baseof.html).
+test_assert "public/css/style.min.*.css istnieje" "ls public/css/style.min.*.css"
 
 # Podsumowanie
 echo ""
