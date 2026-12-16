@@ -87,7 +87,7 @@ jobs:
       cancel-in-progress: false
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       # Tip of master at job start, not the triggering SHA: whichever run wins
@@ -114,6 +114,23 @@ jobs:
           podcast-episodes-url: ${{ env.PODCAST_EPISODES_URL }}
           podcast-feed-url: ${{ env.PODCAST_FEED_URL }}
 
+      # deploy-pages looks up the artifact once, with no retry, and the
+      # artifact can still be missing right after the upload, so the deploy
+      # fails (actions/deploy-pages#451; the fix, #455, is not released).
+      # On a failure, wait and retry only the deploy, never the upload: a
+      # second artifact fails the lookup too. Remove the retry when #455
+      # ships. If the retry fails as well, start a new run
+      # (workflow_dispatch), not a re-run.
       - name: Deploy to GitHub Pages
         id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: Wait before retrying the deploy
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+
+      - name: Deploy to GitHub Pages (retry)
+        id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
