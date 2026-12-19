@@ -92,6 +92,9 @@ Symuluje dokładnie to, co wykona GitHub Actions.
 make test
 ```
 
+### Metryki kodu
+Rozmiary szablonów, CSS i JS (`code-metrics.toml`) - informacja, nie warunek: `uvx --from git+https://github.com/magazynflary/code-metrics@v0.1.0 code-metrics .`
+
 ## Troubleshooting
 
 ### Workflow nie startuje automatycznie

@@ -1,0 +1,26 @@
+# Code metrics of the site (https://github.com/magazynflary/code-metrics).
+# The numbers are information for reviewers, never a gate.
+tool_version = "v0.1.0"
+# Hugo site: sizes only (files and lines per glob); no interpreter runs.
+kind = "site"
+
+# A file counts under the first glob that takes it.
+code = [
+  # Hugo HTML templates: pages, partials, shortcodes, render hooks.
+  "layouts/**/*.html",
+  # The other templates under layouts/: rss.xml, sitemap.xml, robots.txt,
+  # index.podcastindex.json (read by the audio feed) and
+  # index.podcastepisodes.json.
+  "layouts/**",
+  # The stylesheet.
+  "assets/css/**",
+  # The scripts bundled by Hugo (visit counter, reading depth).
+  "assets/js/**",
+  # The CMS admin page: its inline scripts hold the custom Decap widgets,
+  # editor components, the preview template and the image compression.
+  "static/admin/index.html",
+]
+
+# Build guards, reference integrity (Go), BackstopJS scripts and the local
+# test scripts.
+tests = ["tests"]
