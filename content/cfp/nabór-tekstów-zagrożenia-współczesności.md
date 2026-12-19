@@ -1,8 +1,9 @@
 ---
-edition: 2026-2
+issue: "1"
+deadline: 2026-06-30
 author: [redakcja]
 title: "Nabór tekstów: „Zagrożenia współczesności”"
-url: ""
+url: /2026/06/07/nabór-tekstów-zagrożenia-współczesności/
 date: 2026-06-07T14:53:00
 draft: false
 image: images/uploads/cfp_n1.jpg
