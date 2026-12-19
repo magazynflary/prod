@@ -1,7 +1,11 @@
 {{ define "main" }}
+{{- partial "cfp-issue-redirects.html" . }}
 {{/* Order: editions newest first, within each edition main article first then others. */}}
 {{ $items := slice }}
-{{ range sort (where .Site.RegularPages "Type" "wydania") "Date" "desc" }}
+{{- /* While a call for texts is open, "Następny numer" follows the current (newest) edition's cards ($nextAt = their count); the editions-list grid spaces the card grids and the block. With no open call these lines add nothing, not even whitespace. */}}
+{{- $cfp := partialCached "cfp-open.html" . "cfp-open" }}
+{{- $nextAt := 0 }}
+{{ range $editionIndex, $edition := sort (where .Site.RegularPages "Type" "wydania") "Date" "desc" }}
     {{ $mainSlug := .Params.artykul_glowny }}
     {{ $editionArticles := where site.RegularPages "Params.edition" .File.ContentBaseName }}
     {{ $mainPages := where $editionArticles "File.ContentBaseName" $mainSlug | first 1 }}
@@ -9,15 +13,25 @@
     {{ range $mainPages | append $otherPages }}
         {{ $items = $items | append (dict "page" . "featured" (eq .File.ContentBaseName $mainSlug)) }}
     {{ end }}
+    {{- if eq $editionIndex 0 }}{{ $nextAt = len $items }}{{ end }}
 {{ end }}
+{{- if $cfp }}<div class="editions-list cfp-home">{{ end }}
+{{- if and $cfp (eq $nextAt 0) }}<div>{{ partial "cfp-next-issue.html" $cfp }}</div>{{ end }}
 {{ if $items }}
 <div class="posts-grid posts-grid--no-tags">
     {{ range $cardIndex, $item := $items }}
+        {{- if and $cfp (gt $nextAt 0) (eq $cardIndex $nextAt) }}
+</div>
+<div>{{ partial "cfp-next-issue.html" $cfp }}</div>
+<div class="posts-grid posts-grid--no-tags">
+        {{- end }}
         {{ $loadingPriority := cond (eq $cardIndex 0) "high" "" }}
         {{ partial "post-card.html" (merge $item (dict "loadingPriority" $loadingPriority)) }}
     {{ end }}
 </div>
+{{- if and $cfp (gt $nextAt 0) (eq $nextAt (len $items)) }}<div>{{ partial "cfp-next-issue.html" $cfp }}</div>{{ end }}
 {{ else }}
 <p class="no-posts">Brak artykułów.</p>
 {{ end }}
+{{- if $cfp }}</div>{{ end }}
 {{ end }}

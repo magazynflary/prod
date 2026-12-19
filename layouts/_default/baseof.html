@@ -1,12 +1,18 @@
 {{- partialCached "decap-config.html" . "decap-config" -}}
 {{- $displayTitle := .Title -}}
 {{- if .IsSection -}}{{- with index .Site.Params.sectionTitles .Section -}}{{- $displayTitle = . -}}{{- end -}}{{- end -}}
+{{- /* /cfp/ shows the open call in full, so its title, description and
+       image are also the page's (link previews of /cfp/). */ -}}
+{{- $headPage := . -}}
+{{- if and .IsSection (eq .Section "cfp") -}}
+  {{- with partialCached "cfp-open.html" . "cfp-open" -}}{{- $headPage = . -}}{{- $displayTitle = .Title -}}{{- end -}}
+{{- end -}}
 <!DOCTYPE html>
 <html lang="{{ .Site.Language.Lang }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    {{- $pageDescription := partial "page-description.html" . -}}
+    {{- $pageDescription := partial "page-description.html" $headPage -}}
     <meta name="description" content="{{ $pageDescription }}">
     <link rel="canonical" href="{{ .Permalink }}">
     <link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }} – artykuły" href="{{ "index.xml" | absURL }}">
@@ -42,7 +48,7 @@
     <meta property="og:type" content="website">
     {{ end -}}
     {{- $socialImageSrc := "" -}}
-    {{- with .Params.image -}}
+    {{- with $headPage.Params.image -}}
       {{- $socialImageSrc = . -}}
     {{- else -}}
       {{- with .Params.edition -}}
@@ -196,6 +202,15 @@
             </button>
         </div>
     </header>
+    {{- /* While a call for texts is open (cfp-open.html), its strip replaces "Pisz z nami". */}}
+    {{- with partialCached "cfp-open.html" . "cfp-open" }}
+    {{- $deadline := time.AsTime .Params.deadline }}
+    <div class="header-banner">
+        <p>{{ .Title }} ·&nbsp;do <time datetime="{{ $deadline.Format "2006-01-02" }}">{{ $deadline | time.Format ":date_long" }}</time>
+            <a href="{{ .RelPermalink }}">Napisz dla nas</a>
+        </p>
+    </div>
+    {{- else }}
     <div class="header-banner">
         <p>Pisz z nami. Myśl głośno.
             {{ with site.GetPage "/pages/about" }}
@@ -203,6 +218,7 @@
             {{ end }}
         </p>
     </div>
+    {{- end }}
 
     <main>
         {{ block "main" . }}{{ end }}

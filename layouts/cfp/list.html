@@ -1,0 +1,26 @@
+{{ define "main" }}
+{{- /* /cfp/: the open call in full (cfp-open.html), then every other call,
+       newest first. */ -}}
+{{- $open := partialCached "cfp-open.html" . "cfp-open" -}}
+{{- $calls := (where site.RegularPages "Section" "cfp").ByDate.Reverse -}}
+{{- $past := $calls -}}
+{{ with $open }}
+{{- $past = $calls | complement (slice .) -}}
+{{ partial "cfp-article.html" . }}
+{{ else }}
+<h1 class="page-title">Nabory tekstów</h1>
+<p class="no-posts">Teraz nie prowadzimy naboru tekstów.</p>
+{{ end }}
+
+{{ with $past }}
+<h2 class="section-title">Wcześniejsze nabory</h2>
+<ul class="cfp-archive">
+    {{ range . }}
+    <li>
+        <a href="{{ .Permalink }}">{{ .Title }}</a>
+        {{ partial "cfp-details.html" . }}
+    </li>
+    {{ end }}
+</ul>
+{{ end }}
+{{ end }}

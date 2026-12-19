@@ -674,15 +674,19 @@ main,
     margin-bottom: var(--space-6);
 }
 
+/* The title and a line filling the rest. A grid, not flex: the title's
+   column may shrink below its longest word (minmax(0, ...)), so body's
+   overflow-wrap breaks a long word on a narrow phone instead of the page
+   scrolling sideways; a flex item cannot shrink below it. */
 .section-title {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
     align-items: center;
     gap: var(--space-4);
 }
 
 .section-title::after {
     content: '';
-    flex: 1;
     height: 2px;
     background: var(--gray-light);
 }
@@ -1355,6 +1359,18 @@ main,
 .subscribe-cta__text {
     flex: 1 1 20rem;
     margin: 0;
+}
+
+/* The home page while a call for texts is open (index.html,
+   cfp-next-issue.html): the column and the block may shrink below their
+   longest word, so body's overflow-wrap breaks it instead of the page
+   scrolling sideways (a 390 px phone at 200% text is 216 px wide). */
+.cfp-home {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.cfp-next-issue .subscribe-cta__text {
+    min-width: 0;
 }
 
 @media (max-width: 768.98px) {

@@ -1,0 +1,21 @@
+{{- /* In: a call-for-texts page. Out: the call in full (its own page, and
+       the open call on /cfp/). */ -}}
+{{- $authors := partial "article-authors.html" . -}}
+<article class="article">
+    <header class="article-header">
+        <div class="article-headline">
+            <time class="article-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+            <h1 class="article-title">{{ .Title }}</h1>
+            {{ with $authors }}
+            <p class="article-author">{{ partial "author-names.html" (dict "authors" . "linkClass" "article-author-link") }}</p>
+            {{ end }}
+            {{ partial "cfp-details.html" . }}
+        </div>
+    </header>
+
+    {{ partial "article-image.html" . }}
+
+    <div class="article-content" data-depth="{{ if ge .WordCount 1000 }}25,50,75,100{{ else }}100{{ end }}">
+        {{ partial "polish-orphans.html" .Content }}
+    </div>
+</article>

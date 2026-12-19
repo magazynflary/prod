@@ -52,13 +52,15 @@ collections:
     folder: "content/artykuly"
     create: true
     slug: "{{slug}}"
-    sortable_fields: ["date", "title", "edition"]
+    sortable_fields: ["date", "title", "edition", "issue_order"]
     view_groups:
       - {label: "Wydanie", field: "edition"}
     editor:
       preview: true
     fields:
       - {label: "Wydanie", name: "edition", widget: "relation", collection: "editions", value_field: "{{slug}}", search_fields: ["issue", "title"], display_fields: ["issue", "title"], required: false}
+      # Orders texts inside the issue only (not Hugo's weight, which would reorder every list); a cleared field is saved as "".
+      - {label: "Kolejność w numerze", name: "issue_order", widget: "number", value_type: "int", min: 1, required: false, hint: "1 = pierwszy po słowie od redakcji; puste = po ponumerowanych, alfabetycznie"}
       - {label: "Autorzy", name: "author", widget: "relation", collection: "authors", search_fields: ["name"], value_field: "{{slug}}", display_fields: ["name"], multiple: true, required: false}
       - {label: "Tytuł", name: "title", widget: "string"}
       - label: "Stały adres (nadpisuje zwykły URL)"
@@ -67,7 +69,7 @@ collections:
         required: false
         hint: "np.: /manifest/."
         # Reserved prefix list duplicated in tests/reference-integrity/url_collisions_test.go — keep in sync.
-        pattern: ["^/(?!(artykuly|autorzy|pages|tags|wydania|admin|css|images|subskrybuj|newsletter|polityka-prywatnosci)/)[a-z0-9][a-z0-9-]*/$", "Zły format. Wymagane: /slowo/ (ukośnik na końcu i początku; małe litery, cyfry, minus). Zakazane prefiksy: /artykuly/, /autorzy/, /pages/, /tags/, /wydania/, /admin/, /css/, /images/, /subskrybuj/, /newsletter/, /polityka-prywatnosci/"]
+        pattern: ["^/(?!(artykuly|autorzy|pages|tags|wydania|cfp|admin|css|images|subskrybuj|newsletter|polityka-prywatnosci)/)[a-z0-9][a-z0-9-]*/$", "Zły format. Wymagane: /slowo/ (ukośnik na końcu i początku; małe litery, cyfry, minus). Zakazane prefiksy: /artykuly/, /autorzy/, /pages/, /tags/, /wydania/, /cfp/, /admin/, /css/, /images/, /subskrybuj/, /newsletter/, /polityka-prywatnosci/"]
       - {label: "Data publikacji", name: "date", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss"}
       - {label: "Wersja robocza", name: "draft", widget: "boolean", default: false}
       - {label: "Tagi", name: "tags", widget: "list", required: false, hint: "rozdzielone przecinkiem, np.: 'historia, polityka'"}
@@ -100,13 +102,41 @@ collections:
     editor:
       preview: false
     fields:
-      - {label: "Numer", name: "issue", widget: "string", hint: "np.: 2026/1"}
+      - {label: "Numer", name: "issue", widget: "string", hint: "np.: 2026/1 – w naborze do tego numeru wpisz to samo w „Numer wydania”"}
       - {label: "Tytuł", name: "title", widget: "string"}
       - {label: "Data wydania", name: "date", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss"}
       - {label: "Artykuł główny wydania", name: "artykul_glowny", widget: "relation", collection: "posts", value_field: "{{slug}}", search_fields: ["title"], display_fields: ["title"], required: false}
       - {label: "Obrazek wyróżniający", name: "image", widget: "image", required: false}
       - {label: "Kadrowanie: baner (1200×350)", name: "image_focus_banner", widget: "focal-point", aspect_ratio: "1200:350", zoomable: true, default: "50% 50%", required: false}
       - {label: "Kadrowanie: karta (390×290)", name: "image_focus_card", widget: "focal-point", aspect_ratio: "390:290", zoomable: true, default: "50% 50%", required: false}
+
+  # Calls for texts: one per coming issue, /cfp/<slug>/ (hugo.toml permalinks).
+  # The open one (layouts/partials/cfp-open.html) runs until the end of its deadline day.
+  - name: "cfp"
+    label: "Nabory tekstów"
+    label_singular: "Nabór tekstów"
+    folder: "content/cfp"
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: ["date", "title", "deadline"]
+    editor:
+      preview: true
+    fields:
+      - {label: "Temat", name: "title", widget: "string"}
+      - {label: "Termin nadsyłania tekstów", name: "deadline", widget: "datetime", default: "", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", hint: "Nabór trwa do końca tego dnia; potem znika z paska i strony głównej, a zostaje w archiwum."}
+      - {label: "Numer wydania", name: "issue", widget: "string", required: false, hint: "Wpisz dokładnie tak jak pole „Numer” wydania, które powstanie z tego naboru, z tymi samymi znakami; wtedy archiwum naborów linkuje do numeru, który z niego powstał, a adres /wydania/ z tym numerem prowadzi do naboru, dopóki tego wydania nie ma"}
+      - {label: "Planowany miesiąc wydania", name: "planned_release", widget: "string", required: false, hint: "np.: marzec 2027"}
+      - {label: "Podpis (autorzy)", name: "author", widget: "relation", collection: "authors", search_fields: ["name"], value_field: "{{slug}}", display_fields: ["name"], multiple: true, required: false}
+      - {label: "Data publikacji", name: "date", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss"}
+      - {label: "Wersja robocza", name: "draft", widget: "boolean", default: false}
+      - {label: "Obrazek wyróżniający", name: "image", widget: "image", required: false}
+      - {label: "Kadrowanie: baner (1200×350)", name: "image_focus_banner", widget: "focal-point", aspect_ratio: "1200:350", zoomable: true, default: "50% 50%", required: false}
+      - {label: "Kadrowanie: karta (390×290)", name: "image_focus_card", widget: "focal-point", aspect_ratio: "390:290", zoomable: true, default: "50% 50%", required: false}
+      - {label: "Autor obrazka — nazwisko", name: "image_credit", widget: "string", required: false, hint: "Wyświetlane pod obrazkiem"}
+      - {label: "Autor obrazka — z redakcji", name: "image_credit_author", widget: "relation", collection: "authors", search_fields: ["name"], value_field: "{{slug}}", display_fields: ["name"], required: false, hint: "Jeśli z redakcji — pojawi się odnośnik wewnętrzny do strony autora"}
+      - {label: "Autor obrazka — link zewnętrzny", name: "image_credit_url", widget: "string", required: false, hint: "Jeśli spoza redakcji — link na zewnątrz"}
+      - {label: "Opis", name: "description", widget: "text", required: false, hint: "Krótko, do kart i wyszukiwarek"}
+      - {label: "Treść", name: "body", widget: "markdown"}
 
   # Pages (static pages like About, Contact)
   - name: "pages"
