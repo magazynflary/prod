@@ -155,6 +155,37 @@ wersję całego pliku, także to, co odświeżenie w nim zmieniło.
 
 **Stary zapis jednego autora** (`author: jan-kowalski` zamiast `author: [jan-kowalski]`) jest przestarzały. Strona pokazuje taki artykuł tak samo, ale build wypisuje ostrzeżenie, a w CMS pole „Autorzy” jest dla niego puste. Wybierz autora ponownie i zapisz.
 
+**Pole „Kolejność w numerze”** (artykuły) porządkuje teksty tylko wewnątrz numeru; puste pole znaczy „bez ustawionej kolejności”. Strona jeszcze z niego nie korzysta - porządkowanie według niego na stronie dojdzie później.
+
+## Nabory tekstów
+
+Kolekcja „Nabory tekstów” to ogłoszenia naboru tekstów do kolejnych numerów. Każdy nowy nabór ma własną stronę `/cfp/<nazwa-pliku>/`.
+
+**Pola i co robią na stronie:**
+- „Temat” - tytuł strony naboru, nagłówek bloku na stronie głównej i tekst paska; pasek pokazuje go dokładnie tak, jak został wpisany (Dominik, 2026-12-19).
+- „Termin nadsyłania tekstów” - nabór jest otwarty do końca tego dnia. Puste pole: nabór nigdy nie jest otwarty, widać go tylko w archiwum.
+- „Numer wydania” - numer, do którego zbieramy teksty. Strona naboru pokazuje „Do numeru …”, a po terminie, gdy wydanie o tym numerze już jest, link do niego. Od tego pola zależy też adres `/wydania/…/` (niżej).
+- „Planowany miesiąc wydania” - pokazywany na stronie naboru i w bloku na stronie głównej.
+- „Podpis (autorzy)” - pod tytułem naboru. Nabory nie trafiają na strony autorów (`/autorzy/...`).
+- „Data publikacji” - kolejność naborów: gdy otwartych jest kilka, na pasku, na stronie głównej i pod `/cfp/` jest najnowszy.
+- „Obrazek wyróżniający”, kadrowanie i autor obrazka - jak w artykułach.
+- „Opis” - tekst bloku na stronie głównej (bez niego początek treści) i opis dla wyszukiwarek i podglądów linku, także `/cfp/`, gdy nabór jest otwarty.
+- „Treść” - pełne ogłoszenie na stronie naboru.
+
+Nabory są też w kanale RSS strony, razem z artykułami.
+
+**Pasek:** dopóki nabór jest otwarty, jego pasek („Temat · do <termin>” i link „Napisz dla nas”) zastępuje na każdej stronie pasek „Pisz z nami”. Termin liczy się w czasie UTC: nabór zamyka się o północy UTC po dniu terminu, czyli o 1:00 czasu polskiego zimą i o 2:00 latem. Pasek i blok na stronie głównej znikają przy pierwszym buildzie po tej chwili, bez niczyjej publikacji: sprawdzenie „co godzinę” (opisane przy odtwarzaczu w „Podcaście”) wtedy przebudowuje stronę. GitHub uruchamia je rzadziej, niż obiecuje harmonogram, więc pasek może zostać jeszcze kilka godzin (krócej, jeśli w międzyczasie ktoś coś opublikuje).
+
+**Strona główna:** dopóki nabór jest otwarty, po kartach bieżącego numeru stoi blok „Następny numer”: temat, opis, termin, planowany miesiąc wydania i dwa linki, „Temat i zasady naboru →” (strona naboru) i „Subskrybuj, damy znać o numerze →” (strona Subskrybuj).
+
+**`/cfp/`** zawsze prowadzi do bieżącego naboru: pokazuje otwarty nabór w całości, a pod nim „Wcześniejsze nabory”. Gdy żaden nie jest otwarty, pisze „Teraz nie prowadzimy naboru tekstów.” i pokazuje archiwum. Opublikowane adresy się nie zmieniają (Dominik, 2026-12-19): dwa starsze nabory mają w pliku `url:` ze swoim dawnym adresem z datą. Tego pola nie ma w formularzu CMS-a; **nie usuwaj go z pliku**, bo bez niego stary adres przestanie działać.
+
+**`/wydania/<numer>/` przed wydaniem:** dopóki nie ma wydania o danym numerze, jego adres `/wydania/<numer>/` (z „/” zamienionym na „-”) przekierowuje do najnowszego naboru z tym „Numerem wydania”, także zamkniętego. Gdy wydanie o tym numerze zostanie opublikowane, adres sam zaczyna pokazywać wydanie - w dniu wydania nic nie trzeba robić (Dominik, 2026-12-19).
+
+**Zasada numeru:** w nowym wydaniu wpisz w polu „Numer” dokładnie to samo, co w polu „Numer wydania” jego naboru (te same cyfry i znaki, np. ukośnik). Inaczej nabór nie dostanie linku do wydania, a `/wydania/<numer>/` nie przejdzie z naboru na wydanie.
+
+**Dla programistów:** który nabór jest otwarty: `layouts/partials/cfp-open.html` (wołany przez `partialCached`), chwila zamknięcia: `layouts/partials/cfp-expiry.html`; pasek w `layouts/_default/baseof.html` (tam też nagłówek `/cfp/` z tytułem, opisem i obrazkiem otwartego naboru), blok na stronie głównej `layouts/partials/cfp-next-issue.html` (z `layouts/index.html`), strona naboru `layouts/partials/cfp-article.html` i `cfp-details.html`, sekcja `layouts/cfp/`. `/next-due.json` (`layouts/index.nextdue.json`) to najbliższa chwila, w której strona zmienia się bez commita; sprawdzenie co godzinę w `.github/workflows/deploy.yml` buduje, gdy ta chwila nadeszła, według `scripts/next-due-check.py` (test: `tests/test_next_due_check.py`). Przekierowania `/wydania/<numer>/`: `layouts/partials/cfp-issue-redirects.html` (wołany z `layouts/index.html`). Prefiks `cfp` jest zarezerwowany dla pola „Stały adres”: `pattern` w `assets/decap/config.yml` i `tests/reference-integrity/url_collisions_test.go`. Nie ma `content/cfp/_index.md`, bo Decap pokazałby go w „Nabory tekstów” jako nabór (tytuł sekcji: `[params.sectionTitles]` w `hugo.toml`). Strona testowa (piaskownica) nie ma harmonogramu, więc testowy otwarty nabór (`content-test/cfp/`) ma termin daleko w przyszłości.
+
 ## Media (obrazki)
 
 **Lokalizacja:** `assets/images/uploads/`
@@ -177,13 +208,13 @@ Nagrania nie leżą w tym repo, tylko na serwerze `audio.magazynflary.pl`. Feed 
 
 **Opis odcinka:** aplikacje podcastowe pokazują pole „Opis dla wyszukiwarek”, poprzedzone nazwiskiem autora. Bez niego pokazują lead, czyli pierwszy akapit artykułu (ten pogrubiony na stronie), więc warto je wypełnić, i to **przed wrzuceniem nagrania**. Późniejsze poprawki tytułu i opisu trafiają do feedu w kilka minut, ale część aplikacji (np. Pocket Casts) zapamiętuje odcinek przy pierwszym pobraniu i dalej pokazuje starą wersję.
 
-**Odtwarzacz na stronie artykułu:** artykuł z nagraniem dostaje pod tytułem odtwarzacz „Posłuchaj artykułu · N min”. Strona sprawdza listę nagrań według harmonogramu „co godzinę”, który GitHub w praktyce uruchamiał 1-3 razy dziennie (2026-11-26..12-10), i przebudowuje się tylko wtedy, gdy lista się zmieniła, więc odtwarzacz może pojawić się dopiero po kilku godzinach od wrzucenia pliku (od razu, jeśli w międzyczasie ktoś coś opublikuje). Jeśli w czasie buildu serwer audio nie odpowiada, strona korzysta z listy z poprzedniego buildu i odtwarzacze nie znikają. Gdy nagranie zostanie usunięte, odtwarzacz znika przy najbliższym buildzie, a do tego czasu po kliknięciu pokazuje „Nagranie jest chwilowo niedostępne”.
+**Odtwarzacz na stronie artykułu:** artykuł z nagraniem dostaje pod tytułem odtwarzacz „Posłuchaj artykułu · N min”. Strona sprawdza listę nagrań według harmonogramu „co godzinę”, który GitHub w praktyce uruchamiał 1-3 razy dziennie (2026-11-26..12-10), i przebudowuje się wtedy, gdy lista się zmieniła (albo gdy kończy się nabór tekstów, zob. „Nabory tekstów”), więc odtwarzacz może pojawić się dopiero po kilku godzinach od wrzucenia pliku (od razu, jeśli w międzyczasie ktoś coś opublikuje). Jeśli w czasie buildu serwer audio nie odpowiada, strona korzysta z listy z poprzedniego buildu i odtwarzacze nie znikają. Gdy nagranie zostanie usunięte, odtwarzacz znika przy najbliższym buildzie, a do tego czasu po kliknięciu pokazuje „Nagranie jest chwilowo niedostępne”.
 
 **Coś się nie pojawia?**
 - `https://audio.magazynflary.pl/episodes.json`: `episodes` to przypisane nagrania, `not_in_feed` to pliki poza feedem z powodem, `warnings` to uwagi do artykułów (np. brak opisu).
 - `https://audio.magazynflary.pl/manifest.json`, sekcja `ignored`: pliki o złej nazwie lub w złym formacie.
 
-**Dla programistów:** `/podcast-index.json` (`layouts/index.podcastindex.json`) to kontrakt z serwerem. Odtwarzacz: `layouts/partials/podcast-player.html`, lista nagrań: `layouts/partials/podcast-episodes.html` (z serwera audio, a gdy nie odpowiada, z kopii `/podcast-episodes.json` opublikowanej przez poprzedni build), build produkcji: `.github/workflows/deploy.yml` (cron co godzinę, który GitHub uruchamiał 1-3 razy dziennie w dniach 2026-11-26..12-10; buduje tylko, gdy zmieniła się lista nagrań). Strona testowa (piaskownica) nie ma harmonogramu: jej odtwarzacze odświeżają się przy jej następnym przebiegu (publikacja w testowym CMS-ie, zmiana `source-ref`, ręczne uruchomienie). Adres listy na stronie testowej ustawia zmienna repozytorium testowego `PODCAST_EPISODES_URL` (Settings → Secrets and variables → Actions → Variables); bez niej używany jest serwer produkcyjny. Nie zmieniaj nazw ani znaczenia pól i nie ograniczaj liczby artykułów: artykuł, którego brak w pliku, traci odcinek w podcaście. Szczegóły po stronie serwera: `docs/audio-hosting.md` w repo infrastruktury.
+**Dla programistów:** `/podcast-index.json` (`layouts/index.podcastindex.json`) to kontrakt z serwerem. Odtwarzacz: `layouts/partials/podcast-player.html`, lista nagrań: `layouts/partials/podcast-episodes.html` (z serwera audio, a gdy nie odpowiada, z kopii `/podcast-episodes.json` opublikowanej przez poprzedni build), build produkcji: `.github/workflows/deploy.yml` (cron co godzinę, który GitHub uruchamiał 1-3 razy dziennie w dniach 2026-11-26..12-10; buduje, gdy zmieniła się lista nagrań albo gdy nadeszła chwila z `/next-due.json`). Strona testowa (piaskownica) nie ma harmonogramu: jej odtwarzacze odświeżają się przy jej następnym przebiegu (publikacja w testowym CMS-ie, zmiana `source-ref`, ręczne uruchomienie). Adres listy na stronie testowej ustawia zmienna repozytorium testowego `PODCAST_EPISODES_URL` (Settings → Secrets and variables → Actions → Variables); bez niej używany jest serwer produkcyjny. Nie zmieniaj nazw ani znaczenia pól i nie ograniczaj liczby artykułów: artykuł, którego brak w pliku, traci odcinek w podcaście. Szczegóły po stronie serwera: `docs/audio-hosting.md` w repo infrastruktury.
 
 ## Newsletter
 
