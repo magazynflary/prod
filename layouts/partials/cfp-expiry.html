@@ -1,0 +1,13 @@
+{{- /*
+  In: a call-for-texts page (content/cfp/). Out: the moment it closes, a
+  time.Time: 00:00 of the day after its deadline (the deadline day stays open
+  to its end); "" when the deadline is unset (missing, or "" as Decap may save
+  a cleared field) - such a call never counts as open.
+  hugo.toml has no timeZone, so a date-only deadline is read as UTC: the call
+  closes at 01:00 Polish time in winter, 02:00 in summer.
+*/ -}}
+{{- $expiry := "" -}}
+{{- with .Params.deadline -}}
+  {{- $expiry = (time.AsTime .).AddDate 0 0 1 -}}
+{{- end -}}
+{{- return $expiry -}}

@@ -10,6 +10,10 @@ tag = 'tags'
 [permalinks]
   artykuly = '/:year/:month/:day/:slug/'
   wydania = '/wydania/:contentbasename/'
+  # Calls for texts (content/cfp/, Decap "Nabory tekstów"): /cfp/<file>/,
+  # the section page /cfp/. The two calls from before the section keep
+  # their old date URLs by url: in their front matter.
+  cfp = '/cfp/:contentbasename/'
 
 # Polish quotes: straight "..." becomes „...” (U+201E, U+201D),
 # straight '...' the nested »...«.
@@ -32,7 +36,7 @@ enable = true
 enable = true
 
 [outputs]
-home = ['html', 'rss', 'podcastindex', 'podcastepisodes']
+home = ['html', 'rss', 'podcastindex', 'podcastepisodes', 'nextdue']
 section = ['html', 'rss']
 
 # /podcast-index.json - article data for the podcast feed, which is built
@@ -50,6 +54,15 @@ notAlternative = true
 [outputFormats.podcastepisodes]
 mediaType = 'application/json'
 baseName = 'podcast-episodes'
+isPlainText = true
+notAlternative = true
+
+# /next-due.json - the earliest future moment at which the rendered site
+# changes without a new commit (today: the open call for texts expires).
+# Template: layouts/index.nextdue.json.
+[outputFormats.nextdue]
+mediaType = 'application/json'
+baseName = 'next-due'
 isPlainText = true
 notAlternative = true
 
@@ -97,6 +110,7 @@ url = "https://x.com/MagazynFlary"
 [params.sectionTitles]
 artykuly = "Artykuły"
 wydania = "Wydania"
+cfp = "Nabory tekstów"
 
 
 # Newsletter - listmonk (infrastructure repository: docs/newsletter.md).

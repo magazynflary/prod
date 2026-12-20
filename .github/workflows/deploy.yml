@@ -12,7 +12,8 @@ on:
         default: false
   # Hourly: picks up recordings uploaded to the audio server, for the article
   # players. The check job skips the build when the recordings are unchanged,
-  # so it builds only after an upload, a correction or a removal.
+  # so it builds only after an upload, a correction or a removal - or when
+  # the published /next-due.json moment has come (scripts/next-due-check.py).
   schedule:
     - cron: "17 * * * *"
 
@@ -43,14 +44,34 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
 
+      # Only the rule for /next-due.json (below); push and manual runs skip it.
+      # A failed checkout leaves the rule out (not due), never the recordings rule.
+      - name: Checkout the due-marker rule
+        if: github.event_name == 'schedule' || inputs.only_if_audio_changed == true
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/next-due-check.py
+          sparse-checkout-cone-mode: false
+
       - name: Did the recordings change?
         id: check
         env:
           ONLY_IF_CHANGED: ${{ github.event_name == 'schedule' || inputs.only_if_audio_changed == true }}
           # The list the published site was built with (partials/podcast-episodes.html).
           PUBLISHED_COPY_URL: ${{ steps.pages.outputs.base_url }}/podcast-episodes.json
+          # The published site's next moment of change (layouts/index.nextdue.json).
+          NEXT_DUE_URL: ${{ steps.pages.outputs.base_url }}/next-due.json
         run: |
           if [ "$ONLY_IF_CHANGED" != "true" ]; then
+            echo "build=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # A due moment (e.g. a call for texts closed) builds, whatever the
+          # recordings; a missing or broken marker never does (the script).
+          marker=$(curl -fsS --max-time 30 "$NEXT_DUE_URL" || true)
+          if printf '%s' "$marker" | python3 -I scripts/next-due-check.py; then
+            echo "The published site has a due change - building."
             echo "build=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi

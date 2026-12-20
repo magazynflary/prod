@@ -12,7 +12,7 @@ import (
 // with Hugo section/asset output would silently overwrite files.
 // Keep in sync with the `pattern` regex on the `url` field in assets/decap/config.yml.
 var reservedTopLevelPaths = []string{
-	"artykuly", "autorzy", "pages", "tags", "wydania",
+	"artykuly", "autorzy", "pages", "tags", "wydania", "cfp",
 	"admin", "css", "images", "subskrybuj", "newsletter", "polityka-prywatnosci",
 }
 

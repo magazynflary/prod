@@ -1,10 +1,11 @@
 {{ define "main" }}
 {{ $authorSlug := .File.ContentBaseName }}
-{{/* author is a list of slugs or one slug as a string (see article-authors.html); intersect with RegularPages keeps their order. */ -}}
-{{ $byList := where site.RegularPages ".Params.author" "intersect" (slice $authorSlug) -}}
-{{ $byString := where site.RegularPages ".Params.author" $authorSlug -}}
-{{ $textArticles := intersect site.RegularPages (union $byList $byString) }}
-{{ $graphicsOnly := where site.RegularPages ".Params.image_credit_author" $authorSlug | complement $textArticles }}
+{{/* author is a list of slugs or one slug as a string (see article-authors.html); intersect with the articles keeps their order. Only articles: calls for texts (content/cfp/) are signed too, but not listed here. */ -}}
+{{ $articles := where site.RegularPages "Section" "artykuly" -}}
+{{ $byList := where $articles ".Params.author" "intersect" (slice $authorSlug) -}}
+{{ $byString := where $articles ".Params.author" $authorSlug -}}
+{{ $textArticles := intersect $articles (union $byList $byString) }}
+{{ $graphicsOnly := where $articles ".Params.image_credit_author" $authorSlug | complement $textArticles }}
 
 <header class="author-header">
     {{ with .Params.photo }}{{ partial "image.html" (dict "src" . "alt" ($.Params.name | default $.Title) "class" "author-photo") }}{{ end }}

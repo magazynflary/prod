@@ -1,0 +1,28 @@
+{{- /*
+  In: a call-for-texts page. Out: its deadline (with "zakończony" once
+  closed), the issue number and planned release month it is for, and - once
+  closed - a link to the issue made from it: the issues page whose
+  .Params.issue equals the call's issue (compared as text). "" values count
+  as unset.
+*/ -}}
+{{- $page := . -}}
+{{- $open := false -}}
+{{- with partial "cfp-expiry.html" $page -}}{{- $open = .After now -}}{{- end -}}
+{{- $issuePage := "" -}}
+{{- with $page.Params.issue -}}
+  {{- $number := printf "%v" . -}}
+  {{- range where site.RegularPages "Section" "wydania" -}}
+    {{- if eq (printf "%v" .Params.issue) $number -}}{{- $issuePage = . -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- with $page.Params.deadline }}
+{{- $deadline := time.AsTime . }}
+<p class="article-meta">Termin nadsyłania tekstów: <time datetime="{{ $deadline.Format "2006-01-02" }}">{{ $deadline | time.Format ":date_long" }}</time>{{ if not $open }} (nabór zakończony){{ end }}</p>
+{{- end }}
+{{- if and (not $open) $issuePage }}
+<p class="article-meta">Z tego naboru powstał <a href="{{ $issuePage.Permalink }}">numer {{ $issuePage.Params.issue }} — {{ $issuePage.Title }}</a></p>
+{{- else if $page.Params.issue }}
+<p class="article-meta">Do numeru {{ $page.Params.issue }}{{ with $page.Params.planned_release }}, planowane wydanie: {{ . }}{{ end }}</p>
+{{- else }}{{ with $page.Params.planned_release }}
+<p class="article-meta">Planowane wydanie: {{ . }}</p>
+{{- end }}{{ end }}
