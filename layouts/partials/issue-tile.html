@@ -1,0 +1,44 @@
+{{- /*
+  In: an article. Out: its tile in an issue's list (an <li> of
+  <ul class="issue-tiles">): the illustration, the title, the authors as
+  small capitals and the description (description, else the start of the
+  text), clamped to 4 lines by CSS. The whole tile is one link, so the
+  authors are plain names. The illustration loads lazily; its crop is the
+  1.95:1 tile below 640 px, the 390:290 card from 640 px (crop-vars.html).
+  sizes: the width it is drawn at - the screen's below 640 px, half the
+  column less the gap at 640-899 px (two columns), at most 400 px from
+  900 px (three columns: 268-384 px).
+  In a list of texts from several issues (list-tiles.html) it is called
+  with dict "page", "kicker" (true: over the title the issue's in-line
+  sign and the issue's title, "Nr 2 · Przyszłość już tu jest"; nothing for
+  a text in no issue) and "loadingPriority" ("high": the list's first
+  picture loads eagerly). Called with the page alone it is the issue page's
+  tile, unchanged.
+*/ -}}
+{{- $page := . }}
+{{- $kicker := false }}
+{{- $loadingPriority := "" }}
+{{- if reflect.IsMap . }}
+{{- $page = .page }}
+{{- $kicker = .kicker }}
+{{- $loadingPriority = .loadingPriority | default "" }}
+{{- end }}
+<li class="issue-tile">
+    <a class="issue-tile__link" href="{{ $page.RelPermalink }}">
+        {{- with $page.Params.image }}
+        <div class="issue-tile__picture">{{ partial "image.html" (dict "src" . "alt" "" "class" "issue-tile__image" "style" (partial "crop-vars.html" (dict "page" $page)) "sizes" "(max-width: 639px) 100vw, (max-width: 899px) calc(50vw - 32px), 400px" "loadingPriority" $loadingPriority) }}</div>
+        {{- end }}
+        {{- if $kicker }}
+        {{- with partial "issue-sign.html" $page }}
+        <p class="issue-tile__kicker">{{ partial "issue-sign-mark.html" (dict "sign" .) }} <span>{{ .page.Title }}</span></p>
+        {{- end }}
+        {{- end }}
+        <h3 class="issue-tile__title">{{ $page.Title }}</h3>
+        {{- with partial "article-authors.html" $page }}
+        <p class="issue-tile__authors">{{ partial "author-names.html" (dict "authors" . "plain" true) }}</p>
+        {{- end }}
+        {{- with or (htmlEscape $page.Description) ($page.Summary | plainify | truncate 300) }}
+        <p class="issue-tile__description">{{ partial "polish-orphans.html" . }}</p>
+        {{- end }}
+    </a>
+</li>

@@ -1,0 +1,9 @@
+{{- /* In: a number of texts. Out: it with the Polish plural, "1 tekst", "3 teksty", "15 tekstów", "22 teksty". */ -}}
+{{- $n := int . -}}
+{{- $word := "tekstów" -}}
+{{- if eq $n 1 -}}
+  {{- $word = "tekst" -}}
+{{- else if and (ge (mod $n 10) 2) (le (mod $n 10) 4) (not (and (ge (mod $n 100) 12) (le (mod $n 100) 14))) -}}
+  {{- $word = "teksty" -}}
+{{- end -}}
+{{- return (printf "%d %s" $n $word) -}}

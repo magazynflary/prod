@@ -1,12 +1,12 @@
 {{ define "main" }}
-{{/* Composite key: Hugo lacks native multi-key sort (weight, surname). */}}
+{{/* Composite key: Hugo lacks native multi-key sort (weight, surname). A weight of 0 or none sorts last. */}}
 {{ $allAuthors := where site.RegularPages "Section" "autorzy" }}
 {{/* Blacklist collective pseudo-author "Redakcja" — not a person. */}}
 {{ $allAuthors = where $allAuthors "Params.name" "not in" (slice "Redakcja" "redakcja") }}
 {{ $tagged := slice }}
 {{ range $allAuthors }}
     {{ $sortKey := printf "%05d-%s"
-        (cond (isset .Params "weight") .Params.weight 999)
+        (cond (gt .Weight 0) .Weight 999)
         (replaceRE `.* ` "" .Params.name) }}
     {{ $tagged = $tagged | append (dict
         "page" .

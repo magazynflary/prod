@@ -1,0 +1,98 @@
+{{- /*
+  In: an issue page (content/wydania/). Out: the time axis above its cover,
+  oldest first, at most four signs (the full list is "Wszystkie numery"):
+  - the last four: the newest issues up to the current one
+    (issues-with-texts.html), then the issue pages newer than it (no text
+    yet) and the call's issue with no issue page (cfp-upcoming.html), as
+    "w przygotowaniu"; on the page of one of them, and whenever there are
+    four signs or fewer, the axis shows these;
+  - on an older issue's page: the issue before it, the page's own and the
+    one after (the oldest three on the oldest issue's page; one fewer per
+    issue page with no text yet), then the current issue and the issue
+    pages with no text yet, but not the call's issue. A wider space without a line
+    (issue-axis__item--skip, the extra space on the sign before it,
+    --before-skip) marks the issues left out before the current one; when none
+    are left out, a normal line.
+  When the longest number shown has two characters
+  (issue-axis--two-digit), the spaces between the signs from 320 px
+  take what the row leaves, so four two-digit signs stay on one row (CSS).
+  The signs' states are issue-sign.html's (the current issue filled, the
+  others outlined, an issue page with no text yet dashed); the call's
+  issue (open, or closed until its issue is out) is next-issue-sign.html's
+  through cfp-upcoming.html, dashed. The page's own issue is not a
+  link (aria-current); while the call's issue has no issue page (the call
+  open, or after its deadline: cfp-upcoming.html), its sign links to "#nr-<N>" on this page and the
+  page's own to "#", the way back (wydania/single.html); at "#nr-<N>" the
+  page's own link keeps aria-current, which CSS cannot move (known
+  limitation). The months show from 640 px. The list wraps below
+  320 px (and from 320 px with numbers of three digits or more); the track
+  (CSS) hides the line before the first sign of each row.
+*/ -}}
+{{- $here := . -}}
+{{- $withTexts := partialCached "issues-with-texts.html" . "issues-with-texts" -}}
+{{- $issues := slice -}}
+{{- $pending := slice -}}
+{{- range sort (where site.RegularPages "Type" "wydania") "Date" "asc" -}}
+  {{- if in $withTexts.newer . -}}
+    {{- with partial "issue-sign.html" . }}{{ $pending = $pending | append . }}{{ end -}}
+  {{- else -}}
+    {{- $issues = $issues | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- /* An issue page in preparation is in $issues already. */ -}}
+{{- $upcoming := partial "cfp-upcoming.html" . -}}
+{{- $target := $upcoming -}}
+{{- $n := len $issues -}}
+{{- $keep := sub 4 (len $pending) -}}
+{{- if $upcoming }}{{ $keep = sub $keep 1 }}{{ end -}}
+{{- if lt $keep 1 }}{{ $keep = 1 }}{{ end -}}
+{{- $window := sub 3 (len $pending) -}}
+{{- if lt $window 1 }}{{ $window = 1 }}{{ end -}}
+{{- $shown := $issues -}}
+{{- $skipAt := -1 -}}
+{{- if gt $n $keep -}}
+  {{- $start := sub $n $keep -}}
+  {{- $i := -1 -}}
+  {{- range $k, $p := $issues }}{{ if eq $p $here }}{{ $i = $k }}{{ end }}{{ end -}}
+  {{- if or (lt $i 0) (ge $i $start) -}}
+    {{- $shown = after $start $issues -}}
+  {{- else -}}
+    {{- $from := 0 -}}
+    {{- if gt $i 0 }}{{ $from = sub $i 1 }}{{ end -}}
+    {{- $shown = (first $window (after $from $issues)) | append (index $issues (sub $n 1)) -}}
+    {{- if lt (add $from $window) (sub $n 1) }}{{ $skipAt = $window }}{{ end -}}
+    {{- $upcoming = "" -}}
+  {{- end -}}
+{{- end -}}
+{{- $longest := 0 -}}
+{{- range $shown }}{{ with partial "issue-sign.html" . }}{{ $longest = math.Max $longest (len (string .number)) }}{{ end }}{{ end -}}
+{{- range $pending }}{{ $longest = math.Max $longest (len (string .number)) }}{{ $shown = $shown | append .page }}{{ end -}}
+{{- with $upcoming }}{{ $longest = math.Max $longest (len (string .number)) }}{{ end }}
+<nav class="issue-axis{{ if eq $longest 2 }} issue-axis--two-digit{{ end }}" aria-label="Numery">
+    <div class="issue-axis__track">
+    <ol class="issue-axis__list">
+    {{- range $k, $issue := $shown }}
+        {{- with partial "issue-sign.html" $issue }}
+        {{- $month := cond (eq .state "upcoming") "w przygotowaniu" (partial "month-name.html" $issue.Date) }}
+        {{- $skip := cond (eq $k $skipAt) " issue-axis__item--skip" (cond (eq (add $k 1) $skipAt) " issue-axis__item--before-skip" "") }}
+        {{- if eq .state "upcoming" }}{{ $skip = printf "%s issue-axis__item--upcoming" $skip }}{{ end }}
+        {{- if eq $issue $here }}
+        {{- if $target }}
+        <li class="issue-axis__item issue-axis__item--here{{ $skip }}"><a class="issue-axis__entry" href="#" aria-current="page">{{ partial "issue-sign-mark.html" (dict "sign" .) }}<span class="issue-axis__month">{{ $month }}</span></a></li>
+        {{- else }}
+        <li class="issue-axis__item issue-axis__item--here{{ $skip }}"><span class="issue-axis__entry" aria-current="page">{{ partial "issue-sign-mark.html" (dict "sign" .) }}<span class="issue-axis__month">{{ $month }}</span></span></li>
+        {{- end }}
+        {{- else }}
+        <li class="issue-axis__item{{ $skip }}"><a class="issue-axis__entry" href="{{ $issue.RelPermalink }}">{{ partial "issue-sign-mark.html" (dict "sign" .) }}<span class="issue-axis__month">{{ $month }}</span></a></li>
+        {{- end }}
+        {{- end }}
+    {{- end }}
+    {{- with $upcoming }}
+        <li class="issue-axis__item issue-axis__item--upcoming issue-axis__item--call"><a class="issue-axis__entry" href="#{{ .anchor }}">{{ partial "issue-sign-mark.html" (dict "sign" .) }}<span class="issue-axis__month">w przygotowaniu</span></a></li>
+    {{- end }}
+    </ol>
+    </div>
+    {{- with site.GetPage "/wydania" }}
+    <a class="issue-axis__all" href="{{ .RelPermalink }}">Wszystkie numery →</a>
+    {{- end }}
+</nav>

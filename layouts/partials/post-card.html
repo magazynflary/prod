@@ -1,16 +1,10 @@
 {{- $page := .page -}}
-{{- $featured := .featured -}}
 {{- $loadingPriority := .loadingPriority | default "" -}}
-<article class="post-card{{ if $featured }} post-card--featured{{ end }}">
+<article class="post-card">
     <a href="{{ $page.Permalink }}" class="post-card__link">
-        {{ if $featured }}
-        <div class="post-card__image-wrapper">
-            {{ partial "banner-image.html" (dict "page" $page "class" "post-card__image" "sizes" "(max-width: 640px) 100vw, 1280px" "loadingPriority" $loadingPriority) }}
-        </div>
-        {{ else }}
         {{ partial "card-image.html" (dict "page" $page "loadingPriority" $loadingPriority) }}
-        {{ end }}
-        {{ with $page.Params.issue }}<p class="post-card__issue">{{ partial "issue-label.html" . }}</p>{{ end }}
+        {{- /* The issue's sign in its in-line size. */}}
+        {{ with partial "issue-sign.html" $page }}<p class="post-card__sign">{{ partial "issue-sign-mark.html" (dict "sign" .) }}</p>{{ end }}
         <h3 class="post-card__title">{{ $page.Title }}</h3>
         <p class="post-card__excerpt">{{ partial "polish-orphans.html" ($page.Summary | plainify | truncate 150) }}</p>
     </a>

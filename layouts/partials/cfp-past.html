@@ -1,0 +1,50 @@
+{{- /*
+  In: dict "calls" (call pages, newest first), "title" (the section's
+  heading) and, optional, "rhythm" (true: the sentence on how often calls
+  come, under the heading) and "planned" (cfp-next-call.html's dict: a
+  first row, in grey, for the call to the next issue, not announced yet).
+  Out: the earlier calls on /cfp/ as pairs "call
+  -> issue": left the call (its dates, topic - cfp-topic.html - and
+  deadline, linked to its page), an arrow "powstał" / "powstanie", right
+  the issue made from it (cfp-issue-card.html). A call with no issue set
+  has no arrow and no card. The heading carries the anchor #past-calls
+  the calls' pages link to.
+*/ -}}
+{{- with .calls }}
+<section class="cfp-past" aria-labelledby="past-calls">
+    <h2 class="section-title" id="past-calls">{{ $.title }}</h2>
+    {{- if $.rhythm }}
+    <p class="cfp-past__rhythm">Nabór ogłaszamy po każdym numerze, mniej więcej co kwartał. Trwa około trzech tygodni; numer wychodzi dwa miesiące po terminie.</p>
+    {{- end }}
+    <ol class="cfp-past__list">
+        {{- with $.planned }}
+        <li class="cfp-pair cfp-pair--planned">
+            <div class="cfp-pair__call">
+                <p class="cfp-kicker">Następny nabór</p>
+                <h3 class="cfp-pair__topic">Nabór do numeru {{ .next }}</h3>
+                <p class="cfp-pair__meta">ogłosimy wkrótce</p>
+            </div>
+            <div class="cfp-pair__arrow" aria-hidden="true">powstanie</div>
+            {{ partial "cfp-pending-card.html" (dict "number" (string .next) "page" .last "kicker" "planowany" "title" (printf "Numer %d" .next) "link" "Subskrybuj, damy znać o naborze →") }}
+        </li>
+        {{- end }}
+        {{- range $call := . }}
+        {{- $deadline := "" }}
+        {{- with $call.Params.deadline }}{{ $deadline = time.AsTime . }}{{ end }}
+        {{- $card := partial "cfp-issue-card.html" $call }}
+        <li class="cfp-pair">
+            <div class="cfp-pair__call">
+                <p class="cfp-kicker"><time datetime="{{ $call.Date.Format "2006-01-02" }}">{{ $call.Date.Day }}&nbsp;{{ if and $deadline (eq $deadline.Year $call.Date.Year) }}{{ $call.Date | time.Format "January" }}{{ else }}{{ $call.Date | time.Format "January 2006" }}{{ end }}</time>
+                    {{- with $deadline }} – <time datetime="{{ .Format "2006-01-02" }}">{{ .Day }}&nbsp;{{ . | time.Format "January 2006" }}</time>{{ end }}</p>
+                <h3 class="cfp-pair__topic"><a href="{{ $call.RelPermalink }}">{{ partial "cfp-topic.html" $call }}</a></h3>
+                <p class="cfp-pair__meta">{{ with $deadline }}termin {{ .Day }}&nbsp;{{ . | time.Format "January 2006" }} · {{ end }}<a href="{{ $call.RelPermalink }}">Treść naboru →</a></p>
+            </div>
+            {{- with $card }}
+            <div class="cfp-pair__arrow" aria-hidden="true">{{ if partial "cfp-issue-page.html" $call }}powstał{{ else }}powstanie{{ end }}</div>
+            {{ . }}
+            {{- end }}
+        </li>
+        {{- end }}
+    </ol>
+</section>
+{{- end }}

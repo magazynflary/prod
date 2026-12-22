@@ -1,0 +1,117 @@
+{{- /*
+  In: dict "form" ("full", the default, or "compact") and, for the full
+  form, "headingLevel" (2 by default) and "id" (its heading's id,
+  "next-issue-title" by default). Out: the "Następny numer" block - one
+  family for the next issue, the call for texts and the subscribe link,
+  in an accent frame, wherever it shows: the full form after the current
+  issue on the home page, the compact one at the end of an issue page, at
+  the end of an article and at the head of /wydania/. It needs no page:
+  the open call is cfp-open.html's, the last call and its issue
+  cfp-next-call.html's, the next issue's sign next-issue-sign.html's and
+  the issue in preparation issues-with-texts.html's.
+  Four states:
+  - a call is open: its topic (cfp-topic.html), in the full form its
+    description, the deadline and two links, the call's page and the
+    subscribe target the menu's "Subskrybuj" uses - both links stay
+    wherever a call shows (Dominik, 2026-12-19);
+  - the same with the call's planned_release: "planujemy styczeń 2100"
+    when it is a month the site recognises (month-locative.html), as
+    typed and lower case; any other text as "planowane wydanie: ...";
+  - no call open, from the last call's deadline until its issue is out
+    (cfp-upcoming.html, the call the sign comes from): its topic, in the
+    full form "Nabór tekstów zakończył się <day month>. Damy znać, gdy
+    numer się ukaże." and in the compact one "Nabór zakończony.", the
+    subscribe link ("damy znać o numerze") and the call's page ("Temat
+    numeru"); the full form's kicker says "planujemy <month>" when the
+    call's planned_release is a month, as with a call open;
+  - no call open and no such issue (the compact form only - the full one
+    is not shown then): "Teraz nie prowadzimy naboru", the
+    sentence on the next call as /cfp/'s band says it (cfp-none.html, from
+    cfp-next-call.html - change the two together), the subscribe link
+    ("damy znać o naborze") and a link to /cfp/.
+  The full form's kicker carries the next issue's dashed sign only when
+  that issue is known (next-issue-sign.html): the open call's issue while
+  it is upcoming (issue-sign.html), else, with no call, the oldest issue
+  page with no text yet, else the last call's issue until it is out;
+  otherwise the kicker has no sign. The full form shows with a call open
+  and, with no call, from the last call's deadline until its issue is out
+  (cfp-upcoming.html; index.html, wydania/single.html). The compact form's head is
+  the words "Następny numer w przygotowaniu", in every state.
+*/ -}}
+{{- $form := .form | default "full" -}}
+{{- $level := int (.headingLevel | default 2) -}}
+{{- $id := .id | default "next-issue-title" -}}
+{{- $call := partialCached "cfp-open.html" site.Home "cfp-open" -}}
+{{- $subscribe := "index.xml" | absURL -}}
+{{- with site.GetPage "/pages/subskrybuj" -}}{{- $subscribe = .RelPermalink -}}{{- end -}}
+{{- $sign := partialCached "next-issue-sign.html" site.Home "next-issue-sign" -}}
+{{- $planned := "" -}}
+{{- $month := "" -}}
+{{- $sentence := "" -}}
+{{- $closed := "" -}}
+{{- if $call -}}
+  {{- $planned = trim (string ($call.Params.planned_release | default "")) " " -}}
+  {{- if and $planned (partial "month-locative.html" $planned) -}}{{- $month = lower $planned -}}{{- end -}}
+{{- else -}}
+  {{- $n :=partial "cfp-next-call.html" (where site.RegularPages "Section" "cfp").ByDate.Reverse -}}
+  {{- $sentence = "Następny" -}}
+  {{- with $n.next -}}{{- $sentence = printf "%s, do numeru %v," $sentence . -}}{{- end -}}
+  {{- if and $n.number (not $n.published) -}}
+    {{- $sentence = printf "%s ogłosimy po wydaniu numeru %s" $sentence $n.number -}}
+    {{- with $n.planned -}}
+      {{- if partial "month-locative.html" . -}}
+        {{- $month = lower . -}}
+        {{- $sentence = printf "%s, które planujemy na %s" $sentence (lower .) -}}
+      {{- else -}}
+        {{- $sentence = printf "%s (planowane wydanie: %s)" $sentence . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $sentence = printf "%s ogłosimy wkrótce" $sentence -}}
+  {{- end -}}
+  {{- $sentence = printf "%s." $sentence -}}
+  {{- with partial "cfp-upcoming.html" . -}}{{- $closed = .page -}}{{- end -}}
+{{- end -}}
+{{- $calls := "" -}}
+{{- with site.GetPage "/cfp" -}}{{- $calls = .RelPermalink -}}{{- end -}}
+{{- if eq $form "compact" }}
+<section class="next-issue next-issue--compact" aria-label="Następny numer">
+    <p class="next-issue__kicker">Następny numer w przygotowaniu</p>
+    {{- with $call }}
+    {{- $deadline := time.AsTime .Params.deadline }}
+    <p class="next-issue__line"><b>{{ partial "cfp-topic.html" . }}</b> · nabór tekstów do <time datetime="{{ $deadline.Format "2006-01-02" }}">{{ $deadline.Day }}&nbsp;{{ $deadline | time.Format "January 2006" }}</time>
+        {{- with $month }} · planujemy {{ . }}{{ else }}{{ with $planned }} · planowane wydanie: {{ . }}{{ end }}{{ end }}</p>
+    <p class="next-issue__links"><a href="{{ .RelPermalink }}">Temat i zasady naboru →</a>
+        <a href="{{ $subscribe }}">Subskrybuj, damy znać o numerze →</a></p>
+    {{- else }}{{ with $closed }}
+    <p class="next-issue__line"><b>{{ partial "cfp-topic.html" . }}</b> · Nabór zakończony.</p>
+    <p class="next-issue__links"><a href="{{ $subscribe }}">Subskrybuj, damy znać o numerze →</a>
+        <a href="{{ .RelPermalink }}">Temat numeru →</a></p>
+    {{- else }}
+    <p class="next-issue__line"><b>Teraz nie prowadzimy naboru.</b> {{ $sentence }}</p>
+    <p class="next-issue__links"><a href="{{ $subscribe }}">Subskrybuj, damy znać o naborze →</a>
+        {{- with $calls }}
+        <a href="{{ . }}">Zobacz wszystkie nabory →</a>{{ end }}</p>
+    {{- end }}{{ end }}
+</section>
+{{- else }}
+<section class="next-issue next-issue--full" aria-labelledby="{{ $id }}">
+    <p class="next-issue__kicker">{{ with $sign }}{{ partial "issue-sign-mark.html" (dict "sign" .) }} {{ end }}<span>Następny numer · {{ with $month }}planujemy {{ . }}{{ else }}w przygotowaniu{{ end }}</span></p>
+    {{- with $call }}
+    {{- $deadline := time.AsTime .Params.deadline }}
+    {{ printf "<h%d class=\"next-issue__title\" id=\"%s\">" $level $id | safeHTML }}{{ partial "cfp-topic.html" . }}{{ printf "</h%d>" $level | safeHTML }}
+    <p>{{ .Description | default (.Summary | plainify | htmlUnescape | chomp | truncate 300) }}</p>
+    <p><b>Nabór tekstów do <time datetime="{{ $deadline.Format "2006-01-02" }}">{{ $deadline.Day }}&nbsp;{{ $deadline | time.Format "January 2006" }}</time>.</b>
+        {{- if not $month }}{{ with $planned }} Planowane wydanie: {{ . }}.{{ end }}{{ end }}</p>
+    <p class="next-issue__links"><a href="{{ .RelPermalink }}">Temat i zasady naboru →</a>
+        <a href="{{ $subscribe }}">Subskrybuj, damy znać o numerze →</a></p>
+    {{- else }}{{ with $closed }}
+    {{- /* The date by the call strip's rule (baseof.html): no year unless a year or more ahead. The deadline here has passed, so it never shows a year, even more than a year back. */}}
+    {{- $deadline := time.AsTime .Params.deadline }}
+    {{ printf "<h%d class=\"next-issue__title\" id=\"%s\">" $level $id | safeHTML }}{{ partial "cfp-topic.html" . }}{{ printf "</h%d>" $level | safeHTML }}
+    <p>Nabór tekstów zakończył się <time datetime="{{ $deadline.Format "2006-01-02" }}">{{ $deadline.Day }}&nbsp;{{ if $deadline.Before (now.AddDate 1 0 0) }}{{ $deadline | time.Format "January" }}{{ else }}{{ $deadline | time.Format "January 2006" }}{{ end }}</time>. Damy znać, gdy numer się ukaże.</p>
+    <p class="next-issue__links"><a href="{{ $subscribe }}">Subskrybuj, damy znać o numerze →</a>
+        <a href="{{ .RelPermalink }}">Temat numeru →</a></p>
+    {{- end }}{{ end }}
+</section>
+{{- end -}}

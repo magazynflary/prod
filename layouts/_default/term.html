@@ -1,0 +1,17 @@
+{{ define "main" }}
+{{- /* A tag's page (/tags/<tag>/): its texts, newest first, each with its
+  issue's sign. The heading is the tag as the newest text writes it
+  ("rynek pracy", "Kraków"); .Title would capitalise every word. A text
+  may give tags as one string (tags: etyka) instead of a list. */ -}}
+{{- $title := .Title }}
+{{- $term := urlize (lower .Data.Term) }}
+{{- $found := false }}
+{{- range .Pages }}
+{{- $tags := .Params.tags }}
+{{- if not (reflect.IsSlice $tags) }}{{ $tags = slice $tags }}{{ end }}
+{{- range $tags }}
+{{- if and (not $found) (eq (urlize (lower (string .))) $term) }}{{ $title = string . }}{{ $found = true }}{{ end }}
+{{- end }}
+{{- end }}
+{{ partial "list-page.html" (dict "kicker" "Tag" "title" $title "pages" .Pages) }}
+{{ end }}

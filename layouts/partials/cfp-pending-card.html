@@ -1,0 +1,17 @@
+{{- /*
+  In: dict "number" (the issue's number), "page" (the call, for the sign),
+  "kicker" ("w przygotowaniu", "planowany"), "title" (the line under it,
+  "Numer 3, planujemy na marzec 2027") and "link" (the subscribe link's
+  text). Out: the card of an issue not out yet, on the published card's
+  grid (cfp-issue-card.html): a frame in the cover's cell with the dashed
+  sign in it, the text in the text column.
+*/ -}}
+{{- $sign := dict "number" .number "label" (partial "issue-label.html" .number) "state" "upcoming" "page" .page }}
+<div class="cfp-issue-card cfp-issue-card--pending">
+    <div class="cfp-issue-card__frame">{{ partial "issue-sign-mark.html" (dict "sign" $sign) }}</div>
+    <div class="cfp-issue-card__text">
+        <p class="cfp-kicker cfp-issue-card__kicker">{{ .kicker }}</p>
+        <p class="cfp-issue-card__title">{{ .title }}</p>
+        <p class="cfp-issue-card__meta"><a href="{{ with site.GetPage "/pages/subskrybuj" }}{{ .RelPermalink }}{{ else }}{{ "index.xml" | absURL }}{{ end }}">{{ .link }}</a></p>
+    </div>
+</div>

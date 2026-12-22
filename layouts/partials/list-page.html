@@ -1,0 +1,19 @@
+{{- /*
+  In: dict "title", "pages" and, optional, "kicker". Out: a list of texts
+  (/artykuly/, a tag's page): the head with the count "N tekstów z M
+  numerów, od najnowszego" (one text: "1 tekst z numeru 1"), every text as the issue page's tile with its
+  issue's sign (list-tiles.html) and the end line (list-end.html).
+*/ -}}
+{{- $count := partial "list-count.html" (dict "texts" .pages) }}
+<div class="list-page">
+{{ partial "list-head.html" (dict "kicker" .kicker "title" .title "count" (cond (gt (len .pages) 1) (printf "%s, od najnowszego" $count) $count)) }}
+{{- with .pages }}
+{{- /* For screen readers: a level between the h1 and the tiles' h3, as
+  the author page's "Artykuły". */}}
+<h2 class="visually-hidden">Lista tekstów</h2>
+{{ partial "list-tiles.html" (dict "pages" . "eager" true) }}
+{{ partial "list-end.html" $count }}
+{{- else }}
+<p class="no-posts">Brak artykułów w tej sekcji.</p>
+{{- end }}
+</div>

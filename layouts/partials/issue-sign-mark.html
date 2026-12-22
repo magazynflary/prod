@@ -1,0 +1,11 @@
+{{- /*
+  In: dict "sign" (issue-sign.html's dict) and, optional, "big" (true: the
+  cover's size). Out: the issue's sign, "Nr" small and the number: filled
+  for the current issue, outlined for another, dashed for the upcoming one
+  (the state from issue-sign.html). One sign everywhere: the inline size
+  in a line of text, the big one only on the cover. A number of more than
+  two characters ("2026/12") is long: the big one shrinks with the screen.
+*/ -}}
+{{- with .sign -}}
+<span class="issue-sign issue-sign--{{ .state }}{{ if $.big }} issue-sign--big{{ end }}{{ if gt (len (string .number)) 2 }} issue-sign--long{{ end }}"><small>Nr</small> {{ .number }}</span>
+{{- end -}}

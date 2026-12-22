@@ -1,9 +1,11 @@
 {{- /* A feed address to copy: the address as selectable text, a "copy" button
-       and a plain link. The button needs JavaScript and the Clipboard API; it
-       stays hidden without them, the address can still be selected by hand. */ -}}
-<div class="address-row">
-    <input class="subscribe-address feed-address__url" type="text" value="{{ . }}" readonly aria-label="Adres feedu" onfocus="this.select()">
-    <button class="subscribe-button" type="button" hidden>Kopiuj adres</button>
+       and a plain link. In: dict "url" (the address) and "label" (the
+       field's accessible name). The button needs JavaScript and the
+       Clipboard API; it stays hidden without them, the address can still be
+       selected by hand. */ -}}
+<div class="address-row feed-address">
+    <input class="subscribe-address feed-address__url" type="text" value="{{ .url }}" readonly aria-label="{{ .label }}" onfocus="this.select()">
+    <button class="feed-address__copy" type="button" hidden>Kopiuj adres</button>
 </div>
 <script>
     (function (box) {
