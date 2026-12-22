@@ -99,6 +99,8 @@
 /* ============================================================
    RESET & BASE
    ============================================================ */
+/* Known limitation: a fixed 16px root ignores the reader's browser
+   font-size setting; kept (Dominik, 2026-12-22). */
 html {
     font-size: 16px;
     scroll-behavior: smooth;
@@ -195,7 +197,6 @@ blockquote {
 
 .article-image-credit,
 .article-byline__bio,
-.author-bio,
 .team-card__bio {
     font-style: italic;
 }
@@ -214,16 +215,14 @@ a:hover {
 }
 
 .subscribe-button,
-.tag--link,
-.header-banner > p > a {
+.tag--link {
     color: var(--on-accent);
     background: var(--accent);
     transition: background var(--transition);
 }
 
 .subscribe-button:hover,
-.tag--link:hover,
-.header-banner > p > a:hover {
+.tag--link:hover {
     color: var(--on-accent);
     background: var(--accent-dark);
 }
@@ -253,16 +252,6 @@ a:hover {
     gap: var(--space-2);
 }
 
-.subscribe-panel {
-    margin-top: var(--space-8);
-    padding: var(--space-6);
-    background: var(--surface-light);
-    color: var(--on-surface-light);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-}
-
 /* ============================================================
    HEADER
    ============================================================ */
@@ -285,16 +274,59 @@ a:hover {
     gap: var(--space-2);
 }
 
-.header-banner {
-    background-color: var(--surface-light);
+/* The strip under the header: one quiet line, the call for texts while one
+   is open, else the invitation to write. A part followed by a separator
+   (.cfp-strip__sep) ends in a no-break space and "·" from ::after, so a
+   wrapped line ends with the "·" and the next one starts with a word;
+   below 353 px each part takes its own line without them.
+   The link in the accent text colour in both themes, as in the design,
+   although on this surface it is below 4.5:1 in the light theme. */
+.cfp-strip {
+    background: var(--surface-light);
     color: var(--on-surface-light);
     text-align: center;
+    font-size: var(--text-sm);
+    line-height: 1.5;
 }
 
-.header-banner > p > a {
-    padding: 0.3rem 0.5rem;
-    margin: 0.5rem;
-    display: inline-block;
+.cfp-strip > p {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--space-2) var(--space-4);
+}
+
+.cfp-strip a,
+.cfp-strip a:hover {
+    color: var(--accent-text);
+}
+
+.cfp-strip a {
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.cfp-strip a:hover {
+    text-decoration: underline;
+}
+
+.cfp-strip__deadline {
+    white-space: nowrap;
+}
+
+.cfp-strip__sep:not(:last-child)::after {
+    content: "\a0·";
+    font-weight: 400;
+}
+
+@media (max-width: 352.98px) {
+    .cfp-strip__deadline,
+    .cfp-strip a {
+        display: block;
+    }
+
+    .cfp-strip__sep:not(:last-child)::after {
+        content: none;
+    }
 }
 
 .site-logo {
@@ -668,10 +700,52 @@ main,
     border-bottom: 1px solid var(--gray-light);
 }
 
-.text-page__title,
 .section-title {
     font-size: var(--text-3xl);
     margin-bottom: var(--space-6);
+}
+
+/* The head of a text page (layouts/pages/): a plain title in the text
+   colour and a plain first paragraph, as the issue-first pages' heads. */
+.text-page__title {
+    margin-bottom: var(--space-3);
+    color: var(--text);
+    font-size: clamp(1.5rem, 10vw, var(--text-3xl));
+    line-height: 1.05;
+    letter-spacing: 0;
+}
+
+@media (min-width: 900px) {
+    .text-page__title {
+        font-size: var(--text-4xl);
+    }
+}
+
+.text-page .article-content > p:first-of-type {
+    font-weight: inherit;
+}
+
+.text-page .article-content > p:first-of-type strong {
+    font-style: normal;
+    font-weight: 700;
+}
+
+/* A page whose text is only its head (/subskrybuj/, the newsletter
+   pages): the lead at body size, a little apart from what follows. */
+.text-page .text-page__lead {
+    max-width: 60ch;
+    margin-bottom: var(--space-8);
+    font-size: var(--text-base);
+    line-height: 1.5;
+}
+
+.text-page .text-page__lead p {
+    margin: 0 0 var(--space-3);
+    letter-spacing: normal;
+}
+
+.text-page .text-page__lead p:last-child {
+    margin-bottom: 0;
 }
 
 /* The title and a line filling the rest. A grid, not flex: the title's
@@ -694,8 +768,6 @@ main,
 /* ============================================================
    ARTICLE CARDS
    ============================================================ */
-.posts-grid,
-.editions-list,
 .articles-grid {
     display: grid;
     column-gap: 1.25rem;     /* 20px */
@@ -703,14 +775,12 @@ main,
 }
 
 @media (min-width: 640px) {
-    .posts-grid,
     .articles-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
 @media (min-width: 1024px) {
-    .posts-grid,
     .articles-grid {
         grid-template-columns: repeat(3, 1fr);
     }
@@ -747,8 +817,7 @@ main,
     box-shadow: var(--shadow-lg);
 }
 
-.post-card::before,
-.edition-banner::before {
+.post-card::before {
     content: '';
     position: absolute;
     bottom: 0;
@@ -766,8 +835,7 @@ main,
     z-index: 2;
 }
 
-.post-card:hover::before,
-.edition-banner:hover::before {
+.post-card:hover::before {
     transform: scaleX(1);
 }
 
@@ -796,81 +864,7 @@ main,
     margin-top: var(--space-8);
 }
 
-.edition-card {
-    padding: 0;
-}
-
-.edition-card .post-card__image-wrapper,
-.edition-banner__image-wrapper {
-    position: relative;
-    aspect-ratio: var(--banner-aspect);
-    overflow: hidden;
-}
-
-.edition-card .post-card__image-wrapper {
-    width: 100%;
-    margin: 0;
-}
-
-.edition-card .post-card__image {
-    /* object-position is computed against the img box, not the wrapper — must match wrapper ratio. */
-    aspect-ratio: var(--banner-aspect);
-}
-
-/* Title bar — sibling block below edition image, issue + title share cream bg.
-   At every width: one line "Nr 2  2026-12-01" (the number bold, the date
-   small and letter-spaced, centred on the number's line, 12 px apart - the
-   sizes tell them apart, no separator; an edition without a date shows
-   "Nr 2" alone) above the title, which has the whole bar. */
-.edition-card__title-bar {
-    background: var(--surface-light);
-    color: var(--on-surface-light);
-    padding: var(--space-2) var(--space-4);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--space-3);
-}
-
-/* Neither the number nor the date breaks inside. */
-.edition-card__title-bar .edition-banner__date,
-.edition-card__title-bar .post-card__issue {
-    margin-bottom: 0;
-    white-space: nowrap;
-}
-
-.edition-card__title-bar .post-card__issue {
-    font-size: var(--text-2xl);
-    font-weight: 700;
-    line-height: 1.2;
-}
-
-/* Centred on the number's line, not on its baseline: measured in Chromium,
-   the middle of the date's digits is then 0.5 px from the middle of "Nr"
-   (4 px lower on the baseline). */
-.edition-card__title-bar .edition-banner__date {
-    align-self: center;
-}
-
-/* The title starts under the number (no side padding) and wraps like the
-   card titles ("balance" would split it into two short lines). Last resort:
-   a word longer than the whole bar (under ~300 px today) breaks instead of
-   sticking out of it. */
-.edition-card__title-bar .post-card__title {
-    flex-basis: 100%;
-    font-size: clamp(1.75rem, 0.875rem + 4vw, 2.75rem);   /* 28 → 44px */
-    line-height: 1;
-    margin-bottom: 0;
-    padding-inline: 0;
-    color: inherit;
-    min-width: 0;
-    overflow-wrap: break-word;
-    text-wrap: wrap;
-    text-wrap: pretty;
-}
-
-.post-card__meta,
-.post-card__issue {
+.post-card__meta {
     font-family: var(--font-display);
     margin-bottom: var(--space-2);
 }
@@ -882,9 +876,12 @@ main,
     padding: 0 0.5rem 0 0.5rem;
 }
 
-.post-card__issue {
-    font-size: var(--text-xl);
-    letter-spacing: 0.08em;
+/* The issue's sign above the title (post-card.html): its in-line size, its outer edge on the title's left edge; a
+   flex box, so the line height adds nothing around it. */
+.post-card__sign {
+    display: flex;
+    padding: 0 0.5rem;
+    margin-bottom: var(--space-2);
 }
 
 .post-card__title {
@@ -898,31 +895,6 @@ main,
        "wrap" first for browsers without "pretty". */
     text-wrap: wrap;
     text-wrap: pretty;
-}
-
-/* In a narrow card the title gets smaller so that a long word still fits on
-   a line: the longest now, "transhumanistyczny", is 10.85 x the font size in
-   Inter 900 (a stand-in for SF Pro; DejaVu Sans, 11.8 x, may still break
-   it). That needs the card as a size container (cqi = 1% of its content
-   width), and a container paints the card's image 1 px differently - so
-   only where it matters: padded cards (not the bare cards of the home page,
-   /artykuly/, editions) with a content width under 280 px, i.e. one column
-   below 346 px, two columns 640-695 px, three columns 1024-1093 px of
-   content width; the upper bounds are 17 px higher for a classic scrollbar
-   (media queries count it in the viewport width).
-   Browsers without container queries keep 24 px: without the @supports
-   guard they would drop the cqi font size only when computing it and fall
-   back to the inherited size (Safari 15). */
-@supports (container-type: inline-size) {
-    @media (max-width: 362.98px), (min-width: 640px) and (max-width: 712.98px), (min-width: 1024px) and (max-width: 1110.98px) {
-        .post-card:not(.edition-card, :is(.posts-grid--no-tags, .articles-grid) .post-card) {
-            container-type: inline-size;
-        }
-
-        .post-card:not(.edition-card, :is(.posts-grid--no-tags, .articles-grid) .post-card) .post-card__title {
-            font-size: min(var(--text-2xl), calc((100cqi - 1rem) / 11));
-        }
-    }
 }
 
 .post-card__excerpt {
@@ -974,13 +946,12 @@ main,
     gap: var(--space-3);
 }
 
-/* Showcase grids (homepage, edition single): bare cards; hide chrome around the title. */
-:is(.posts-grid--no-tags, .articles-grid) :is(.post-card__excerpt, .post-card__date, .post-card__byline-sep),
-.posts-grid--no-tags .post-card__tags {
+/* The default section list (_default/list.html: /autorzy/, /pages/): bare cards; hide chrome around the title. */
+:is(.articles-grid) :is(.post-card__excerpt, .post-card__date, .post-card__byline-sep) {
     display: none;
 }
 
-:is(.posts-grid--no-tags, .articles-grid) .post-card {
+:is(.articles-grid) .post-card {
     border: none;
     padding: 0;
 }
@@ -989,27 +960,9 @@ main,
     padding-bottom: 3px;
 }
 
-:is(.posts-grid--no-tags, .articles-grid) .post-card__image-wrapper {
+:is(.articles-grid) .post-card__image-wrapper {
     width: 100%;
     margin: 0 0 var(--space-4);
-}
-
-/* Featured post — full grid width with banner aspect. */
-.post-card--featured {
-    grid-column: 1 / -1;
-}
-
-.post-card--featured .post-card__image-wrapper,
-.post-card--featured .post-card__image {
-    aspect-ratio: var(--banner-aspect);
-}
-
-/* Mobile single-column: separate featured from rest with a red rule. */
-@media (max-width: 639.98px) {
-    .articles-grid .post-card--featured {
-        border-bottom: 4px solid var(--accent);
-        padding-bottom: var(--space-6);
-    }
 }
 
 
@@ -1019,18 +972,6 @@ main,
 .text-page {
     max-width: var(--content-width);
     margin: 0 auto;
-}
-
-.article-meta {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
-    font-family: var(--font-display);
-    font-size: var(--text-base);
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--accent-text);
-    margin-bottom: var(--space-4);
 }
 
 .article-edition-link {
@@ -1141,10 +1082,13 @@ main,
     grid-row: 4;
 }
 
-/* Magazine layout — grid with sidebar (byline/tags) + main column (headline/content). */
+/* Magazine layout — grid with sidebar (byline/tags) + main column (headline/content).
+   minmax(0, 1fr): the text's longest unbreakable string (a long URL as a
+   link's text) must not widen the column past the screen - it wraps
+   (overflow-wrap: break-word) instead. */
 .article {
     display: grid;
-    grid-template-columns: 16rem 1fr;
+    grid-template-columns: 16rem minmax(0, 1fr);
     column-gap: var(--space-8);
     row-gap: var(--space-2);
     align-items: start;
@@ -1227,8 +1171,7 @@ main,
     gap: var(--space-3);
 }
 
-.article-date,
-.edition-banner__date {
+.article-date {
     font-family: var(--font-display);
     font-size: var(--text-sm);
     letter-spacing: 0.15em;
@@ -1244,6 +1187,44 @@ main,
     font-size: clamp(2.25rem, 5vw + 0.5rem, 4rem);
     line-height: 1.05;
     letter-spacing: -0.015em;
+}
+
+/* A title with a word of 13 or more characters (--title-word, its length,
+   from single.html): the size is capped so that word fits the title's
+   column, width / (characters x 0.66 em) - the widest bold fallback,
+   DejaVu Sans, measured 0.58-0.62 em per character in the titles
+   (Dominik's rule: no word broken from 320 px). The column: the screen
+   less main's 0.5 rem sides below 769 px; less the 16 rem sidebar and
+   the 2 rem gap too from 769 px; at most --max-width (in px, as main's)
+   less 2 rem sides, the sidebar and the gap from 1024 px - the same
+   units as the layout, so it holds at any root size. Shorter words fit
+   at every width.
+   Below 320 px a word may break, so the title keeps its size there. */
+@media (min-width: 320px) {
+    .article-title--long-word {
+        font-size: min(clamp(2.25rem, 5vw + 0.5rem, 4rem), calc((100vw - 1rem) / (var(--title-word) * 0.66)));
+    }
+}
+
+@media (min-width: 769px) {
+    .article-title--long-word {
+        font-size: min(clamp(2.25rem, 5vw + 0.5rem, 4rem), calc((100vw - 19rem) / (var(--title-word) * 0.66)));
+    }
+}
+
+@media (min-width: 1024px) {
+    .article-title--long-word {
+        font-size: min(clamp(2.25rem, 5vw + 0.5rem, 4rem), calc((min(100vw, var(--max-width)) - 22rem) / (var(--title-word) * 0.66)));
+    }
+}
+
+/* From 320 px every word fits, so none is split: Chromium's text-wrap:
+   balance with the body's break-word splits a word that would fit
+   ("transhumanistycz-ny" at 1280 px). */
+@media (min-width: 320px) {
+    .article-title {
+        overflow-wrap: normal;
+    }
 }
 
 .article-author {
@@ -1299,78 +1280,755 @@ main,
    /subskrybuj/ (layouts/pages/subscribe.html): the articles' RSS
    and the podcast feed, each address with a copy button
    (partials/feed-address.html).
+   The newsletter in the 3 px accent frame of the "Następny numer"
+   family (also around the form on /newsletter/), the other channels as
+   a list under accent rules, title left and content right from 640 px.
    ============================================================ */
-.subscribe-panel__title {
-    font-size: var(--text-xl);
+.subscribe-frame {
+    margin: 0 0 var(--space-8);
+    padding: var(--space-5) var(--space-4) var(--space-6);
+    border: 3px solid var(--accent);
+    color: var(--text);
 }
 
-.subscribe-panel__apps {
-    padding-left: var(--space-6);
+.subscribe-frame .subscribe-frame__kicker {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gray);
+    line-height: 1.3;
+}
+
+.subscribe-frame__kicker .issue-sign {
+    letter-spacing: -0.02em;
+    text-transform: none;
+}
+
+.subscribe-frame .subscribe-frame__title {
+    margin: 0 0 var(--space-3);
+    color: var(--text);
+    font-size: var(--text-2xl);
+    line-height: 1.1;
+    letter-spacing: 0;
+}
+
+.subscribe-frame > p,
+.subscribe-channel__body > p {
+    margin: 0 0 var(--space-3);
+    line-height: 1.5;
+}
+
+.subscribe-frame > p:last-child {
+    margin-bottom: 0;
+}
+
+.subscribe-frame__button {
+    display: inline-block;
+    max-width: 100%;
+    margin-top: var(--space-2);
+    padding: var(--space-3) var(--space-5);
+}
+
+.subscribe-channel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-2);
+    padding: var(--space-3) 0 var(--space-8);
+    border-top: 3px solid var(--accent);
+}
+
+.subscribe-channel:last-child {
+    padding-bottom: var(--space-4);
+}
+
+.subscribe-channel__head,
+.subscribe-channel__body {
+    min-width: 0;
+}
+
+.subscribe-channel__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+}
+
+.subscribe-channel .subscribe-channel__title {
+    margin: 0 0 var(--space-1);
+    color: var(--text);
+    font-size: var(--text-2xl);
+    line-height: 1.1;
+    letter-spacing: 0;
+}
+
+.subscribe-channel__head .subscribe-channel__label {
+    margin: var(--space-1) 0 0;
+    color: var(--gray);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.4;
+}
+
+.subscribe-channel__body > p:last-child {
+    margin-bottom: 0;
+}
+
+.subscribe-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-5);
+    list-style: none;
+    font-weight: 700;
+}
+
+.subscribe-links a {
+    color: var(--accent-text);
+}
+
+.subscribe-links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.subscribe-links + p {
+    margin-top: var(--space-3);
+}
+
+.feed-address {
+    margin-top: var(--space-2);
+}
+
+.feed-address .feed-address__url {
+    flex: 1 1 12rem;
+    padding: var(--space-2) var(--space-3);
+}
+
+.feed-address__copy {
+    padding: var(--space-2) var(--space-4);
+    font: inherit;
     font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--text);
+    background: transparent;
+    border: 2px solid var(--text);
+    cursor: pointer;
+}
+
+.feed-address__copy:hover {
+    color: var(--accent-text);
+    border-color: var(--accent-text);
+}
+
+.subscribe-how {
+    margin-top: var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--gray);
+}
+
+.subscribe-how summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.subscribe-how summary:hover {
+    color: var(--accent-text);
+}
+
+.subscribe-how ul {
+    display: grid;
+    gap: var(--space-1);
+    margin-top: var(--space-2);
+    padding-left: var(--space-5);
+}
+
+.subscribe-how strong {
+    color: var(--text);
+}
+
+@media (min-width: 640px) {
+    .subscribe-frame {
+        padding: var(--space-6) var(--space-8);
+    }
+
+    .subscribe-frame .subscribe-frame__title {
+        font-size: var(--text-3xl);
+    }
+
+    .subscribe-channel {
+        grid-template-columns: minmax(0, 16.5rem) minmax(0, 1fr);
+        gap: var(--space-2) var(--space-6);
+        padding-top: var(--space-4);
+    }
+}
+
+/* No word broken from 320 px; below, a word may break rather than leave
+   the screen. */
+@media (max-width: 319.98px) {
+    .subscribe-frame,
+    .subscribe-channels {
+        overflow-wrap: anywhere;
+    }
 }
 
 .feed-address__url {
     font-size: var(--text-sm);
 }
 
-.subscribe-panel__link {
-    align-self: flex-start;
+/* The call for texts (cfp-article.html, its own page and /cfp/): a notice,
+   not an essay - the facts first, the invitation as plain prose, the call
+   to action at the end; one left edge, also for the earlier calls under
+   the open one on /cfp/ (.cfp-page, cfp/list.html). */
+.cfp,
+.cfp-page {
+    max-width: var(--content-width);
+    margin: 0 auto;
 }
 
-.subscribe-panel__platforms {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-}
-
-.subscribe-panel__platforms .subscribe-button {
-    display: inline-block;
-}
-
-.subscribe-social {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-6);
-}
-
-.subscribe-social a {
+.cfp-kicker {
+    font-size: var(--text-xs);
     font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+    margin-bottom: var(--space-1);
 }
 
-.subscribe-cta {
-    grid-column: 1 / -1;
-    grid-row: 5;
-    margin-top: var(--space-8);
-    padding: var(--space-4) var(--space-6);
+/* Ink, not the orange of article titles: a notice's headline. */
+.cfp-title {
+    color: var(--text);
+    letter-spacing: 0;
+    font-size: var(--text-3xl);
+    line-height: 1.05;
+    margin-bottom: var(--space-4);
+}
+
+.cfp .article-image-figure {
+    margin-bottom: var(--space-5);
+}
+
+.cfp-facts {
+    margin: 0 0 var(--space-6);
+    padding: var(--space-4);
     background: var(--surface-light);
     color: var(--on-surface-light);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-4);
+    display: grid;
+    gap: var(--space-3);
 }
 
-.subscribe-cta__text {
-    flex: 1 1 20rem;
+/* Phones: the label above its value; from 640 px beside it. */
+.cfp-facts > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-half);
+}
+
+.cfp-facts dt {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray-dark);
+}
+
+.cfp-facts dd {
+    margin: 0;
+    line-height: 1.4;
+}
+
+.cfp-facts a {
+    color: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* The address stays on one line from 320 px; narrower (large text) it may
+   break rather than scroll the page sideways. */
+@media (min-width: 320px) {
+    .cfp-email {
+        white-space: nowrap;
+    }
+}
+
+@media (min-width: 640px) {
+    .cfp-facts > div {
+        grid-template-columns: minmax(0, 7em) minmax(0, 1fr);
+        gap: var(--space-3);
+        align-items: baseline;
+    }
+}
+
+.cfp-body {
+    line-height: 1.6;
+}
+
+.cfp-body p,
+.cfp-body ul,
+.cfp-body ol {
+    margin: 0 0 var(--space-4);
+}
+
+.cfp-body ul,
+.cfp-body ol {
+    padding-left: var(--space-6);
+}
+
+.cfp-body li {
+    margin-bottom: var(--space-2);
+}
+
+.cfp-body ol li::marker {
+    font-weight: 700;
+    color: var(--accent-text);
+}
+
+.cfp-body a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.cfp-body blockquote {
+    margin: var(--space-5) 0 var(--space-1);
+    padding-left: var(--space-4);
+}
+
+.cfp-body blockquote + p {
+    font-size: var(--text-sm);
+    color: var(--gray);
+    margin-bottom: var(--space-5);
+}
+
+.cfp-cta {
+    border: 3px solid var(--accent);
+    padding: var(--space-5) var(--space-4);
+    margin-top: var(--space-8);
+}
+
+.cfp-cta p {
     margin: 0;
 }
 
-/* The home page while a call for texts is open (index.html,
-   cfp-next-issue.html): the column and the block may shrink below their
-   longest word, so body's overflow-wrap breaks it instead of the page
-   scrolling sideways (a 390 px phone at 200% text is 216 px wide). */
-.cfp-home {
+.cfp-send {
+    display: inline-block;
+    max-width: 100%;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-weight: 700;
+    padding: var(--space-3) var(--space-5);
+    margin: var(--space-2) 0 var(--space-4);
+}
+
+.cfp-send:hover {
+    color: var(--on-accent);
+    background: var(--accent-dark);
+}
+
+.cfp-links {
+    display: grid;
+    gap: var(--space-2);
+    font-weight: 700;
+}
+
+/* A closed call's end (cfp-article.html): when it closed, then the card
+   of the issue made from it (cfp-issue-card.html). */
+.cfp-closed {
+    margin-top: var(--space-8);
+    padding-top: var(--space-4);
+    border-top: 2px solid var(--accent);
+}
+
+.cfp-closed__became {
+    margin-bottom: var(--space-3);
+}
+
+.cfp-more a {
+    font-weight: 700;
+}
+
+.cfp-more {
+    margin-top: var(--space-6);
+    font-size: var(--text-sm);
+}
+
+/* /cfp/ with no call open (cfp-none.html): an accent band across the main
+   column, to the screen's edge below 1280 px; its text in the call's
+   column. The button is black: the accent one would vanish in the band. */
+.cfp-band {
+    /* The focus outline in the band's ink: --focus is the accent's own
+       colour in the dark theme and 2.2:1 on it in the light one. */
+    --focus: var(--on-accent);
+    background: var(--accent);
+    color: var(--on-accent);
+    margin: 0 calc(-1 * var(--space-2)) var(--space-8);
+    padding: var(--space-6) var(--space-2) var(--space-8);
+}
+
+.cfp-band__inner {
+    max-width: var(--content-width);
+    margin: 0 auto;
+}
+
+.cfp-band .cfp-kicker,
+.cfp-band a,
+.cfp-band a:hover {
+    color: var(--on-accent);
+}
+
+.cfp-band__title {
+    color: var(--on-accent);
+    letter-spacing: 0;
+    font-size: var(--text-4xl);
+    line-height: 1.05;
+    margin-bottom: var(--space-4);
+}
+
+.cfp-band__lead {
+    font-size: var(--text-lg);
+    line-height: 1.5;
+    margin: 0;
+}
+
+.cfp-band__actions {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.cfp-band__actions a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.cfp-band .cfp-band__button,
+.cfp-band .cfp-band__button:hover {
+    display: inline-block;
+    max-width: 100%;
+    background: var(--black);
+    color: var(--white);
+    padding: var(--space-3) var(--space-5);
+    text-decoration: none;
+}
+
+.cfp-band .cfp-band__button:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+}
+
+.cfp-page--none .cfp-past {
+    margin-top: 0;
+}
+
+@media (min-width: 640px) {
+    .cfp-band__actions {
+        grid-auto-flow: column;
+        justify-content: start;
+        align-items: center;
+        gap: var(--space-8);
+    }
+}
+
+@media (min-width: 1024px) {
+    .cfp-band {
+        margin-inline: calc(-1 * var(--space-8));
+        padding: var(--space-8) var(--space-8) var(--space-12);
+    }
+
+    .cfp-band__inner {
+        max-width: 820px;
+    }
+
+    .cfp-band__title {
+        font-size: 3.5rem;
+    }
+}
+
+/* The earlier calls on /cfp/ (cfp-past.html): each call beside the issue
+   it became, an arrow between them; on a phone one under the other with
+   the arrow pointing down, side by side from 900 px. */
+.cfp-past {
+    margin-top: var(--space-12);
+}
+
+/* The site's section title (its grid and rule) in ink, as the page's own
+   headlines: the accent belongs to the band, kickers, arrows and links.
+   28 px over the 20 px pair titles, 32 px over 24 px from 900 px. */
+.cfp-past .section-title {
+    color: var(--text);
+    font-size: 1.75rem;
+    letter-spacing: 0.02em;
+    margin-bottom: var(--space-5);
+}
+
+.cfp-past__rhythm {
+    font-size: var(--text-sm);
+    color: var(--gray);
+    line-height: 1.5;
+    margin-bottom: var(--space-5);
+}
+
+.cfp-past__list {
+    list-style: none;
+}
+
+.cfp-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+    padding: var(--space-5) 0;
+    border-top: 1px solid var(--gray-light);
+}
+
+.cfp-pair:first-child {
+    border-top: 0;
+    padding-top: 0;
+}
+
+/* Ink, as the call's own title. */
+.cfp-pair__topic {
+    color: var(--text);
+    letter-spacing: 0;
+    font-size: var(--text-xl);
+    line-height: 1.15;
+    margin-bottom: var(--space-1);
+}
+
+.cfp-pair__topic a {
+    color: inherit;
+}
+
+.cfp-pair__topic a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 4px;
+}
+
+.cfp-pair__meta,
+.cfp-issue-card__meta {
+    font-size: var(--text-sm);
+    color: var(--gray);
+    line-height: 1.5;
+    margin: 0;
+}
+
+.cfp-pair__meta a,
+.cfp-issue-card__meta a {
+    font-weight: 700;
+}
+
+.cfp-pair__meta a {
+    white-space: nowrap;
+}
+
+.cfp-pair__arrow {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--gray);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+.cfp-pair__arrow::before {
+    content: "↓";
+    color: var(--accent-text);
+    font-size: var(--text-xl);
+    font-weight: 900;
+}
+
+/* The planned next call (cfp-past.html, no call open, the last issue
+   out): grey throughout, no accent, its frame and sign dotted - not yet
+   being made, as the dashed ones are. */
+.cfp-pair--planned .cfp-kicker,
+.cfp-pair--planned .cfp-pair__arrow,
+.cfp-pair--planned .cfp-pair__arrow::before,
+.cfp-pair--planned .cfp-pair__topic,
+.cfp-pair--planned .cfp-pair__meta {
+    color: var(--gray);
+}
+
+.cfp-pair--planned .cfp-issue-card__frame,
+.cfp-pair--planned .issue-sign {
+    border-style: dotted;
+}
+
+/* The issue's card (cfp-issue-card.html): the cover in the card crop
+   beside the sign, month, title and texts; full width below 300 px. An
+   issue not out yet (cfp-pending-card.html) on the same grid: a dashed
+   frame in the cover's cell, its dashed sign in it, so its text starts at
+   a published card's text edge. */
+.cfp-issue-card {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: var(--space-3);
+    align-items: center;
+}
+
+.cfp-issue-card--no-image {
     grid-template-columns: minmax(0, 1fr);
 }
 
-.cfp-next-issue .subscribe-cta__text {
-    min-width: 0;
+.cfp-issue-card__frame {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 390 / 290;
+    padding: var(--space-2);
+    border: 2px dashed var(--gray);
+}
+
+.cfp-issue-card__frame .issue-sign {
+    font-size: 1.5rem;
+}
+
+/* A number of more than two characters ("2027/12") smaller, so the sign
+   stays inside the 112 px frame, and from 900 px inside the 160 px one. */
+.cfp-issue-card__frame .issue-sign--long {
+    font-size: 0.875rem;
+}
+
+.cfp-issue-card__picture {
+    overflow: hidden;
+    background: var(--surface-light);
+}
+
+.cfp-issue-card__image {
+    width: 100%;
+    aspect-ratio: 390 / 290;
+    object-fit: cover;
+    object-position: var(--p-card, 50%) var(--p-y, 50%);
+    transform: scale(var(--focal-zoom, 1));
+    transform-origin: var(--o-card, 50%) var(--p-y, 50%);
+}
+
+.cfp-issue-card__kicker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.cfp-issue-card--pending .cfp-issue-card__kicker {
+    color: var(--gray);
+}
+
+.cfp-issue-card__title {
+    font-weight: 700;
+    font-size: var(--text-lg);
+    line-height: 1.2;
+    margin: var(--space-1) 0;
+}
+
+.cfp-issue-card__title a {
+    color: inherit;
+}
+
+@media (max-width: 299.98px) {
+    .cfp-issue-card {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* No word broken from 320 px: the body's break-word lets Chromium's
+   text-wrap: balance split a word that would fit on a line of its own
+   ("Dotychczas-owe" in the section title at 390 px); below 320 px a long
+   word may break. As .issue-page; the call's own body keeps break-word
+   (editors' text, which may hold a long link). */
+@media (min-width: 320px) {
+    .cfp-band,
+    .cfp-past,
+    .cfp-closed {
+        overflow-wrap: normal;
+    }
+
+    /* A date in the kicker stays on one line ("13 października 2026");
+       narrower than 320 px it may wrap. */
+    .cfp-pair__call .cfp-kicker time {
+        white-space: nowrap;
+    }
+}
+
+@media (min-width: 900px) {
+    /* The arrow column fixed (6rem fits "powstanie"), so every row has
+       the same columns whichever word its arrow carries. */
+    .cfp-pair {
+        grid-template-columns: minmax(0, 1fr) 6rem minmax(0, 1.25fr);
+        gap: var(--space-6);
+        align-items: center;
+    }
+
+    .cfp-past .section-title {
+        font-size: var(--text-3xl);
+    }
+
+    .cfp-pair__topic {
+        font-size: var(--text-2xl);
+    }
+
+    .cfp-pair__arrow {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .cfp-pair__arrow::before {
+        content: "→";
+        font-size: var(--text-3xl);
+    }
+
+    .cfp-issue-card {
+        grid-template-columns: 160px minmax(0, 1fr);
+        gap: var(--space-4);
+    }
+
+    .cfp-issue-card--no-image {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cfp-issue-card__frame .issue-sign {
+        font-size: 1.75rem;
+    }
+
+    .cfp-issue-card__frame .issue-sign--long {
+        font-size: 1.25rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .cfp,
+    .cfp-page {
+        max-width: 820px;
+    }
+
+    .cfp-title {
+        font-size: var(--text-4xl);
+    }
+
+    .cfp-facts {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        padding: var(--space-5) var(--space-6);
+    }
+
+    .cfp-cta {
+        padding: var(--space-6) var(--space-8);
+    }
+
+    .cfp-links {
+        grid-auto-flow: column;
+        justify-content: start;
+        gap: var(--space-8);
+    }
 }
 
 @media (max-width: 768.98px) {
@@ -1425,40 +2083,6 @@ main,
         flex-direction: row;
         gap: var(--space-2);
     }
-}
-
-/* ============================================================
-   LIST PAGE
-   ============================================================ */
-.page-title {
-    font-size: var(--text-5xl);
-    margin-bottom: var(--space-8);
-    position: relative;
-    display: inline-block;
-    /* Last resort: a name longer than the column breaks instead of
-       sticking out. */
-    max-width: 100%;
-    overflow-wrap: break-word;
-}
-
-/* Phones: the title is an author's name, often one long word (the longest
-   now, "Marcinkowski", is 7.9 x the font size in DejaVu Sans Bold, the
-   widest of the fonts measured), so below ~484 px it scales down with the
-   viewport to keep whole words on a line, also with a classic scrollbar. */
-@media (max-width: 639.98px) {
-    .page-title {
-        font-size: min(var(--text-5xl), calc((100vw - 2.25rem) / 8));
-    }
-}
-
-.page-title::after {
-    content: '';
-    position: absolute;
-    bottom: calc(-1 * var(--space-2));
-    left: 0;
-    width: 3.75rem;
-    height: 4px;
-    background: var(--accent);
 }
 
 /* ============================================================
@@ -1520,8 +2144,49 @@ main,
 /* ============================================================
    NEWSLETTER
    Form (partials/newsletter-form.html) on /newsletter/; the
-   invitations are the subscribe ones (subscribe-cta, /subskrybuj/).
+   invitation is /subskrybuj/'s. The form sits in the newsletter frame of /subskrybuj/
+   (.subscribe-frame).
    ============================================================ */
+.newsletter-frame {
+    margin-top: var(--space-6);
+}
+
+.newsletter-frame .subscribe-frame__kicker {
+    margin-bottom: var(--space-4);
+}
+
+.newsletter-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+}
+
+.newsletter-form .subscribe-address {
+    flex-basis: 12rem;
+}
+
+.newsletter-form .subscribe-button {
+    padding-inline: var(--space-5);
+}
+
+.newsletter-other {
+    color: var(--gray);
+    font-size: var(--text-sm);
+}
+
+.newsletter-other a {
+    color: var(--accent-text);
+    font-weight: 700;
+}
+
+/* No word broken from 320 px; below, a word may break rather than leave
+   the screen. */
+@media (max-width: 319.98px) {
+    .newsletter-other {
+        overflow-wrap: anywhere;
+    }
+}
+
 .newsletter-form__label {
     font-weight: 700;
 }
@@ -1748,14 +2413,1220 @@ main,
 }
 
 /* ============================================================
-   EDITION PAGE
+   ISSUE PAGE (wydania/single.html): the time axis, the cover with
+   the issue's sign, the texts as tiles, the issue's end
    ============================================================ */
-.edition-banner {
-    position: relative;
+
+/* The issue's sign (issue-sign-mark.html): "Nr" and the number, filled
+   for the current issue, outlined for another, dashed for the upcoming
+   one. Inline 20 px with "Nr" at 0.6 of it (four signs and their lines
+   fit one row of the axis at 320 px; measured in DejaVu Sans, the widest
+   fallback); on the cover 60 px, 80 px from 900 px, with "Nr" at half
+   the number's size. */
+.issue-sign {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.2em;
+    padding: 0.2em 0.3em 0.15em;
+    border: 2px solid var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 1.25rem;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    vertical-align: middle;
 }
 
-.edition-banner__image {
-    aspect-ratio: var(--banner-aspect);
+.issue-sign small {
+    font-size: 0.6em;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.issue-sign--other {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--accent-text);
+}
+
+.issue-sign--upcoming {
+    background: transparent;
+    color: var(--gray);
+    border-color: var(--gray);
+    border-style: dashed;
+}
+
+/* The time axis (issue-axis.html): a short line between the signs,
+   dashed before the upcoming one; it wraps on a narrow screen. Every sign
+   has its line before it, and the track clips the line of the first sign
+   of each row (the list starts one line further left), so a wrapped axis
+   has no line dangling at a row's start. The track's 5 px padding keeps
+   the focus ring (3 + 2 px) and the second ring inside it, hence the
+   5 px between a line and a sign. Below 640 px the lines are 6 px, so
+   four one-digit signs and the wider space before the newest fit 288 px. */
+.issue-axis__track {
+    --axis-line: 0.375rem;
+    --axis-gap: 0.3125rem;
+    min-width: 0;
+    overflow: hidden;
+    margin: -5px;
+    padding: 5px;
+}
+
+.issue-axis {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    margin: 0 0 var(--space-4);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--gray-light);
+}
+
+.issue-axis__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    row-gap: var(--space-2);
+    margin: 0;
+    margin-inline-start: calc(-1 * (var(--axis-line) + 2 * var(--axis-gap)));
+    padding: 0;
+    list-style: none;
+}
+
+.issue-axis__item {
+    display: flex;
+    align-items: flex-start;
+}
+
+.issue-axis__item::before {
+    content: "";
+    flex: none;
+    width: var(--axis-line);
+    margin: 0.85em var(--axis-gap) 0;
+    border-top: 2px solid var(--gray-light);
+}
+
+.issue-axis__item--upcoming::before {
+    border-top-style: dashed;
+}
+
+/* Issues left out before the newest (issue-axis.html): twice the space,
+   no line. The extra space trails the sign before the gap, so a skipped
+   sign that wraps to a new row starts at the row's edge like any other. */
+.issue-axis__item--skip::before {
+    border-top-color: transparent;
+}
+
+.issue-axis__item--before-skip {
+    margin-inline-end: calc(var(--axis-line) + 2 * var(--axis-gap));
+}
+
+/* Two-digit numbers from 320 px (issue-axis.html): four two-digit signs
+   take 275 of the 288 px in DejaVu Sans Bold, the widest usual font. The
+   spaces between the signs take what the row leaves, in any font: each
+   item is a grid whose line column runs from 3 px to the usual space
+   (line + 2 gaps), and the items grow from their narrowest
+   (min-content) to that cap (max-content). The item before the gap has
+   a second such column after its sign and grows twice as much, so the
+   gap is always two spaces. The line keeps its usual length while the
+   column allows, then fills it. The track fills its row, so the items
+   have the row to grow into. The first sign's column is the full space,
+   hidden as in the wrapping axis; a sign that still wraps (a reserved
+   scrollbar) is alone on its row, at its full space, so its line is
+   hidden too. */
+@media (min-width: 320px) {
+    .issue-axis--two-digit .issue-axis__track {
+        flex-grow: 1;
+    }
+}
+
+/* Below 640 px "Wszystkie numery" would join the axis's row as soon as
+   the lines are at their shortest and take their space; it keeps its
+   own row under the axis instead. */
+@media (min-width: 320px) and (max-width: 639.98px) {
+    .issue-axis--two-digit .issue-axis__track {
+        flex-basis: 100%;
+    }
+}
+
+@media (min-width: 320px) {
+
+    .issue-axis--two-digit .issue-axis__item {
+        display: grid;
+        grid-template-columns: minmax(3px, calc(var(--axis-line) + 2 * var(--axis-gap))) auto;
+        align-items: start;
+        flex: 1 0 auto;
+        width: min-content;
+        max-width: max-content;
+    }
+
+    .issue-axis--two-digit .issue-axis__item::before {
+        width: auto;
+        margin: 0.85em clamp(0px, (100% - var(--axis-line)) / 2, var(--axis-gap)) 0;
+    }
+
+    .issue-axis--two-digit .issue-axis__item:first-child {
+        grid-template-columns: calc(var(--axis-line) + 2 * var(--axis-gap)) auto;
+        flex-grow: 0;
+    }
+
+    .issue-axis--two-digit .issue-axis__item--before-skip {
+        grid-template-columns: minmax(3px, calc(var(--axis-line) + 2 * var(--axis-gap))) auto minmax(3px, calc(var(--axis-line) + 2 * var(--axis-gap)));
+        flex-grow: 2;
+        margin-inline-end: 0;
+    }
+}
+
+.issue-axis__entry {
+    display: block;
+    color: inherit;
+    text-align: center;
+}
+
+/* On an older issue's page its own sign is outlined like the others; a
+   second ring tells it apart. */
+.issue-axis__item--here .issue-sign--other {
+    box-shadow: 0 0 0 2px var(--accent-text);
+}
+
+.issue-axis__month {
+    display: none;
+    margin-top: var(--space-1);
+    color: var(--gray);
+    font-size: var(--text-2xs);
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.issue-axis__all {
+    margin-left: auto;
+    color: var(--text);
+    font-size: var(--text-xs);
+    font-weight: 700;
+}
+
+@media (min-width: 640px) {
+    .issue-axis__month {
+        display: block;
+    }
+
+    .issue-axis__track {
+        --axis-line: 1.25rem;
+    }
+}
+
+@media (min-width: 900px) {
+    .issue-axis__track {
+        --axis-line: 2.25rem;
+    }
+}
+
+/* The page's column: the text 1rem from the screen's edge on a phone, as
+   in the cards; the cover runs to the edge (--issue-bleed) below 900 px,
+   the tiles' pictures below 640 px (two columns from there). */
+.issue-page {
+    --issue-bleed: calc(-1 * var(--space-4));
+    padding-inline: var(--space-2);
+}
+
+/* No word broken from 320 px: the body's break-word lets Chromium's
+   text-wrap: pretty split a word that would fit on a line of its own
+   ("transhumanistycz-ny" at 320 px); below 320 px a long word may break. */
+@media (min-width: 320px) {
+    .issue-page {
+        overflow-wrap: normal;
+    }
+}
+
+@media (min-width: 900px) {
+    .issue-page {
+        --issue-bleed: 0px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .issue-page {
+        padding-inline: 0;
+    }
+}
+
+/* The head (issue-head.html): the cover with the big sign, then the
+   month, the title, the editorial's opening and the signature line. */
+.issue-head__cover {
+    position: relative;
+    overflow: hidden;
+    margin: 0 var(--issue-bleed, 0px) var(--space-4);
+    background: var(--surface-light);
+}
+
+.issue-head__image {
+    width: 100%;
+    aspect-ratio: 390 / 290;
+    object-fit: cover;
+    object-position: var(--p-card, 50%) var(--p-y, 50%);
+    /* The editor's zoom of the card focus (Decap's focal widget), around
+       the focus as the cards do (--o-*, crop-vars.html); the wrapper clips. */
+    transform: scale(var(--focal-zoom, 1));
+    transform-origin: var(--o-card, 50%) var(--p-y, 50%);
+}
+
+.issue-head__cover .issue-sign--big {
+    position: absolute;
+    left: var(--space-4);
+    bottom: 0;
+}
+
+.issue-head__cover--none {
+    margin-inline: 0;
+    background: none;
+}
+
+.issue-head__cover--none .issue-sign--big {
+    position: static;
+}
+
+.issue-sign--big {
+    font-size: 3.75rem;
+    padding: 0.18em 0.3em 0.1em;
+    gap: 0.15em;
+}
+
+.issue-sign--big small {
+    font-size: 0.5em;
+}
+
+/* 15vw: a long number ("2026/12", issue-sign-mark.html) stays inside a
+   narrow screen. Known limitation: on an issue without a cover at 216 px
+   such a sign is about 200 px wide in a 184 px column, so the page
+   scrolls about 16 px sideways (numbers are whole numbers, so rare). */
+.issue-sign--big.issue-sign--long {
+    font-size: 3.75rem;
+    font-size: min(3.75rem, 15vw);
+}
+
+/* Outlined or dashed on a picture: on the page's background. */
+.issue-sign--big:not(.issue-sign--current) {
+    background: var(--bg);
+}
+
+.issue-head__month {
+    margin-bottom: var(--space-2);
+    color: var(--gray);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.issue-head__title {
+    margin: 0 0 var(--space-3);
+    color: var(--text);
+    font-size: var(--text-3xl);
+    font-size: clamp(1.5rem, 10vw, var(--text-3xl));
+    line-height: 1.05;
+    letter-spacing: 0;
+}
+
+.issue-head__title a {
+    color: inherit;
+}
+
+.issue-head__intro {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    overflow: hidden;
+    margin: 0 0 var(--space-3);
+    line-height: 1.5;
+}
+
+.issue-head__sig {
+    margin: 0;
+    color: var(--gray);
+    font-size: var(--text-sm);
+}
+
+.issue-head__sig b {
+    color: var(--text);
+}
+
+.issue-head__sig a {
+    color: var(--accent-text);
+    font-weight: 700;
+}
+
+@media (min-width: 640px) {
+    .issue-head__image {
+        aspect-ratio: 2.6 / 1;
+        object-position: var(--p-wide, 50%) var(--p-y, 50%);
+        transform-origin: var(--o-wide, 50%) var(--p-y, 50%);
+    }
+}
+
+/* Desktop: the whole panorama; the month and title on the left, the
+   opening and the signature line on the right. */
+@media (min-width: 900px) {
+    .issue-head__cover {
+        margin-bottom: var(--space-6);
+    }
+
+    /* A panorama at its own ratio (issue-head.html); any other cover
+       stays 2.6:1, placed by the focus (the rule for 640 px). */
+    .issue-head__image--whole {
+        aspect-ratio: var(--cover-ratio);
+        object-position: 50% 50%;
+        transform: none;
+    }
+
+    .issue-head__cover .issue-sign--big {
+        left: var(--space-8);
+    }
+
+    .issue-sign--big,
+    .issue-sign--big.issue-sign--long {
+        font-size: 5rem;
+    }
+
+    /* The title's column is never narrower than its longest word
+       ("współczesności" at 900-1023 px). */
+    .issue-head__text {
+        display: grid;
+        grid-template-columns: minmax(min-content, 2fr) minmax(0, 3fr);
+        gap: var(--space-2) var(--space-16);
+        align-items: start;
+    }
+
+    .issue-head__month,
+    .issue-head__title {
+        grid-column: 1;
+    }
+
+    .issue-head__intro,
+    .issue-head__sig {
+        grid-column: 2;
+    }
+
+    .issue-head__intro {
+        grid-row: 1 / 3;
+        -webkit-line-clamp: 6;
+    }
+
+    .issue-head__title {
+        font-size: var(--text-4xl);
+    }
+}
+
+/* The texts as tiles (issue-tile.html): even, one column below 640 px,
+   two from 640 px, three from 900 px; title > authors > description
+   (4 lines). */
+.issue-list-heading {
+    margin: var(--space-8) 0 var(--space-5);
+    padding-top: var(--space-2);
+    border-top: 3px solid var(--accent);
+    color: var(--text);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.issue-tiles {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.issue-tile {
+    margin: 0 0 var(--space-8);
+}
+
+.issue-tile__link {
+    display: block;
+    color: inherit;
+}
+
+.issue-tile__link:hover {
+    text-decoration: none;
+}
+
+.issue-tile__link:hover .issue-tile__title {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 4px;
+}
+
+.issue-tile__picture {
+    overflow: hidden;
+    margin: 0 var(--issue-bleed, 0px) var(--space-3);
+    background: var(--surface-light);
+}
+
+.issue-tile__image {
+    width: 100%;
+    aspect-ratio: 390 / 200;
+    object-fit: cover;
+    object-position: var(--p-tile, 50%) var(--p-y, 50%);
+    transform: scale(var(--focal-zoom, 1));
+    transform-origin: var(--o-tile, 50%) var(--p-y, 50%);
+}
+
+/* 18 px at 320 px up to 20 px from 390 px. */
+.issue-tile__title {
+    margin: 0 0 var(--space-2);
+    color: var(--text);
+    font-size: var(--text-xl);
+    font-size: clamp(var(--text-lg), 0.554rem + 2.857vw, var(--text-xl));
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: 0;
+}
+
+.issue-tile__authors {
+    margin: 0 0 var(--space-3);
+    color: var(--text);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.issue-tile__description {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    overflow: hidden;
+    margin: 0;
+    color: var(--gray-dark);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+}
+
+/* In a list of texts from several issues (list-tiles.html): the issue's
+   in-line sign and the issue's title, grey small capitals, over the
+   title; the title wraps under the sign when the line is too short. */
+.issue-tile__kicker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-2);
+    margin: 0 0 var(--space-2);
+    color: var(--gray);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    line-height: 1.3;
+    text-transform: uppercase;
+}
+
+.issue-tile__kicker .issue-sign {
+    flex: none;
+}
+
+/* Two columns from 640 px: the pictures stay inside their column (no
+   bleed) and take the card's crop. */
+@media (min-width: 640px) {
+    .issue-tiles {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2.5rem var(--space-8);
+    }
+
+    .issue-tile {
+        margin: 0;
+    }
+
+    .issue-tile__picture {
+        margin-inline: 0;
+    }
+
+    .issue-tile__image {
+        aspect-ratio: 390 / 290;
+        object-position: var(--p-card, 50%) var(--p-y, 50%);
+        transform-origin: var(--o-card, 50%) var(--p-y, 50%);
+    }
+}
+
+@media (min-width: 900px) {
+    .issue-tiles {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* The issue's end (issue-end.html). */
+.issue-end {
+    margin: var(--space-2) 0 0;
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--gray-light);
+    color: var(--gray);
+    font-size: var(--text-sm);
+}
+
+.issue-end b {
+    color: var(--text);
+}
+
+.issue-end a {
+    color: var(--accent-text);
+    font-weight: 700;
+}
+
+@media (min-width: 900px) {
+    .issue-end {
+        margin-top: var(--space-6);
+    }
+}
+
+/* ============================================================
+   HOME: THE ISSUES ONE AFTER ANOTHER (index.html)
+   ============================================================ */
+/* Kept out of the card rules: the home page shows issues, not cards. */
+
+/* The page's one h1 (the magazine's name): for screen readers and
+   outlines only, the logo shows the name. */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* The column as on the issue page (.issue-page): text 1rem from the
+   screen's edge on a phone, the cover to the edge below 900 px and the
+   tiles' pictures below 640 px, and no word
+   broken from 320 px. */
+.issue-feed {
+    --issue-bleed: calc(-1 * var(--space-4));
+    padding-inline: var(--space-2);
+}
+
+@media (min-width: 320px) {
+    .issue-feed {
+        overflow-wrap: normal;
+    }
+}
+
+/* Between two issues a 6 px accent rule; the next issue's cover starts
+   under it. */
+.issue-feed__issue + .issue-feed__issue {
+    margin-top: var(--space-12);
+    padding-top: var(--space-6);
+    border-top: 6px solid var(--accent);
+}
+
+.issue-feed__call h2 {
+    margin: 0 0 var(--space-3);
+    color: var(--text);
+    font-size: var(--text-2xl);
+    line-height: 1.1;
+}
+
+.issue-feed__call p {
+    margin: 0 0 var(--space-3);
+    line-height: 1.5;
+}
+
+.issue-feed__call p:last-child {
+    margin-bottom: 0;
+}
+
+.issue-feed__call a,
+.issue-feed__more a {
+    color: var(--accent-text);
+    font-weight: 700;
+}
+
+.issue-feed__more {
+    margin: 2.5rem 0 0;
+    font-size: var(--text-lg);
+}
+
+@media (min-width: 900px) {
+    .issue-feed {
+        --issue-bleed: 0px;
+    }
+
+    .issue-feed__issue + .issue-feed__issue {
+        margin-top: var(--space-16);
+        padding-top: var(--space-8);
+    }
+}
+
+@media (min-width: 1024px) {
+    .issue-feed {
+        padding-inline: 0;
+    }
+}
+
+/* ============================================================
+   THE NEXT ISSUE (next-issue.html): one family for the next issue,
+   the call for texts and the subscribe link - an accent frame, a
+   kicker in small capitals (the dashed sign at the axis's 20 px in the
+   full form), the text, the two links
+   ============================================================ */
+
+.next-issue {
+    margin-top: var(--space-8);
+    padding: var(--space-4);
+    border: 3px solid var(--accent);
+    color: var(--text);
+}
+
+.next-issue--full {
+    padding: var(--space-5) var(--space-4) var(--space-6);
+}
+
+.next-issue__kicker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray);
+    line-height: 1.3;
+}
+
+.next-issue__kicker .issue-sign {
+    letter-spacing: -0.02em;
+    text-transform: none;
+}
+
+.next-issue .next-issue__title {
+    margin: 0 0 var(--space-3);
+    color: var(--text);
+    font-size: var(--text-2xl);
+    line-height: 1.1;
+    letter-spacing: 0;
+    text-wrap: balance;
+}
+
+.next-issue p {
+    margin: 0 0 var(--space-3);
+    line-height: 1.5;
+}
+
+.next-issue p.next-issue__links {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-2);
+    margin: 0;
+    font-weight: 700;
+}
+
+.next-issue__links a {
+    color: var(--accent-text);
+    font-weight: 700;
+}
+
+/* No word broken from 320 px (as in the columns around it); below, a
+   word may break rather than leave the frame. */
+@media (max-width: 319.98px) {
+    .next-issue,
+    .next-issue p,
+    .next-issue .next-issue__title {
+        overflow-wrap: anywhere;
+    }
+
+    .next-issue__kicker {
+        letter-spacing: 0.06em;
+    }
+}
+
+@media (min-width: 320px) {
+    .next-issue {
+        overflow-wrap: normal;
+    }
+}
+
+@media (min-width: 640px) {
+    .next-issue--full p.next-issue__links {
+        grid-auto-flow: column;
+        justify-content: start;
+        gap: var(--space-8);
+    }
+}
+
+@media (min-width: 900px) {
+    .next-issue--full {
+        padding: var(--space-6) var(--space-8);
+    }
+
+    .next-issue--full .next-issue__title {
+        font-size: var(--text-3xl);
+    }
+
+    .issue-feed__call .next-issue {
+        margin-top: var(--space-12);
+    }
+}
+
+/* The compact form, where the page's own content comes first (the end of
+   an issue page or an article, the head of /wydania/): a 2 px frame, the
+   head in words on its own line, then the line and the links, which
+   share one line where they fit (from about 1100 px). The links wrap as
+   flex items: a link too wide for the line goes to a line of its own. */
+.next-issue--compact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-5);
+    padding: var(--space-2) var(--space-3);
+    border-width: 2px;
+    font-size: var(--text-sm);
+    line-height: 1.4;
+}
+
+.next-issue--compact .next-issue__kicker {
+    flex-basis: 100%;
+    margin: 0;
+}
+
+.next-issue--compact p.next-issue__line {
+    margin: 0;
+}
+
+.next-issue--compact .next-issue__line b {
+    color: var(--text);
+    font-size: var(--text-base);
+}
+
+.next-issue--compact p.next-issue__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+}
+
+@media (min-width: 900px) {
+    .next-issue--compact {
+        padding: var(--space-3) var(--space-5);
+    }
+}
+
+/* The issue in preparation on an issue page (wydania/single.html): the
+   full form waits hidden under the axis; at "#nr-<N>" only the axis and
+   the full form show. On the axis the call's dashed sign alone reads as
+   "here" - its dash and digit (and the full form's sign) in the accent
+   text colour - while every other sign is outlined, without the current
+   issue's fill or the page's own ring. Only :target, descendant, class
+   and :not() selectors. The axis is in the page's first screen, so a
+   scroll margin of a screen's height keeps the jump at the page's top:
+   the sticky header covers neither the axis nor half of the strip. */
+.issue-target {
+    scroll-margin-top: 100vh;
+}
+
+.issue-target__next {
+    display: none;
+}
+
+.issue-target:target .issue-target__next {
+    display: block;
+}
+
+.issue-target:target > :not(.issue-axis):not(.issue-target__next) {
+    display: none;
+}
+
+.issue-target__next .next-issue {
+    margin: 0 0 var(--space-6);
+}
+
+.issue-target:target .issue-axis__item--call .issue-sign--upcoming,
+.issue-target__next .next-issue__kicker .issue-sign--upcoming {
+    border-color: var(--accent-text);
+    color: var(--accent-text);
+}
+
+.issue-target:target .issue-axis .issue-sign--current {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--accent-text);
+}
+
+.issue-target:target .issue-axis__item--here .issue-sign {
+    box-shadow: none;
+}
+
+@media (min-width: 900px) {
+    .issue-target:target > .issue-axis {
+        margin-bottom: var(--space-6);
+    }
+}
+
+/* ============================================================
+   ARTICLE END: THE ISSUE'S TEXTS (article-issue.html)
+   ============================================================ */
+
+/* After the article (its licence). Each text
+   a compact row: the thumbnail in the card crop, the title, the authors;
+   one column below 900 px, two from 900 px. */
+
+.article-issue__intro {
+    margin: 0 0 var(--space-5);
+    color: var(--gray);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+}
+
+.article-issue__intro a,
+.article-issue__whole a {
+    color: var(--accent-text);
+    font-weight: 700;
+}
+
+.article-issue__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.article-issue__item {
+    border-top: 1px solid var(--gray-light);
+}
+
+.article-issue__item:first-child,
+.article-issue__item--current + .article-issue__item {
+    border-top: 0;
+}
+
+.article-issue__row {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: var(--space-3);
+    align-items: center;
+    min-height: 88px;
+    padding: var(--space-3) 0;
+    color: inherit;
+}
+
+a.article-issue__row:hover {
+    text-decoration: none;
+}
+
+a.article-issue__row:hover .article-issue__title {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+}
+
+/* The frame clips the zoom; the ratio is on the picture, as on the other
+   cards. A text with no picture keeps an empty frame of the same size. */
+.article-issue__picture {
+    overflow: hidden;
+    background: var(--surface-light);
+}
+
+.article-issue__picture:empty,
+.article-issue__image {
+    aspect-ratio: 390 / 290;
+}
+
+.article-issue__image {
+    width: 100%;
+    object-fit: cover;
+    object-position: var(--p-card, 50%) var(--p-y, 50%);
+    transform: scale(var(--focal-zoom, 1));
+    transform-origin: var(--o-card, 50%) var(--p-y, 50%);
+}
+
+.article-issue__title {
+    margin: 0;
+    color: var(--text);
+    font-size: var(--text-base);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0;
+}
+
+.article-issue__authors {
+    margin: var(--space-1) 0 0;
+    color: var(--text);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+/* "czytasz" and "następny"; on the text being read in ink, as the
+   orange on the highlight is below 4.5:1 in the light theme. */
+.article-issue__mark {
+    margin-left: var(--space-1);
+    color: var(--accent-text);
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* The text being read: in one column the highlight runs into the page's
+   8 px margin, so its thumbnail stays in line with the others. */
+.article-issue__item--current {
+    margin-inline: calc(-1 * var(--space-2));
+    padding-inline: calc(var(--space-2) - 4px) var(--space-2);
+    border-left: 4px solid var(--accent);
+    background: var(--surface-light);
+}
+
+.article-issue__item--current .article-issue__title,
+.article-issue__item--current .article-issue__authors,
+.article-issue__item--current .article-issue__mark {
+    color: var(--on-surface-light);
+}
+
+.article-issue__whole {
+    margin: var(--space-4) 0 0;
+    font-size: var(--text-base);
+}
+
+@media (max-width: 299.98px) {
+    .article-issue__row {
+        grid-template-columns: 72px minmax(0, 1fr);
+    }
+}
+
+/* No word broken from 320 px (see .issue-page). */
+@media (min-width: 320px) {
+    .article-issue {
+        overflow-wrap: normal;
+    }
+}
+
+/* Two columns from 900 px: a grid running down the first column, then
+   the second (--rows, the rows per column, is set by the template). */
+@media (min-width: 900px) {
+    .article-issue__list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(var(--rows, 1), auto);
+        grid-auto-flow: column;
+        column-gap: var(--space-12);
+    }
+
+    .article-issue__row {
+        grid-template-columns: 128px minmax(0, 1fr);
+    }
+
+    .article-issue__item--column {
+        border-top: 0;
+    }
+
+    /* In two columns the highlight stays inside its column (the rules'
+       width): the row's content moves in instead. */
+    .article-issue__item--current {
+        margin-inline: 0;
+        padding-inline: var(--space-2);
+    }
+}
+
+/* ============================================================
+   ISSUES (wydania/list.html): the head, the next issue in
+   preparation as one row, every issue under its year
+   ============================================================ */
+
+/* The column as on the issue page (.issue-page): text 1rem from the
+   screen's edge on a phone, the covers to the edge below 900 px, and no
+   word broken from 320 px; at most 1000 px wide, centred in the page. */
+.issue-archive {
+    --issue-bleed: calc(-1 * var(--space-4));
+    max-width: 1000px;
+    margin-inline: auto;
+    padding-inline: var(--space-2);
+}
+
+@media (min-width: 320px) {
+    .issue-archive {
+        overflow-wrap: normal;
+    }
+}
+
+@media (min-width: 900px) {
+    .issue-archive {
+        --issue-bleed: 0px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .issue-archive {
+        padding-inline: 0;
+    }
+}
+
+.issue-archive__title {
+    margin: 0 0 var(--space-2);
+    color: var(--text);
+    font-size: var(--text-3xl);
+    font-size: clamp(1.5rem, 10vw, var(--text-3xl));
+    line-height: 1.05;
+    letter-spacing: 0;
+}
+
+.issue-archive__sub {
+    margin: 0;
+    color: var(--gray);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+}
+
+/* The next issue (next-issue.html, compact) as the first row, under a
+   hairline as the row before it had. */
+.issue-archive__next {
+    margin-top: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--gray-light);
+}
+
+.issue-archive__next .next-issue {
+    margin-top: 0;
+}
+
+/* A year: the accent rule, the year and how many issues it has. */
+.issue-archive__year-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--space-3);
+    margin-top: var(--space-4);
+    padding-top: var(--space-2);
+    border-top: 3px solid var(--accent);
+}
+
+.issue-archive__year-title {
+    color: var(--text);
+    font-size: var(--text-2xl);
+    letter-spacing: -0.02em;
+}
+
+.issue-archive__year-count {
+    margin: 0;
+    color: var(--gray);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.issue-archive__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* An issue: a rule between issues, none under the year's rule. */
+.issue-archive__issue {
+    padding: var(--space-6) 0;
+    border-top: 1px solid var(--gray-light);
+}
+
+.issue-archive__issue:first-child {
+    border-top: 0;
+}
+
+/* The whole cover at its own ratio (set on the frame by the template,
+   so the space is kept before a lazy picture loads). */
+.issue-archive__cover {
+    margin: 0 var(--issue-bleed, 0px) var(--space-3);
+    background: var(--surface-light);
+}
+
+.issue-archive__image {
+    width: 100%;
+    height: auto;
+}
+
+/* A cover narrower than 2.6:1, cut to 2.6:1 at the card focus
+   (--p-wide, --p-y from crop-vars.html), without the focal zoom. */
+.issue-archive__cover--cut {
+    overflow: hidden;
+}
+
+.issue-archive__cover--cut .issue-archive__image {
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--p-wide, 50%) var(--p-y, 50%);
+}
+
+.issue-archive__kicker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-3);
+    margin: 0 0 var(--space-2);
+    color: var(--gray);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.issue-archive__issue-title {
+    margin: 0 0 var(--space-2);
+    color: var(--text);
+    font-size: var(--text-2xl);
+    line-height: 1.1;
+    letter-spacing: 0;
+}
+
+.issue-archive__issue-title a {
+    color: inherit;
+}
+
+.issue-archive__lead {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    margin: 0 0 var(--space-2);
+    color: var(--gray-dark);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+}
+
+.issue-archive__count {
+    margin: var(--space-2) 0 0;
+    color: var(--gray);
+    font-size: var(--text-sm);
+}
+
+.issue-archive__count a {
+    color: var(--accent-text);
+    font-weight: 700;
+}
+
+@media (min-width: 900px) {
+    /* Under the cover: the sign, month and title on the left, the
+       opening and the count on the right; the title's column is never
+       narrower than its longest word (as in .issue-head__text). */
+    .issue-archive__text {
+        display: grid;
+        grid-template-columns: minmax(min-content, 2fr) minmax(0, 3fr);
+        gap: var(--space-2) var(--space-16);
+        align-items: start;
+    }
+
+    .issue-archive__issue-title {
+        font-size: var(--text-3xl);
+    }
+
+    .issue-archive__lead {
+        max-width: 60ch;
+        font-size: var(--text-base);
+    }
 }
 
 /* ============================================================
@@ -1808,6 +3679,8 @@ main,
 /* ============================================================
    ABOUT PAGE / TEAM CARDS
    ============================================================ */
+/* Known limitation: at 216 px /pages/about/ scrolls 74 px sideways with
+   the test content's team cards (the production content does not). */
 .team-section {
     margin-bottom: var(--space-12);
 }
@@ -1865,23 +3738,94 @@ main,
 /* ============================================================
    AUTHOR PROFILE
    ============================================================ */
-.author-header {
-    margin-bottom: var(--space-12);
-    padding-bottom: var(--space-6);
-    border-bottom: 1px solid var(--gray-light);
-}
-
 .author-photo {
     width: 10rem;
     height: 10rem;
     margin-bottom: var(--space-4);
 }
 
-.author-bio {
-    font-size: var(--text-lg);
+/* ============================================================
+   LISTS OF TEXTS (list-page.html: /artykuly/, a tag's page;
+   autorzy/single.html): the head, the issue page's tiles with
+   their issue's sign, the end line
+   ============================================================ */
+
+/* The column as on the issue page (.issue-page): text 1rem from the
+   screen's edge on a phone, the tiles' pictures to the edge below
+   640 px, and no word broken from 320 px. */
+.list-page {
+    --issue-bleed: calc(-1 * var(--space-4));
+    padding-inline: var(--space-2);
+}
+
+@media (min-width: 320px) {
+    .list-page {
+        overflow-wrap: normal;
+    }
+}
+
+@media (min-width: 900px) {
+    .list-page {
+        --issue-bleed: 0px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .list-page {
+        padding-inline: 0;
+    }
+}
+
+.list-head {
+    margin-bottom: var(--space-5);
+}
+
+.list-head__kicker {
+    margin: 0 0 var(--space-2);
+    color: var(--accent-text);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+/* 9vw, not the issue head's 10vw: the longest one-word tag,
+   "międzynarodowa", is 307 px wide at 32 px and must fit the 288 px column
+   at 320 px (276 px at 28.8 px); 32 px from 356 px as before. */
+.list-head__title {
+    margin: 0 0 var(--space-2);
+    color: var(--text);
+    font-size: var(--text-3xl);
+    font-size: clamp(1.5rem, 9vw, var(--text-3xl));
+    line-height: 1.05;
+    letter-spacing: 0;
+}
+
+.list-head__bio {
+    max-width: 60ch;
+    margin: 0 0 var(--space-3);
+    line-height: 1.5;
+}
+
+.list-head__count {
+    margin: 0;
     color: var(--gray);
-    line-height: 1.7;
-    max-width: 65ch;
+    font-size: var(--text-sm);
+}
+
+/* An author's "Artykuły" and "Grafika" (.issue-list-heading) with their
+   counts beside them. */
+.list-heading-count {
+    margin-left: var(--space-2);
+    color: var(--gray);
+    font-size: var(--text-sm);
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.list-page .issue-end {
     margin-top: var(--space-6);
 }
 
