@@ -1,9 +1,11 @@
 ---
 issue: "3"
 deadline: 2027-01-10
+length: do 2000–2500 słów
+forms: felieton, esej, reportaż, komentarz, recenzja
 author:
   - piotr-domański
-title: Żadnej pracy się nie boję – nabór tekstów do nr 1/2027
+title: Żadnej pracy się nie boję – nabór tekstów do nr 3
 date: 2026-12-15T11:03:00
 draft: false
 image: images/uploads/cfp3.png
@@ -11,7 +13,7 @@ image_focus_banner: 50% 50%
 image_focus_card: 0% 50%
 description: Czy stoimy u progu świata „po pracy”? Czy jesteśmy w stanie wrócić
   do pracy jako sposobu uwolnienia ludzkiego potencjału i tworzenia lepszej
-  przyszłości? Zapraszmy do dyskusji!
+  przyszłości? Zapraszamy do dyskusji!
 noindex: false
 ---
 Biura przenoszą się do domów, a w fabrykach gasną światła, bo nie ma już komu świecić.
@@ -27,18 +29,6 @@ Byung-Chul Han idzie jeszcze dalej i pisze o społeczeństwie osiągnięć, w kt
 Po automatyzacji pracy przemysłowej – procesie, na końcu którego majaczą „ciemne fabryki”, czyli niemal w pełni autonomiczne struktury, w których nieliczna załoga ogranicza się do konserwacji i nadzoru – przychodzi nam się mierzyć z automatyzacją pracy kreatywnej, w której systemy oparte na tzw. sztucznej inteligencji wymiatają z rynku pracy klasę średnią.
 
 Czy stoimy u progu świata „po pracy”? Czy jesteśmy w stanie wrócić do pracy jako sposobu uwolnienia ludzkiego potencjału i tworzenia lepszej przyszłości? Zapraszamy do dyskusji!
-
-**Zbieramy teksty do numeru 1/2027 magazynu „Flary”: Żadnej pracy się nie boję!**
-
-Teksty o objętości do 2000-2500 słów przyjmujemy na **redakcja@magazynflary.pl** do **10 stycznia 2027**.
-
-Przyjmujemy:
-
-- felietony
-- eseje
-- reportaże
-- komentarze
-- recenzje
 
 **Co warto wiedzieć, zanim zaczniesz pisać?**
 

@@ -1,5 +1,6 @@
 ---
 edition: 2026-2
+issue_order: 2
 author: [piotr-zukowski, zofia-wierzbolowicz]
 title: Dwadzieścia jeden postulatów i jeden formularz kontaktowy
 date: 2026-03-02
