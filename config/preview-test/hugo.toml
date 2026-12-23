@@ -1,9 +1,12 @@
-# Hugo environment "preview-test" (hugo --environment preview-test): branch
-# previews on the preview server (/galaz/prod/<branch>/), on the test
-# articles. Merged over the root hugo.toml; production never reads it.
+# PREVIEW ONLY - NEVER MERGE THIS BRANCH: here "preview-test" builds on the
+# real articles (content/, assets/), so the preview server shows them.
 #
-# - Only the test content, as in config/test/: content-test/ replaces
-#   content/, assets-test/ is added on top of assets/.
+# Hugo environment "preview-test" (hugo --environment preview-test): branch
+# previews on the preview server (/galaz/prod/<branch>/). Merged over the root
+# hugo.toml; production never reads it.
+#
+# - The real content: no [[module.mounts]] here or in the root hugo.toml, so
+#   Hugo's default mounts (content/, assets/, ...) apply, as in production.
 # - No newsletter form: the production listmonk URL from hugo.toml is
 #   blanked here (an empty url shows the "coming soon" note).
 # - No Decap CMS: a branch preview runs the branch's own code, so it must not
@@ -13,21 +16,6 @@
 # - noindex, robots.txt "Disallow: /" and no counter.dev come from the
 #   templates (hugo.IsProduction in layouts/_default/baseof.html and
 #   layouts/robots.txt).
-
-[[module.mounts]]
-source = "content-test"
-target = "content"
-# Uses the cite/bibliography shortcodes, which exist only in magazynflary/test
-# (not ported to prod yet): drop this line when they are (also in config/test/).
-files = ["! artykuly/cwierc-gigabajta-solidarnosci.md"]
-
-[[module.mounts]]
-source = "assets"
-target = "assets"
-
-[[module.mounts]]
-source = "assets-test"
-target = "assets"
 
 [params.newsletter]
 url = ""
