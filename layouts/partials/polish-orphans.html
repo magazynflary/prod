@@ -1,2 +1,3 @@
-{{- /* No line-end orphan single-letter prepositions. */ -}}
-{{- replaceRE `(\s)([aAiIoOuUwWzZ]) (\S)` "$1$2&#x202F;&#x202F;$3" . | safeHTML -}}
+{{- /* No line-end orphan single-letter prepositions: one narrow no-break space (U+202F) after a single-letter word.
+  Known limitations: a second single-letter word in a row ("i w") and one at the start of a paragraph stay unjoined; day-month dates in the text keep a plain space and can split. */ -}}
+{{- replaceRE `(\s)([aAiIoOuUwWzZ]) (\S)` "$1$2&#x202F;$3" . | safeHTML -}}

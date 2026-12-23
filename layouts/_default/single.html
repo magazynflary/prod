@@ -18,7 +18,18 @@
 
         <div class="article-headline">
             <time class="article-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+            {{- /* The title's longest word in characters: from 13 the title's
+                   size is capped so that word fits the column (style.css,
+                   .article-title--long-word). */}}
+            {{- $titleWord := 0 }}
+            {{- range split (replaceRE `\s+` " " (strings.TrimSpace .Title)) " " }}
+                {{- if gt (strings.RuneCount .) $titleWord }}{{ $titleWord = strings.RuneCount . }}{{ end }}
+            {{- end }}
+            {{- if ge $titleWord 13 }}
+            <h1 class="article-title article-title--long-word" style="--title-word: {{ $titleWord }}">{{ .Title }}</h1>
+            {{- else }}
             <h1 class="article-title">{{ .Title }}</h1>
+            {{- end }}
             {{ with $authors }}
             <p class="article-author">{{ partial "author-names.html" (dict "authors" . "linkClass" "article-author-link") }}</p>
             {{ end }}
@@ -45,7 +56,13 @@
     <footer class="article-license">
         Ten utwór jest dostępny na licencji <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.pl" rel="license">Creative Commons Uznanie autorstwa-Użycie niekomercyjne-Bez utworów zależnych 4.0 Międzynarodowe (CC BY-NC-ND 4.0)</a>.
     </footer>
-    {{ partial "subscribe-cta.html" . }}
     {{ end }}
 </article>
+{{- /* After an article, one block: "W tym numerze", which ends with the
+  compact "Następny numer" block, or, for an article in no issue, that
+  block alone (next-issue.html). */}}
+{{- if eq .Section "artykuly" }}
+{{- $issue := partial "article-issue.html" . }}
+{{- if trim (string $issue) " \n\t" }}{{ $issue }}{{ else }}{{ partial "next-issue.html" (dict "form" "compact") }}{{ end }}
+{{- end }}
 {{ end }}

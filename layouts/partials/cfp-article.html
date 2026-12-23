@@ -1,21 +1,58 @@
-{{- /* In: a call-for-texts page. Out: the call in full (its own page, and
-       the open call on /cfp/). */ -}}
-{{- $authors := partial "article-authors.html" . -}}
-<article class="article">
-    <header class="article-header">
-        <div class="article-headline">
-            <time class="article-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-            <h1 class="article-title">{{ .Title }}</h1>
-            {{ with $authors }}
-            <p class="article-author">{{ partial "author-names.html" (dict "authors" . "linkClass" "article-author-link") }}</p>
-            {{ end }}
-            {{ partial "cfp-details.html" . }}
-        </div>
-    </header>
+{{- /*
+  In: a call-for-texts page. Out: the call in full (its own page, and the
+  open call on /cfp/) as a notice, not an essay: a kicker with the issue and
+  the planned release, the title as typed, the illustration, the facts box,
+  the body as plain prose, then - while the call is open - the call to
+  action (send by mail, subscribe), once closed the date it closed and the
+  card of the issue made from it (cfp-issue-card.html); last the link to
+  the earlier calls - left out on /cfp/, where they follow directly (dict
+  "page" the call, "more" false). No date, byline or drop cap. The facts
+  box: cfp-facts.html.
+*/ -}}
+{{- $page := . -}}
+{{- $more := true -}}
+{{- if reflect.IsMap . -}}{{- $page = .page -}}{{- $more = .more -}}{{- end -}}
+{{- $open := false -}}
+{{- with partial "cfp-expiry.html" $page -}}{{- $open = .After now -}}{{- end -}}
+{{- $deadline := "" -}}
+{{- with $page.Params.deadline -}}{{- $deadline = time.AsTime . -}}{{- end -}}
+{{- $email := "" -}}
+{{- if $open -}}{{- $email = site.Params.editorialEmail -}}{{- end -}}
+{{- $subscribe := "index.xml" | absURL -}}
+{{- with site.GetPage "/pages/subskrybuj" -}}{{- $subscribe = .RelPermalink -}}{{- end -}}
+<article class="cfp">
+    <p class="cfp-kicker">Nabór tekstów
+        {{- with $page.Params.issue }} · do numeru {{ . }}{{ end }}
+        {{- with $page.Params.planned_release }} · planowane wydanie: {{ . }}{{ end }}</p>
+    <h1 class="cfp-title">{{ $page.Title }}</h1>
 
-    {{ partial "article-image.html" . }}
+    {{ partial "article-image.html" $page }}
 
-    <div class="article-content" data-depth="{{ if ge .WordCount 1000 }}25,50,75,100{{ else }}100{{ end }}">
-        {{ partial "polish-orphans.html" .Content }}
+    {{ partial "cfp-facts.html" $page }}
+
+    <div class="cfp-body" data-depth="{{ if ge $page.WordCount 1000 }}25,50,75,100{{ else }}100{{ end }}">
+        {{ partial "polish-orphans.html" $page.Content }}
     </div>
+
+    {{- if $open }}
+    <section class="cfp-cta" aria-label="Wyślij tekst">
+        <p class="cfp-kicker">Masz tekst albo pomysł?</p>
+        {{- with $email }}
+        <p><a class="cfp-send" href="mailto:{{ . }}">Wyślij tekst do {{ $deadline.Day }}&nbsp;{{ $deadline | time.Format "January" }} →</a></p>
+        {{- end }}
+        <p class="cfp-links"><a href="{{ $subscribe }}">Subskrybuj, damy znać o numerze →</a></p>
+    </section>
+    {{- else }}
+    <section class="cfp-closed" aria-label="Nabór zakończony">
+        <p class="cfp-kicker">Nabór zakończony
+            {{- with $deadline }} <time datetime="{{ .Format "2006-01-02" }}">{{ .Day }}&nbsp;{{ . | time.Format "January 2006" }}</time>{{ end }}</p>
+        {{- with partial "cfp-issue-card.html" $page }}
+        <p class="cfp-closed__became">Z tego naboru {{ if partial "cfp-issue-page.html" $page }}powstał{{ else }}powstanie{{ end }}:</p>
+        {{ . }}
+        {{- end }}
+    </section>
+    {{- end }}
+    {{- if $more }}
+    <p class="cfp-more"><a href="{{ with site.GetPage "/cfp" }}{{ .RelPermalink }}{{ end }}#past-calls">Poprzednie nabory →</a></p>
+    {{- end }}
 </article>

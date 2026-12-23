@@ -1,0 +1,14 @@
+{{- /*
+  In: a call-for-texts page. Out: its topic, the title without the words
+  that say it is a call: "Przyszłość już tu jest – nabór tekstów do nr
+  2/2026" gives "Przyszłość już tu jest" (the part before a dash followed
+  by "nabór"), "Nabór tekstów: „Zagrożenia współczesności”" gives
+  "Zagrożenia współczesności" (a leading "Nabór tekstów:" and the quotes
+  around the rest go). A title with neither stays as typed. A space may
+  be a no-break space, as editors' titles have before the dash.
+*/ -}}
+{{- $topic := trim .Title " " -}}
+{{- $topic = replaceRE `(?i)^nabór tekstów[\s\x{00A0}]*[:–—-][\s\x{00A0}]*` "" $topic -}}
+{{- $topic = replaceRE `(?i)^(.+?)[\s\x{00A0}]+[–—-][\s\x{00A0}]+nabór\b.*$` "$1" $topic -}}
+{{- $topic = replaceRE `^[„“”"](.+)[”“"]$` "$1" $topic -}}
+{{- return ($topic | default .Title) -}}

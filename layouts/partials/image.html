@@ -18,9 +18,18 @@
   {{- if $img -}}
     {{- $small := $img.Resize "640x webp q80" -}}
     {{- $large := $img.Resize "1280x webp q80" -}}
+    {{- /* Known limitation: 640w is the smallest candidate for thumbnails too (article-issue.html, 72-128 px): about 345 KB per article page; kept (Dominik, 2026-12-22). */ -}}
+    {{- $srcset := printf "%s 640w, %s 1280w" $small.RelPermalink $large.RelPermalink -}}
+    {{- /* "full": a third candidate at the original's width (at most 2400 px),
+      for a picture drawn wider than the screen (a crop of a panorama). */ -}}
+    {{- if and .full (gt $img.Width 1280) -}}
+      {{- $fullWidth := cond (gt $img.Width 2400) 2400 $img.Width -}}
+      {{- $full := $img.Resize (printf "%dx webp q80" $fullWidth) -}}
+      {{- $srcset = printf "%s, %s %dw" $srcset $full.RelPermalink $fullWidth -}}
+    {{- end -}}
 <img
   src="{{ $large.RelPermalink }}"
-  srcset="{{ $small.RelPermalink }} 640w, {{ $large.RelPermalink }} 1280w"
+  srcset="{{ $srcset }}"
   sizes="{{ $sizes }}"
   alt="{{ $alt }}"
   {{- with $class }} class="{{ . }}"{{ end }}

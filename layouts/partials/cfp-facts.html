@@ -1,0 +1,33 @@
+{{- /*
+  In: a call-for-texts page. Out: its facts box, a <dl class="cfp-facts">:
+  Termin (deadline), Objętość (length), Formy (forms), Gdzie wysłać
+  (site.Params.editorialEmail, only while the call is open); each row only
+  when its value is set ("" counts as unset), nothing when no row is. Used
+  on the call's page (cfp-article.html) and before the body of the call's
+  RSS item (_default/rss.xml), whose readers get the facts too.
+*/ -}}
+{{- $page := . -}}
+{{- $open := false -}}
+{{- with partial "cfp-expiry.html" $page -}}{{- $open = .After now -}}{{- end -}}
+{{- $deadline := "" -}}
+{{- with $page.Params.deadline -}}{{- $deadline = time.AsTime . -}}{{- end -}}
+{{- $email := "" -}}
+{{- if $open -}}{{- $email = site.Params.editorialEmail -}}{{- end -}}
+{{- $length := $page.Params.length -}}
+{{- $forms := $page.Params.forms -}}
+{{- if or $deadline $length $forms $email }}
+<dl class="cfp-facts">
+    {{- with $deadline }}
+    <div><dt>Termin</dt><dd><strong><time datetime="{{ .Format "2006-01-02" }}">{{ .Day }}&nbsp;{{ . | time.Format "January 2006" }}</time></strong></dd></div>
+    {{- end }}
+    {{- with $length }}
+    <div><dt>Objętość</dt><dd>{{ . }}</dd></div>
+    {{- end }}
+    {{- with $forms }}
+    <div><dt>Formy</dt><dd>{{ . }}</dd></div>
+    {{- end }}
+    {{- with $email }}
+    <div><dt>Gdzie wysłać</dt><dd><a class="cfp-email" href="mailto:{{ . }}">{{ . }}</a></dd></div>
+    {{- end }}
+</dl>
+{{- end }}

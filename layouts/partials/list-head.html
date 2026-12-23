@@ -1,0 +1,21 @@
+{{- /*
+  In: dict "title", optional "kicker" ("Tag", an author's role), "bio",
+  "photo" (an image path) and "count" (list-count.html's line). Out: the
+  head of a list page in the issue head's type: the kicker in orange small
+  capitals, the h1, the bio (60 characters wide at most) and the count.
+*/ -}}
+<header class="list-head">
+    {{- with .photo }}
+    {{ partial "image.html" (dict "src" . "alt" $.title "class" "author-photo" "loadingPriority" "high") }}
+    {{- end }}
+    {{- with .kicker }}
+    <p class="list-head__kicker">{{ . }}</p>
+    {{- end }}
+    <h1 class="list-head__title">{{ .title }}</h1>
+    {{- with .bio }}
+    <p class="list-head__bio">{{ partial "polish-orphans.html" (htmlEscape .) }}</p>
+    {{- end }}
+    {{- with .count }}
+    <p class="list-head__count">{{ . }}</p>
+    {{- end }}
+</header>

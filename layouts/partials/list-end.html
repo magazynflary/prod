@@ -1,0 +1,7 @@
+{{- /*
+  In: list-count.html's line. Out: the line that closes a list page, like
+  the issue's end (issue-end.html): "Koniec listy. 36 tekstów z 3 numerów ·
+  Wszystkie numery →".
+*/ -}}
+<p class="issue-end"><b>Koniec listy.</b> {{ . }}
+    {{- with site.GetPage "/wydania" }} · <a href="{{ .RelPermalink }}">Wszystkie numery →</a>{{ end }}</p>

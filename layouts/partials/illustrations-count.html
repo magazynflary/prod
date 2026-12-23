@@ -1,0 +1,9 @@
+{{- /* In: a number of illustrations. Out: it with the Polish plural, "1 ilustracja", "3 ilustracje", "32 ilustracje", "15 ilustracji". */ -}}
+{{- $n := int . -}}
+{{- $word := "ilustracji" -}}
+{{- if eq $n 1 -}}
+  {{- $word = "ilustracja" -}}
+{{- else if and (ge (mod $n 10) 2) (le (mod $n 10) 4) (not (and (ge (mod $n 100) 12) (le (mod $n 100) 14))) -}}
+  {{- $word = "ilustracje" -}}
+{{- end -}}
+{{- return (printf "%d %s" $n $word) -}}

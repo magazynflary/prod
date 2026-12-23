@@ -1,0 +1,40 @@
+{{- /*
+  In: dict "pages" (articles) and, optional, "eager" (true: the first
+  picture of the list loads eagerly - the list starts on the first screen).
+  Out: the articles as the issue page's tiles (issue-tile.html), each with
+  its issue's sign and title over the title, newest first: by date, on one
+  date an issue's editorial (artykul_glowny) first, then by title.
+*/ -}}
+{{- $pages := .pages -}}
+{{- $days := slice -}}
+{{- range sort $pages "Date" "desc" -}}
+  {{- $day := .Date.Format "2006-01-02" -}}
+  {{- if not (in $days $day) -}}{{- $days = $days | append $day -}}{{- end -}}
+{{- end -}}
+{{- $ordered := slice -}}
+{{- range $days -}}
+  {{- $day := . -}}
+  {{- $editorials := slice -}}
+  {{- $rest := slice -}}
+  {{- range $pages -}}
+    {{- if eq (.Date.Format "2006-01-02") $day -}}
+      {{- $page := . -}}
+      {{- $isEditorial := false -}}
+      {{- with partial "issue-sign.html" $page -}}
+        {{- if eq (.page.Params.artykul_glowny | default "") $page.File.ContentBaseName -}}{{- $isEditorial = true -}}{{- end -}}
+      {{- end -}}
+      {{- if $isEditorial -}}{{- $editorials = $editorials | append $page -}}{{- else -}}{{- $rest = $rest | append $page -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $ordered = $ordered | append $editorials -}}
+  {{- with $rest -}}{{- $ordered = $ordered | append (sort . "Title") -}}{{- end -}}
+{{- end }}
+{{- $eager := .eager }}
+<ul class="issue-tiles">
+    {{- range $ordered }}
+    {{- /* The first picture is eager, also when the first tiles have none. */}}
+    {{- $loadingPriority := "" }}
+    {{- if and $eager .Params.image }}{{ $loadingPriority = "high" }}{{ $eager = false }}{{ end }}
+    {{- partial "issue-tile.html" (dict "page" . "kicker" true "loadingPriority" $loadingPriority) }}
+    {{- end }}
+</ul>

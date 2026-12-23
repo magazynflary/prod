@@ -1,0 +1,4 @@
+{{ define "main" }}
+{{- /* /artykuly/: every text, newest first, each with its issue's sign; not in the menu. */ -}}
+{{ partial "list-page.html" (dict "title" (index site.Params.sectionTitles .Section | default .Title) "pages" .Pages) }}
+{{ end }}

@@ -1,0 +1,85 @@
+{{- /*
+  In: dict "page" (an issue page, content/wydania/), optional
+  "headingLevel" (1, default: the issue's own page; 2: the title links to
+  the issue page, for a list of issues) and "loadingPriority" ("high" for
+  a cover on the first screen; else the cover loads lazily).
+  Out: the issue's head - the cover with the big sign on it, the month,
+  the title, the opening of the editorial (artykul_glowny: its summary,
+  clamped by CSS) and the line "N tekstów i słowo od redakcji: <author> ·
+  czytaj dalej"; for an issue in preparation (no text yet and newer than
+  the current issue, issues-with-texts.html - the dashed sign) instead
+  "Numer w przygotowaniu. Teksty pojawią się tutaj po wydaniu." (its page
+  has no end line). Nothing stands beside the cover. The cover's crop: the
+  390:290 card below 640 px, the 2.6:1 wide ratio from 640 px; from 900 px
+  a panorama (2.6:1 or wider) whole, any other cover still 2.6:1
+  (crop-vars.html, CSS).
+*/ -}}
+{{- $page := .page -}}
+{{- $level := .headingLevel | default 1 -}}
+{{- $sign := partial "issue-sign.html" $page -}}
+{{- /* On the issue's own page (level 1) the big sign of an older issue is
+  filled like the current one's (Dominik, 2026-12-21); in a list of
+  issues (level 2, the home page) it stays outlined. An issue in
+  preparation keeps its dashed sign. */ -}}
+{{- $bigSign := $sign -}}
+{{- if eq $level 1 -}}
+  {{- with $sign -}}{{- if eq .state "other" -}}{{- $bigSign = merge . (dict "state" "current") -}}{{- end -}}{{- end -}}
+{{- end -}}
+{{- $texts := partial "issue-pages.html" $page -}}
+{{- $editorial := "" -}}
+{{- $count := len $texts -}}
+{{- with $page.Params.artykul_glowny -}}
+  {{- range first 1 (where $texts "File.ContentBaseName" .) -}}{{- $editorial = . -}}{{- $count = sub $count 1 -}}{{- end -}}
+{{- end }}
+<section class="issue-head">
+    {{- with $page.Params.image }}
+    {{- /* A panorama (2.6:1 or wider) shows whole from 900 px, at its own
+      ratio (--cover-ratio); any other cover is cut to 2.6:1 there too, so
+      a portrait picture cannot fill the screen. */}}
+    {{- $R := partial "image-ratio.html" . }}
+    {{- $class := "issue-head__image" }}
+    {{- $style := partial "crop-vars.html" (dict "page" $page) }}
+    {{- if ge $R 2.6 }}
+    {{- $class = printf "%s %s" $class "issue-head__image--whole" }}
+    {{- $style = printf "%s; --cover-ratio: %.4f" $style $R }}
+    {{- end }}
+    {{- /* sizes: the width the picture is drawn at, not the box's - below
+      640 px the 390:290 box cuts a panorama to a part, so the whole picture
+      is drawn R / (390/290) times the screen's width; 640-899 px the same
+      for 2.6:1; from 900 px the box is the column (100vw less the page's
+      edges, 1216 px at most). */}}
+    {{- $phone := math.Max 100 (mul 100 (div $R (div 390.0 290.0))) }}
+    {{- $tablet := math.Max 100 (mul 100 (div $R 2.6)) }}
+    {{- $sizes := printf "(max-width: 639px) %.0fvw, (max-width: 899px) %.0fvw, (max-width: 1023px) calc(100vw - 32px), (max-width: 1279px) calc(100vw - 64px), 1216px" (math.Ceil $phone) (math.Ceil $tablet) }}
+    <div class="issue-head__cover">
+        {{ partial "image.html" (dict "src" . "alt" "" "class" $class "style" $style "sizes" $sizes "full" true "loadingPriority" $.loadingPriority) }}
+        {{- with $bigSign }}{{ partial "issue-sign-mark.html" (dict "sign" . "big" true) }}{{ end }}
+    </div>
+    {{- else }}
+    {{- with $bigSign }}
+    <div class="issue-head__cover issue-head__cover--none">{{ partial "issue-sign-mark.html" (dict "sign" . "big" true) }}</div>
+    {{- end }}
+    {{- end }}
+    <div class="issue-head__text">
+        <p class="issue-head__month"><time datetime="{{ $page.Date.Format "2006-01" }}">{{ partial "month-name.html" $page.Date }}</time></p>
+        {{- if eq $level 1 }}
+        <h1 class="issue-head__title">{{ $page.Title }}</h1>
+        {{- else }}
+        <h2 class="issue-head__title"><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h2>
+        {{- end }}
+        {{- with $editorial }}
+        {{- $intro := .Summary | plainify }}
+        {{- if trim $intro " \n\t" }}
+        <p class="issue-head__intro">{{ partial "polish-orphans.html" ($intro | truncate 400) }}</p>
+        {{- end }}
+        {{- end }}
+        {{- if in (partialCached "issues-with-texts.html" . "issues-with-texts").newer $page }}
+        <p class="issue-head__sig">Numer w przygotowaniu. Teksty pojawią się tutaj po wydaniu.</p>
+        {{- else }}
+        <p class="issue-head__sig"><b>{{ partial "texts-count.html" $count }}</b>
+            {{- with $editorial }} i słowo od redakcji
+            {{- with partial "article-authors.html" . }}: <b>{{ partial "author-names.html" (dict "authors" . "plain" true) }}</b>{{ end }} · <a href="{{ .RelPermalink }}">czytaj dalej</a>
+            {{- end }}</p>
+        {{- end }}
+    </div>
+</section>
