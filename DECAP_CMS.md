@@ -147,6 +147,39 @@ całego pliku, bez ostrzeżenia („Force merge of: …”). Przed zmianą pliku
 odświeżenia: szkic otwarty przed odświeżeniem po publikacji przywraca swoją
 wersję całego pliku, także to, co odświeżenie w nim zmieniło.
 
+## Treść artykułu – konwencje
+
+**Lead i śródtytuły.** Pierwszy akapit artykułu to lead: strona pokazuje go większą, pogrubioną czcionką. Śródtytuły to nagłówki `##`, nie pogrubiony akapit.
+
+**Cytat blokowy i jego źródło.** Cytat to akapity zaczynające się od `>`. Źródło cytatu to jego **ostatni akapit**: w edytorze nowy akapit w cytacie klawiszem Enter, nie Shift+Enter; w trybie Markdown pusta linia `>` przed nim:
+
+```
+> Co przyniesie nam przyszłość? …
+>
+> (Segal, 2006/2007, s. 44)
+```
+
+Źródło zaczyna się od półpauzy i spacji, „– ” (`> – John Milton, *Raj utracony*`), albo jest w całości w nawiasie z cyfrą (rok, strona), jak odwołanie APA. Dywiz „-” nie jest rozpoznawany. Bez pustej linii `>` Markdown dokleja źródło do poprzedniego akapitu i zostaje ono częścią cytatu. Strona pokazuje źródło mniejszą, szarą czcionką pod cytatem: w artykułach, na stronach naborów i na stronach tekstowych.
+
+**Wyjątek - dialog:** gdy akapit przed ostatnim też zaczyna się od półpauzy (albo pauzy „—”), ostatni akapit zostaje w cytacie jako kolejna kwestia, nie jako źródło.
+
+**Starsze teksty** mają źródło w akapicie zaraz pod cytatem. Strona artykułu też je rozpoznaje (warunki: `layouts/partials/quote-source.html`), ale nowe teksty piszemy po nowemu, ze źródłem w cytacie.
+
+**Przypisy:** w artykule strona sama dodaje nad przypisami napis „Przypisy”, więc tekst nie potrzebuje własnego nagłówka. Gdy tekst kończy się własnym nagłówkiem autora (np. `## Przypisy` albo `## Bibliografia`), pod którym są już tylko przypisy, strona nie dodaje napisu ani kreski nad przypisami.
+
+**Strony tekstowe** (kolekcja „Strony”: O nas, Polityka prywatności, Subskrybuj, Newsletter, Sprawdź skrzynkę):
+- Tytuł strony pokazuje szablon, z pola „Tytuł”; treść nie zaczyna się od nagłówka z tytułem (np. `## O nas`).
+- Strona z układem `page` (Polityka prywatności) z co najmniej trzema nagłówkami `##` dostaje nad tekstem spis treści „Na tej stronie”, z tych nagłówków.
+- Pole „Opis” - opis strony dla wyszukiwarek i podglądów linku. Bez niego strona bierze początek tekstu.
+
+Znane ograniczenia:
+- Na stronie artykułu krótki akapit zaraz pod cytatem, bez kropki na końcu (np. pytanie), wygląda jak źródło.
+- Ostatni akapit cytatu w nawiasie z cyfrą, który nie jest źródłem (np. „(ok. 1850 r.)”), wygląda jak źródło.
+- Na stronie naboru każdy akapit zaraz pod cytatem wygląda jak źródło.
+- Na stronach tekstowych akapit pod cytatem nie jest rozpoznawany jako źródło (tylko źródło w cytacie).
+
+**Dla programistów:** źródło w cytacie `layouts/_default/_markup/render-blockquote.html` (na każdej stronie), źródło pod cytatem `layouts/partials/quote-source.html` (wołany tylko w `layouts/_default/single.html`); wygląd w `assets/css/style.css`: SINGLE ARTICLE (lead, cytat, przypisy: `.footnotes ol::before`, `h2 + .footnotes`), `.text-page` i `.cfp-body`. Nagłówki stron tekstowych: `layouts/pages/_markup/render-heading.html` (tylko sekcja `pages`; artykuły i inne strony mają nagłówki Goldmarka). Spis treści: `layouts/pages/page.html` (z nagłówków strony, `.Fragments`); opis strony: `layouts/partials/page-description.html`.
+
 ## Autorzy artykułu
 
 **Pole „Autorzy”** przyjmuje jedną lub kilka osób z kolekcji „Autorzy”. Strona pokazuje je w kolejności z pola: pod tytułem artykułu, na kartach artykułów i na stronie każdej z tych osób (`/autorzy/...`). Dla podcastu (`/podcast-index.json`) autorzy są jednym napisem: „A, B i C”.

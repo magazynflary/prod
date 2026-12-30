@@ -22,8 +22,8 @@
 {{- with site.GetPage "/pages/subskrybuj" -}}{{- $subscribe = .RelPermalink -}}{{- end -}}
 <article class="cfp">
     <p class="cfp-kicker">Nabór tekstów
-        {{- with $page.Params.issue }} · do numeru {{ . }}{{ end }}
-        {{- with $page.Params.planned_release }} · planowane wydanie: {{ . }}{{ end }}</p>
+        {{- with $page.Params.issue }}&nbsp;· do numeru {{ . }}{{ end }}
+        {{- with $page.Params.planned_release }}&nbsp;· planowane wydanie: {{ . }}{{ end }}</p>
     <h1 class="cfp-title">{{ $page.Title }}</h1>
 
     {{ partial "article-image.html" $page }}

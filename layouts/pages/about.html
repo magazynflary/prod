@@ -22,6 +22,7 @@
     (dict "title" "Współpracowali z nami" "items" (where $sorted "active" false)) }}
 
 <div class="text-page">
+    <h1 class="text-page__title">{{ .Title }}</h1>
     <div class="about-intro article-content">
         {{ partial "polish-orphans.html" .Content }}
     </div>

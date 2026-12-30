@@ -14,7 +14,7 @@
 <section class="cfp-past" aria-labelledby="past-calls">
     <h2 class="section-title" id="past-calls">{{ $.title }}</h2>
     {{- if $.rhythm }}
-    <p class="cfp-past__rhythm">Nabór ogłaszamy po każdym numerze, mniej więcej co kwartał. Trwa około trzech tygodni; numer wychodzi dwa miesiące po terminie.</p>
+    <p class="cfp-past__rhythm">Nabór ogłaszamy po każdym numerze, mniej więcej co kwartał. Trwa około trzech tygodni.</p>
     {{- end }}
     <ol class="cfp-past__list">
         {{- with $.planned }}
@@ -35,9 +35,9 @@
         <li class="cfp-pair">
             <div class="cfp-pair__call">
                 <p class="cfp-kicker"><time datetime="{{ $call.Date.Format "2006-01-02" }}">{{ $call.Date.Day }}&nbsp;{{ if and $deadline (eq $deadline.Year $call.Date.Year) }}{{ $call.Date | time.Format "January" }}{{ else }}{{ $call.Date | time.Format "January 2006" }}{{ end }}</time>
-                    {{- with $deadline }} – <time datetime="{{ .Format "2006-01-02" }}">{{ .Day }}&nbsp;{{ . | time.Format "January 2006" }}</time>{{ end }}</p>
+                    {{- with $deadline }}&nbsp;– <time datetime="{{ .Format "2006-01-02" }}">{{ .Day }}&nbsp;{{ . | time.Format "January 2006" }}</time>{{ end }}</p>
                 <h3 class="cfp-pair__topic"><a href="{{ $call.RelPermalink }}">{{ partial "cfp-topic.html" $call }}</a></h3>
-                <p class="cfp-pair__meta">{{ with $deadline }}termin {{ .Day }}&nbsp;{{ . | time.Format "January 2006" }} · {{ end }}<a href="{{ $call.RelPermalink }}">Treść naboru →</a></p>
+                <p class="cfp-pair__meta">{{ with $deadline }}termin {{ .Day }}&nbsp;{{ . | time.Format "January" }}&nbsp;{{ .Year }}&nbsp;· {{ end }}<a href="{{ $call.RelPermalink }}">Treść naboru →</a></p>
             </div>
             {{- with $card }}
             <div class="cfp-pair__arrow" aria-hidden="true">{{ if partial "cfp-issue-page.html" $call }}powstał{{ else }}powstanie{{ end }}</div>

@@ -12,7 +12,7 @@
   {{- with where $texts "File.ContentBaseName" . -}}{{- $hasEditorial = true -}}{{- $count = sub $count 1 -}}{{- end -}}
 {{- end -}}
 {{- $number := $page.Params.issue | default "" | printf "%v" }}
-<p class="issue-end"><b>Koniec numeru{{ with $number }} {{ . }}{{ end }}.</b> {{ partial "texts-count.html" $count }}{{ if $hasEditorial }} i słowo od redakcji{{ end }} ·
+<p class="issue-end"><b>Koniec numeru{{ with $number }} {{ . }}{{ end }}.</b> {{ partial "texts-count.html" $count }}{{ if $hasEditorial }} i słowo od redakcji{{ end }}&nbsp;·
     {{- if .issueLink }} <a href="{{ $page.RelPermalink }}">Strona numeru{{ with $number }} {{ . }}{{ end }} →</a>
     {{- else }}{{ with site.GetPage "/wydania" }} <a href="{{ .RelPermalink }}">Wszystkie numery →</a>{{ end }}
     {{- end }}</p>

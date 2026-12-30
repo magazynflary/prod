@@ -1,0 +1,13 @@
+{{- /* A block quote's source in older texts: the paragraph right after the
+  quote gets class="quote-source" when it starts with "–", "—" or "(", or
+  when it is short - at most 120 characters (a tag counts as one, an entity
+  such as &bdquo; as its length) - and its last character, before any
+  closing tags, is not a period. Newer texts put the source inside the
+  quote (render-blockquote.html); such a quote ends in </figure>, so it
+  never gets a second source here. Only the class is added: the paragraph
+  keeps its place and its text.
+  Known limitations: a short sentence without a final period (a question)
+  after a quote is styled as a source; a source longer than 120 characters
+  or ending with a period stays a plain paragraph. The inline-tag pattern
+  skips <p> and </p>, so the short form never reaches past its paragraph. */ -}}
+{{- . | replaceRE `(</blockquote>\s*)<p>([–—(])` `$1<p class="quote-source">$2` | replaceRE `(</blockquote>\s*)<p>((?:[^<]|</?[a-oq-z][^>]*>){0,119}[^.<>](?:</[a-oq-z][^>]*>)*)</p>` `$1<p class="quote-source">$2</p>` | safeHTML -}}

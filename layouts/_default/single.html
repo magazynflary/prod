@@ -1,48 +1,38 @@
 {{ define "main" }}
 {{- $authors := partial "article-authors.html" . -}}
 <article class="article">
+    {{- /* The head across the full width: the issue's in-line sign and the
+           issue's title as one link (nothing for a text in no issue), the
+           title, one line "authors · date in words", the tags as outlined
+           chips, the audio player. */}}
     <header class="article-header">
-        <div class="article-byline">
-            {{ with .Params.edition }}
-                {{ with site.GetPage (printf "wydania/%s" .) }}
-                <a href="{{ .Permalink }}" class="article-edition-link">{{ partial "issue-label.html" .Params.issue }} — {{ .Title }}</a>
-                {{ end }}
-            {{ end }}
-            {{ range $authors }}
-                <span class="article-byline__author">{{ partial "author-names.html" (dict "authors" (slice .) "linkClass" "article-author-link") }}</span>
-                {{ with .page }}{{ with .Params.bio }}
-                <p class="article-byline__bio">{{ . }}</p>
-                {{ end }}{{ end }}
-            {{ end }}
-        </div>
-
-        <div class="article-headline">
-            <time class="article-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-            {{- /* The title's longest word in characters: from 13 the title's
-                   size is capped so that word fits the column (style.css,
-                   .article-title--long-word). */}}
-            {{- $titleWord := 0 }}
-            {{- range split (replaceRE `\s+` " " (strings.TrimSpace .Title)) " " }}
-                {{- if gt (strings.RuneCount .) $titleWord }}{{ $titleWord = strings.RuneCount . }}{{ end }}
+        {{- with partial "issue-sign.html" . }}
+        <p class="article-kicker"><a class="article-kicker__link" href="{{ .page.RelPermalink }}">{{ partial "issue-sign-mark.html" (dict "sign" .) }} <span>{{ .page.Title }}</span></a></p>
+        {{- end }}
+        {{- /* The title's longest word in characters: from 13 the title's
+               size is capped so that word fits the column (style.css,
+               .article-title--long-word). */}}
+        {{- $titleWord := 0 }}
+        {{- range split (replaceRE `\s+` " " (strings.TrimSpace .Title)) " " }}
+            {{- if gt (strings.RuneCount .) $titleWord }}{{ $titleWord = strings.RuneCount . }}{{ end }}
+        {{- end }}
+        {{- if ge $titleWord 13 }}
+        <h1 class="article-title article-title--long-word" style="--title-word: {{ $titleWord }}">{{ .Title }}</h1>
+        {{- else }}
+        <h1 class="article-title">{{ .Title }}</h1>
+        {{- end }}
+        <p class="article-byline">
+            {{- with $authors }}<span class="article-byline__authors">{{ partial "author-names.html" (dict "authors" . "linkClass" "article-author-link") }}</span>&nbsp;· {{ end -}}
+            <time class="article-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Day }}&nbsp;{{ .Date | time.Format "January 2006" }}</time>
+        </p>
+        {{- with .GetTerms "tags" }}
+        <div class="article-tags tag-chips">
+            {{- range . }}
+            <a href="{{ .Permalink }}" class="tag-chip">{{ .LinkTitle }}</a>
             {{- end }}
-            {{- if ge $titleWord 13 }}
-            <h1 class="article-title article-title--long-word" style="--title-word: {{ $titleWord }}">{{ .Title }}</h1>
-            {{- else }}
-            <h1 class="article-title">{{ .Title }}</h1>
-            {{- end }}
-            {{ with $authors }}
-            <p class="article-author">{{ partial "author-names.html" (dict "authors" . "linkClass" "article-author-link") }}</p>
-            {{ end }}
-            {{ if eq .Section "artykuly" }}{{ partial "podcast-player.html" . }}{{ end }}
         </div>
-
-        {{ with .GetTerms "tags" }}
-        <div class="article-tags">
-            {{ range . }}
-            <a href="{{ .Permalink }}" class="tag tag--link">{{ .LinkTitle }}</a>
-            {{ end }}
-        </div>
-        {{ end }}
+        {{- end }}
+        {{ if eq .Section "artykuly" }}{{ partial "podcast-player.html" . }}{{ end }}
     </header>
 
     {{ partial "article-image.html" . }}
@@ -50,8 +40,26 @@
     {{- /* data-depth: the reading-depth events (assets/js/reading-depth.js), in
            % of this box; 25/50/75 only for texts of 1000 words or more. */}}
     <div class="article-content" data-depth="{{ if ge .WordCount 1000 }}25,50,75,100{{ else }}100{{ end }}">
-        {{ partial "polish-orphans.html" .Content }}
+        {{ partial "polish-orphans.html" (partial "quote-source.html" .Content) }}
     </div>
+    {{- /* The note on the authors with a bio (their /autorzy/ page): beside
+           the text from 900 px, after it below. "O redakcji" when the one
+           author is the editorial team, the author page /autorzy/redakcja/. */}}
+    {{- $noted := slice }}
+    {{- range $authors }}{{ with .page }}{{ if .Params.bio }}{{ $noted = $noted | append . }}{{ end }}{{ end }}{{ end }}
+    {{- with $noted }}
+    {{- $heading := "O autorze" }}
+    {{- if gt (len .) 1 }}{{ $heading = "O autorach" }}{{ else if eq (index . 0).File.ContentBaseName "redakcja" }}{{ $heading = "O redakcji" }}{{ end }}
+    <aside class="author-note" aria-label="{{ $heading }}">
+        <p class="author-note__heading">{{ $heading }}</p>
+        {{- range . }}
+        <div class="author-note__person">
+            <p class="author-note__name"><a href="{{ .RelPermalink }}">{{ .Params.name | default .Title }}</a>{{ with .Params.role }}<span class="author-note__role">{{ . }}</span>{{ end }}</p>
+            <p class="author-note__bio">{{ .Params.bio }}</p>
+        </div>
+        {{- end }}
+    </aside>
+    {{- end }}
     {{ if eq .Section "artykuly" }}
     <footer class="article-license">
         Ten utwór jest dostępny na licencji <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.pl" rel="license">Creative Commons Uznanie autorstwa-Użycie niekomercyjne-Bez utworów zależnych 4.0 Międzynarodowe (CC BY-NC-ND 4.0)</a>.

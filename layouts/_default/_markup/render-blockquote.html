@@ -1,0 +1,32 @@
+{{- /* A block quote with its source inside: the quote's last paragraph,
+  after at least one other, that starts with an en or em dash ("– John
+  Milton, *Raj utracony*") or is a parenthetical with a digit (an APA
+  citation, "(Segal, 2006/2007, s. 44)"). A dash paragraph after another
+  dash paragraph is not a source but quoted dialogue, or a list typed as
+  paragraphs, and stays in the quote. The source goes into a
+  figcaption beside the blockquote (the attribution is not quoted text),
+  the rest of the quote stays as written:
+    <figure class="quote"><blockquote>...</blockquote><figcaption class="quote-source">...</figcaption></figure>
+  Any other quote renders exactly as Goldmark renders it without this hook.
+  Older texts put the source in the paragraph after the quote: the
+  partial quote-source.html recognises that one on the article page; a
+  quote ending in a figure cannot match there, so a quote never gets two
+  sources. No text uses Hugo's alerts ("> [!NOTE]"); one would render as
+  a plain blockquote without its marker. */ -}}
+{{- $body := "" -}}
+{{- $source := "" -}}
+{{- with findRESubmatch `(?s)\A(.*</p>\n)<p>(.*)</p>\n\z` .Text 1 -}}
+  {{- $candidate := index . 0 2 -}}
+  {{- $dialogue := and (findRE `\A[–—]` $candidate 1) (findRE `(?s)<p>[–—](?:[^<]|<[^/]|</[^p]|</p[^>])*</p>\n\z` (index . 0 1) 1) -}}
+  {{- if and (not $dialogue) (not (findRE `<p[ >]|</p>` $candidate 1)) (findRE `(?s)\A(?:[–—]|\(.*[0-9].*\)\z)` $candidate 1) -}}
+    {{- $body = index . 0 1 -}}
+    {{- $source = $candidate -}}
+  {{- end -}}
+{{- end -}}
+{{- if $source -}}
+<figure class="quote"><blockquote>
+{{ $body | safeHTML }}</blockquote><figcaption class="quote-source">{{ $source | safeHTML }}</figcaption></figure>
+{{ else -}}
+<blockquote>
+{{ .Text | safeHTML }}</blockquote>
+{{ end -}}
