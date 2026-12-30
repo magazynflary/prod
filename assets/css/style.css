@@ -37,6 +37,11 @@
     --gray-dark: lab(25% 0 0);
     --gray: lab(45% 0 0);
     --gray-light: lab(85% 0 0);
+    /* The tag chips' outline and the rule in a text (hr): --gray-light,
+       --gray in the dark theme (where --gray-light is too close to the
+       background). */
+    --tag-border: var(--gray-light);
+    --text-rule: var(--gray-light);
     --bg: lab(98% 0 0);
     --text: var(--black);
     --text-soft: lab(70% 0 0);
@@ -195,9 +200,7 @@ blockquote {
     color: var(--gray-dark);
 }
 
-.article-image-credit,
-.article-byline__bio,
-.team-card__bio {
+.article-image-credit {
     font-style: italic;
 }
 
@@ -694,10 +697,12 @@ main,
 /* ============================================================
    HOMEPAGE
    ============================================================ */
+/* No rule before "Redakcja": the section title's own line marks the
+   turn from the text to the people. The gap (its last paragraph's margin
+   collapses into it) is one step above the 48 px before a heading in the
+   text. */
 .about-intro {
-    margin-bottom: var(--space-12);
-    padding-bottom: var(--space-8);
-    border-bottom: 1px solid var(--gray-light);
+    margin-bottom: var(--space-16);
 }
 
 .section-title {
@@ -705,11 +710,13 @@ main,
     margin-bottom: var(--space-6);
 }
 
-/* The head of a text page (layouts/pages/): a plain title in the text
-   colour and a plain first paragraph, as the issue-first pages' heads. */
+/* The head of a text page (layouts/pages/): the title in the accent - an
+   orange title marks a page of the site, the issue's pages and texts
+   have theirs in the text colour (Dominik, 2026-12-30) - and a plain
+   first paragraph. */
 .text-page__title {
     margin-bottom: var(--space-3);
-    color: var(--text);
+    color: var(--accent-text);
     font-size: clamp(1.5rem, 10vw, var(--text-3xl));
     line-height: 1.05;
     letter-spacing: 0;
@@ -718,6 +725,141 @@ main,
 @media (min-width: 900px) {
     .text-page__title {
         font-size: var(--text-4xl);
+    }
+}
+
+/* The text of a text page: the article's column (44 rem) and the site's
+   section-title motif for its headings ("Redakcja" on O nas,
+   "Wcześniejsze nabory" on /cfp/): orange, a 2 px line to the right edge,
+   one rank below the section title (24-28 px / 800 against 32 px / 900).
+   The article keeps its own lead, drop cap, footnotes and headings. The
+   grid lets the heading's column shrink below its longest word, as in
+   .section-title; on a narrow screen the line shrinks to nothing.
+   The 44 rem holds for everything but the headings: a heading's line runs
+   to the page's edge (--content-width), where "Redakcja"'s line and the
+   team cards under it end on O nas. */
+.text-page .article-content {
+    min-width: 0;
+}
+
+/* border-box: the 44 rem includes a block's own padding and border (a
+   list's indent, a quote's bar), so its lines are as long as in a 44 rem
+   column. */
+.text-page .article-content > :not(h2) {
+    box-sizing: border-box;
+    max-width: 44rem;
+}
+
+.text-page .article-content h2,
+.text-page .article-content h3 {
+    font-style: normal;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+}
+
+.text-page .article-content h2 {
+    display: grid;
+    grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-4);
+    margin: var(--space-12) 0 var(--space-4);
+    color: var(--accent-text);
+    font-size: clamp(1.5rem, 0.75vw + 1.25rem, 1.75rem);   /* 24 → 28px */
+    font-weight: 800;
+}
+
+/* --gray-light, as the section title's line ("Redakcja" on the same
+   page): --text-rule is as bright as the text in the dark theme
+   (Dominik, 2026-12-30). */
+.text-page .article-content h2::after {
+    content: "";
+    height: 2px;
+    background: var(--gray-light);
+}
+
+/* The heading's text is one span (render-heading.html), so a heading
+   formatted only in part stays one grid item beside its line; a link in
+   it takes the heading's colour and keeps the text's underline. */
+.text-page .article-content h2 a {
+    color: inherit;
+}
+
+.text-page .article-content h3 {
+    margin: var(--space-8) 0 var(--space-2);
+    color: var(--text);
+    font-size: var(--text-xl);
+    font-weight: 700;
+}
+
+.text-page .article-content li::marker {
+    color: var(--accent-text);
+    font-weight: 700;
+}
+
+/* A rule an editor types: short and grey, as in an article. */
+.text-page .article-content hr {
+    width: 4rem;
+    margin: var(--space-8) 0;
+    border: 0;
+    border-top: 2px solid var(--text-rule);
+}
+
+/* A block quote and its source: as in the article (SINGLE ARTICLE). */
+
+/* The page's licence and "Ostatnia zmiana" line upright; the article's
+   stays italic. */
+.text-page .article-license {
+    font-style: normal;
+}
+
+/* A page with three or more headings (page.html): a table of contents
+   under the title at every width, in the apparatus register (14 px grey,
+   the label as the footnotes' "Przypisy"), two columns from 640 px. */
+.page-toc {
+    max-width: 44rem;
+    margin: 0 0 var(--space-8);
+    color: var(--gray-dark);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+}
+
+.page-toc__heading {
+    margin: 0 0 var(--space-3);
+    color: var(--gray);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.page-toc ol,
+.page-toc ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.page-toc li {
+    margin: 0 0 var(--space-2);
+    break-inside: avoid;
+}
+
+.page-toc a {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.page-toc a:hover {
+    color: var(--accent-text);
+}
+
+@media (min-width: 640px) {
+    .page-toc ol,
+    .page-toc ul {
+        columns: 2;
+        column-gap: var(--space-8);
     }
 }
 
@@ -731,9 +873,11 @@ main,
 }
 
 /* A page whose text is only its head (/subskrybuj/, the newsletter
-   pages): the lead at body size, a little apart from what follows. */
+   pages): the lead at body size, a little apart from what follows; rem,
+   not ch, so the width does not depend on the reader's font. After
+   .text-page .article-content, whose 44 rem it narrows. */
 .text-page .text-page__lead {
-    max-width: 60ch;
+    max-width: 36rem;
     margin-bottom: var(--space-8);
     font-size: var(--text-base);
     line-height: 1.5;
@@ -929,23 +1073,6 @@ main,
     display: inline-block;
 }
 
-.tag--lg {
-    font-size: var(--text-sm);
-    padding: var(--space-2) var(--space-4);
-}
-
-.article-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
-}
-
-.tags-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-}
-
 /* The default section list (_default/list.html: /autorzy/, /pages/): bare cards; hide chrome around the title. */
 :is(.articles-grid) :is(.post-card__excerpt, .post-card__date, .post-card__byline-sep) {
     display: none;
@@ -974,24 +1101,6 @@ main,
     margin: 0 auto;
 }
 
-.article-edition-link {
-    background: var(--surface-light);
-    color: var(--on-surface-light);
-    padding: var(--space-1) var(--space-2);
-    display: inline-block;
-    transition: background var(--transition);
-}
-
-.article-edition-link:hover {
-    color: var(--on-surface-light);
-    background: color-mix(in oklab, var(--surface-light), black 12%);
-}
-
-.article-image-figure {
-    grid-column: 1 / -1;
-    grid-row: 1;
-}
-
 .article-image-figure .article-image {
     aspect-ratio: var(--banner-aspect);
 }
@@ -1016,26 +1125,6 @@ main,
 /* Article Content Typography */
 .article-content {
     font-size: var(--text-lg);
-    max-width: 80ch;
-}
-
-.article-content h2,
-.article-content h3 {
-    font-family: var(--font-body);
-    line-height: 1.25;
-    margin-block: 2em 0.5em;
-}
-
-.article-content h2 {
-    font-weight: 700;
-    font-size: clamp(1.5rem, 1.5vw + 1rem, 1.875rem);
-}
-
-.article-content h3 {
-    font-weight: 500;
-    font-style: italic;
-    font-size: clamp(1.25rem, 1vw + 0.875rem, 1.5rem);
-    color: var(--accent-text);
 }
 
 .article-content p {
@@ -1078,143 +1167,78 @@ main,
     font-size: var(--text-sm);
     color: var(--gray);
     font-style: italic;
-    grid-column: 1 / -1;
-    grid-row: 4;
 }
 
-/* Magazine layout — grid with sidebar (byline/tags) + main column (headline/content).
-   minmax(0, 1fr): the text's longest unbreakable string (a long URL as a
-   link's text) must not widen the column past the screen - it wraps
-   (overflow-wrap: break-word) instead. */
-.article {
-    display: grid;
-    grid-template-columns: 16rem minmax(0, 1fr);
-    column-gap: var(--space-8);
-    row-gap: var(--space-2);
-    align-items: start;
-}
-
-/* display:contents collapses .article-header as a box — its children
-   (byline, headline, tags) become direct grid items without changing the HTML. */
+/* The article page: the head across the full width (the issue's sign and
+   title, the title, "authors · date", the tags), then the panorama, then
+   the text at 18 px, 44 rem wide from 900 px (style below). */
 .article-header {
-    display: contents;
+    margin-bottom: var(--space-5);
 }
 
-.article-byline,
-.article .article-tags {
-    border-right: 3px solid var(--accent);
-    padding-right: var(--space-4);
-}
-
-.article-byline {
-    grid-column: 1;
-    grid-row: 2;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    font-size: var(--text-xs);
+/* The kicker: the issue's in-line sign and the issue's title as one link,
+   in the grey small capitals of the tiles' kicker (.issue-tile__kicker);
+   orange only on the sign. */
+.article-kicker {
+    margin: 0 0 var(--space-3);
     color: var(--gray);
-}
-
-.article-byline .article-edition-link,
-.article .article-tags .tag {
-    display: block;
-    font-family: var(--font-display);
-    font-size: var(--text-base);
-    font-variant-caps: all-small-caps;
-    letter-spacing: 0.04em;
-    text-align: center;
-    text-transform: none;
-}
-
-.article-byline .article-edition-link {
-    font-weight: 700;
-    padding: var(--space-2);
-}
-
-.article-byline__author,
-.article-author {
-    font-style: italic;
-    font-weight: 400;
-    color: var(--gray-dark);
-}
-
-.article-byline__author {
-    font-size: var(--text-base);
-}
-
-.article-byline__bio {
-    font-size: var(--text-sm);
-    line-height: 1.5;
-    color: var(--gray-dark);
-    margin: 0;
-}
-
-.article .article-tags {
-    grid-column: 1;
-    grid-row: 3;
-    flex-direction: column;
-}
-
-.article .article-tags .tag {
-    font-weight: 400;
-}
-
-.article-headline {
-    grid-column: 2;
-    grid-row: 2;
-    align-self: end;
-    border-bottom: 2px solid var(--text);
-    padding-bottom: var(--space-4);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-}
-
-.article-date {
-    font-family: var(--font-display);
-    font-size: var(--text-sm);
-    letter-spacing: 0.15em;
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    line-height: 1.3;
     text-transform: uppercase;
 }
 
-.article-date {
-    font-weight: 400;
-    color: var(--gray-dark);
+.article-kicker .issue-sign {
+    flex: none;
 }
 
+.article-kicker__link {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-2);
+    color: inherit;
+}
+
+.article-kicker__link:hover {
+    color: inherit;
+}
+
+.article-kicker__link:hover span {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* 32 px from 356 px, smaller on a narrower screen, as the lists' head
+   (.list-head__title); in the text colour, as the issue page's and the
+   lists' titles (an orange title marks a page of the site, .text-page). */
 .article-title {
-    font-size: clamp(2.25rem, 5vw + 0.5rem, 4rem);
+    margin: 0 0 var(--space-3);
+    color: var(--text);
+    font-size: clamp(1.5rem, 9vw, var(--text-3xl));
     line-height: 1.05;
-    letter-spacing: -0.015em;
 }
 
 /* A title with a word of 13 or more characters (--title-word, its length,
    from single.html): the size is capped so that word fits the title's
    column, width / (characters x 0.66 em) - the widest bold fallback,
    DejaVu Sans, measured 0.58-0.62 em per character in the titles
-   (Dominik's rule: no word broken from 320 px). The column: the screen
-   less main's 0.5 rem sides below 769 px; less the 16 rem sidebar and
-   the 2 rem gap too from 769 px; at most --max-width (in px, as main's)
-   less 2 rem sides, the sidebar and the gap from 1024 px - the same
-   units as the layout, so it holds at any root size. Shorter words fit
-   at every width.
-   Below 320 px a word may break, so the title keeps its size there. */
+   (Dominik's rule: no word broken from 320 px). The column is the
+   article's: the screen less main's 0.5 rem sides and the article's own
+   0.5 rem (.article), 1 rem a side; from 1024 px at most
+   --max-width (in px, as main's) less its 2 rem sides - the same units as
+   the layout, so it holds at any root size. Shorter words fit at every
+   width. Below 320 px a word may break, so the title keeps its size
+   there. */
 @media (min-width: 320px) {
     .article-title--long-word {
-        font-size: min(clamp(2.25rem, 5vw + 0.5rem, 4rem), calc((100vw - 1rem) / (var(--title-word) * 0.66)));
-    }
-}
-
-@media (min-width: 769px) {
-    .article-title--long-word {
-        font-size: min(clamp(2.25rem, 5vw + 0.5rem, 4rem), calc((100vw - 19rem) / (var(--title-word) * 0.66)));
+        font-size: min(clamp(1.5rem, 9vw, var(--text-3xl)), calc((100vw - 2rem) / (var(--title-word) * 0.66)));
     }
 }
 
 @media (min-width: 1024px) {
     .article-title--long-word {
-        font-size: min(clamp(2.25rem, 5vw + 0.5rem, 4rem), calc((min(100vw, var(--max-width)) - 22rem) / (var(--title-word) * 0.66)));
+        font-size: min(clamp(1.5rem, 9vw, var(--text-3xl)), calc((min(100vw, var(--max-width)) - 4rem) / (var(--title-word) * 0.66)));
     }
 }
 
@@ -1227,14 +1251,452 @@ main,
     }
 }
 
-.article-author {
-    font-size: var(--text-lg);
+.article-byline {
+    margin: 0;
+    color: var(--gray);
+    font-size: var(--text-base);
+}
+
+/* A date after a separator dot moves to the next line whole. */
+.article-date,
+.next-issue__line time {
+    white-space: nowrap;
+}
+
+.article-byline__authors {
+    color: var(--text);
+    font-weight: 700;
+}
+
+@media (min-width: 900px) {
+    .article-byline {
+        font-size: var(--text-lg);
+    }
+}
+
+.article-byline__authors a:hover {
+    color: var(--accent-text);
+}
+
+/* Tags: grey outlined chips (in the article's head and on /tags/, with
+   the count inside); the orange outline stays the sign of an issue. */
+.tag-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.article-tags {
+    margin-top: var(--space-3);
+}
+
+.tag-chip {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-1);
+    min-width: 0;
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid var(--tag-border);
+    color: var(--text);
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.tag-chip:hover {
+    border-color: var(--accent-text);
+    color: var(--text);
+}
+
+.tag-chip__count {
+    color: var(--gray);
+    font-size: inherit;
+    font-weight: 400;
+    letter-spacing: 0;
+}
+
+/* /tags/ (terms.html): one step larger. */
+.tag-chips--index .tag-chip {
+    font-size: var(--text-sm);
+}
+
+/* The column as on the issue page (.issue-page): text 1rem from the
+   screen's edge on a phone, main's 0.5 rem and 0.5 rem of its own. */
+.article {
+    padding-inline: var(--space-2);
+}
+
+@media (min-width: 1024px) {
+    .article {
+        padding-inline: 0;
+    }
+}
+
+/* The panorama across the full width, bleeding to the screen's edges
+   below 640 px; the credit small and right-aligned under it. The figure
+   clips a zoomed picture (image_focus's third value). */
+.article .article-image-figure {
+    margin: 0 0 var(--space-6);
+    overflow: hidden;
+}
+
+.article .article-image-credit {
+    margin-top: var(--space-2);
+    font-size: var(--text-sm);
+    font-style: normal;
+}
+
+@media (max-width: 639.98px) {
+    .article .article-image-figure {
+        margin-inline: calc(-1 * var(--space-4));
+    }
+
+    .article .article-image-credit {
+        padding-inline: var(--space-4);
+    }
+}
+
+/* minmax(0, ...) and min-width: 0: the text's longest unbreakable string
+   (a long URL as a link's text) must not widen the column past the
+   screen - it wraps (overflow-wrap: break-word) instead. From 900 px the
+   column is 44 rem (77 characters per line at 18 px in Noto Sans; rem,
+   not ch, so the width does not depend on the reader's font); at 1024 px
+   it fills the layout. */
+.article .article-content,
+.article .article-license {
+    min-width: 0;
+    max-width: 60ch;
 }
 
 .article .article-content {
-    grid-column: 2;
-    grid-row: 3;
+    font-size: var(--text-lg);
+}
+
+/* The article's text styles, on the article page only (the text pages,
+   /pages/about/ and others, have theirs under .text-page). Three
+   registers: the text 18 px; the voice of others one step smaller with
+   a light grey bar as its sign; the apparatus (footnotes) 14 px grey.
+   The colours (Dominik, 2026-12-30): orange for the structure the site
+   gives a text (the sign, the headings, the footnote references, the
+   list markers); the text colour for the words, the title included;
+   grey for the frame of other people's words and the apparatus. */
+
+/* The lead: the first paragraph, one step larger and bold; a lead written
+   as **...** stays bold and upright. */
+.article .article-content > p:first-of-type {
+    margin-bottom: var(--space-8);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.article .article-content > p:first-of-type strong {
+    font-style: normal;
+    font-weight: inherit;
+}
+
+.article .article-content h2,
+.article .article-content h3 {
+    color: var(--text);
+    font-style: normal;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+}
+
+.article .article-content h2 {
+    margin: var(--space-12) 0 var(--space-4);
+    color: var(--accent-text);
+    font-size: clamp(1.375rem, 1vw + 1rem, 1.625rem);   /* 22 → 26px */
+    font-weight: 800;
+}
+
+.article .article-content h3 {
+    margin: var(--space-8) 0 var(--space-2);
+    font-size: var(--text-xl);
+    font-weight: 700;
+}
+
+/* A heading right after the lead: the lead's own margin is enough. */
+.article .article-content > p:first-of-type + h2 {
+    margin-top: var(--space-8);
+}
+
+/* A block quote: upright in the text's colour, one step smaller, a heavy
+   light grey bar as its sign - other people's words in the grey of their
+   frame; --gray-light, not --text-rule, which glares as a bar this wide
+   in the dark theme. The text pages share it (.text-page); the base
+   blockquote serves the rest. */
+.article .article-content blockquote,
+.text-page .article-content blockquote {
+    margin: var(--space-8) 0;
+    padding: 0 0 0 var(--space-5);
+    border-left: var(--space-2) solid var(--gray-light);
+    color: var(--text);
     font-size: var(--text-base);
+    font-style: normal;
+    line-height: 1.6;
+}
+
+.article .article-content blockquote p,
+.text-page .article-content blockquote p {
+    margin: 0 0 var(--space-3);
+}
+
+.article .article-content blockquote p:last-child,
+.text-page .article-content blockquote p:last-child {
+    margin-bottom: 0;
+}
+
+/* A quote's source, 14 px grey under the quote, its text aligned with
+   the quote's (a transparent border as wide as the quote's bar, then the
+   same padding): the figcaption of a
+   quote with its source inside (render-blockquote.html) and the paragraph
+   after a quote in older texts (quote-source.html). The paragraph's
+   negative top margin collapses with the quote's bottom one to 12 px; the
+   figure takes the quote's outer margins, so a quote with a source sits
+   in the text as one without. */
+.article .article-content blockquote + .quote-source,
+.text-page .article-content blockquote + .quote-source {
+    margin: calc(var(--space-3) - var(--space-8)) 0 var(--space-8);
+    border-left: var(--space-2) solid transparent;
+    padding-left: var(--space-5);
+    color: var(--gray);
+    font-size: var(--text-sm);
+    font-style: normal;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.article .article-content blockquote + .quote-source a,
+.text-page .article-content blockquote + .quote-source a {
+    color: inherit;
+}
+
+.article .article-content figure.quote,
+.text-page .article-content figure.quote {
+    margin: var(--space-8) 0;
+}
+
+.article .article-content figure.quote > blockquote,
+.text-page .article-content figure.quote > blockquote {
+    margin: 0;
+}
+
+.article .article-content figure.quote > .quote-source,
+.text-page .article-content figure.quote > .quote-source {
+    margin: var(--space-3) 0 0;
+}
+
+.article .article-content .pullquote__icon {
+    width: 3.5rem;
+    height: 3.5rem;
+}
+
+.article .article-content .pullquote__text {
+    font-size: clamp(1.25rem, 1vw + 0.875rem, 1.5rem);   /* 20 → 24px */
+    letter-spacing: -0.01em;
+}
+
+/* Lists: the markers in the accent (Safari colours ::marker but keeps
+   its weight). */
+.article .article-content li::marker {
+    color: var(--accent-text);
+    font-weight: 700;
+}
+
+/* A rule in the text: short and grey. */
+.article .article-content hr {
+    width: 4rem;
+    margin: var(--space-8) 0;
+    border: 0;
+    border-top: 2px solid var(--text-rule);
+}
+
+/* Footnotes (Goldmark: sup > a.footnote-ref, then div.footnotes with an
+   hr and an ol): the reference orange and bold, the notes 14 px under a
+   short orange rule and the heading "Przypisy". */
+.article .article-content sup {
+    line-height: 0;
+}
+
+.article .article-content sup a {
+    padding: 0 0.1em;   /* keeps the number off the word's last letter */
+    color: var(--accent-text);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.article .article-content .footnotes {
+    margin-top: var(--space-12);
+    color: var(--gray-dark);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+}
+
+.article .article-content .footnotes hr {
+    margin: 0 0 var(--space-4);
+    border-top-color: var(--accent);
+}
+
+.article .article-content .footnotes ol {
+    margin: 0;
+    padding-left: var(--space-5);
+}
+
+.article .article-content .footnotes ol::before {
+    content: "Przypisy";
+    display: block;
+    margin: 0 0 var(--space-3) calc(-1 * var(--space-5));
+    color: var(--gray);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+/* Footnotes right after the author's own heading ("## Bibliografia"):
+   that heading names them, so no rule and no label, the notes under the
+   heading as a paragraph would be. */
+.article .article-content h2 + .footnotes {
+    margin-top: 0;
+}
+
+.article .article-content h2 + .footnotes hr,
+.article .article-content h2 + .footnotes ol::before {
+    display: none;
+}
+
+.article .article-content .footnotes li p {
+    margin: 0;
+}
+
+.article .article-content .footnotes li::marker {
+    color: var(--gray);
+}
+
+.article .article-content .footnote-backref {
+    color: var(--accent-text);
+    text-decoration: none;
+}
+
+/* The note on the authors (single.html): a rule, the heading ("O autorze",
+   "O autorach", "O redakcji"), the name as a link with the role under it,
+   the bio 14 px grey and upright - a note, not the text. Below 900 px after
+   the text, before the licence. */
+.author-note {
+    max-width: 60ch;
+    margin: var(--space-12) 0 0;
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--gray-light);
+    color: var(--gray-dark);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+}
+
+.author-note + .article-license {
+    margin-top: var(--space-8);
+}
+
+.author-note__heading {
+    margin: 0 0 var(--space-5);
+    color: var(--gray);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.author-note__person {
+    margin: 0 0 var(--space-8);
+}
+
+.author-note__person:last-child {
+    margin-bottom: 0;
+}
+
+.author-note__name {
+    margin: 0 0 var(--space-3);
+    color: var(--text);
+    font-size: var(--text-base);
+    line-height: 1.3;
+}
+
+.author-note__name a {
+    color: var(--text);
+    font-weight: 700;
+}
+
+.author-note__name a:hover {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.author-note__role {
+    display: block;
+    margin-top: var(--space-2);
+    color: var(--gray);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.author-note__bio {
+    margin: 0;
+}
+
+/* From 900 px two columns under the head and the panorama: the note in a
+   14 rem column beside the text's first lines, the text and the licence
+   in the second; an article with no note leaves the first column empty.
+   Explicit rows: the note's height does not push the text down. */
+@media (min-width: 900px) {
+    .article {
+        display: grid;
+        grid-template-columns: 14rem minmax(0, 1fr);
+        column-gap: var(--space-12);
+        align-items: start;
+    }
+
+    .article .article-content,
+    .article .article-license {
+        max-width: 44rem;
+    }
+
+    .article-header,
+    .article .article-image-figure {
+        grid-column: 1 / -1;
+    }
+
+    .article-header {
+        grid-row: 1;
+    }
+
+    .article .article-image-figure {
+        grid-row: 2;
+    }
+
+    .article .article-content,
+    .article .article-license {
+        grid-column: 2;
+    }
+
+    .article .article-content,
+    .author-note {
+        grid-row: 3;
+    }
+
+    .article .article-license {
+        grid-row: 4;
+    }
+
+    .author-note {
+        grid-column: 1;
+        max-width: none;
+        margin-top: var(--space-1);
+    }
 }
 
 .article .article-content > p:first-of-type::first-letter {
@@ -1242,6 +1704,9 @@ main,
     font-size: 4.5em;
     line-height: 0.75;
     float: left;
+    /* Optical nudges on the drop cap's glyph, in its own em so they scale
+       with it (5 and 4 px at the 20 px lead): the letter off the next
+       word, its top on the first line's cap height. */
     margin-right: 0.06em;
     margin-top: 0.04em;
     color: var(--text-soft);
@@ -1282,7 +1747,8 @@ main,
    (partials/feed-address.html).
    The newsletter in the 3 px accent frame of the "Następny numer"
    family (also around the form on /newsletter/), the other channels as
-   a list under accent rules, title left and content right from 640 px.
+   a list under short accent dashes, title left and content right from
+   640 px.
    ============================================================ */
 .subscribe-frame {
     margin: 0 0 var(--space-8);
@@ -1339,8 +1805,23 @@ main,
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-2);
-    padding: var(--space-3) 0 var(--space-8);
-    border-top: 3px solid var(--accent);
+    padding: 0 0 var(--space-8);
+}
+
+.subscribe-channel + .subscribe-channel {
+    margin-top: var(--space-2);
+}
+
+/* A short accent dash over each channel's title, not a rule across the
+   column: the full 3 px rule marks the issue level (the issue page,
+   /wydania/), and the channels are not one. */
+.subscribe-channel__head::before {
+    content: "";
+    display: block;
+    width: 3rem;
+    height: 3px;
+    margin-bottom: var(--space-3);
+    background: var(--accent);
 }
 
 .subscribe-channel:last-child {
@@ -1388,13 +1869,16 @@ main,
     font-weight: 700;
 }
 
+/* The links in the text's colour, underlined, as everywhere on the site:
+   the short dash over each channel stays the list's only orange. */
 .subscribe-links a {
-    color: var(--accent-text);
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .subscribe-links a:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    color: var(--accent-text);
 }
 
 .subscribe-links + p {
@@ -1465,7 +1949,6 @@ main,
     .subscribe-channel {
         grid-template-columns: minmax(0, 16.5rem) minmax(0, 1fr);
         gap: var(--space-2) var(--space-6);
-        padding-top: var(--space-4);
     }
 }
 
@@ -1501,7 +1984,7 @@ main,
     margin-bottom: var(--space-1);
 }
 
-/* Ink, not the orange of article titles: a notice's headline. */
+/* Ink, as an article's title: a notice's headline. */
 .cfp-title {
     color: var(--text);
     letter-spacing: 0;
@@ -1600,7 +2083,10 @@ main,
     padding-left: var(--space-4);
 }
 
-.cfp-body blockquote + p {
+/* A quote's source after the quote, or inside it as the figcaption of
+   render-blockquote.html. */
+.cfp-body blockquote + p,
+.cfp-body figure.quote > .quote-source {
     font-size: var(--text-sm);
     color: var(--gray);
     margin-bottom: var(--space-5);
@@ -2031,55 +2517,9 @@ main,
     }
 }
 
-@media (max-width: 768.98px) {
-    .article {
-        display: block;
-    }
-
-    /* Mobile order: edition → tags → date/title/author. Headline children stacked. */
-    .article-header {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-4);
-    }
-
-    .article-byline {
-        order: 1;
-        border-right: none;
-        padding-right: 0;
-    }
-
-    .article .article-tags {
-        order: 2;
-        flex-direction: row;
-        border-right: none;
-        padding-right: 0;
-    }
-
-    .article-headline {
-        order: 3;
-        align-self: stretch;
-    }
-
-    .article-image-figure {
-        margin-bottom: var(--space-8);
-    }
-
-    /* Mobile: bio off — too wide for narrow column.
-       Author hidden — duplicates headline author. */
-    .article-byline__bio,
-    .article-byline__author {
-        display: none;
-    }
-}
-
+/* The pull quote stays inside the text's column. */
 @media (min-width: 769px) {
-    .article .article-content {
-        padding-left: calc(2rem + var(--space-4));
-    }
-
     .article .article-content > .pullquote {
-        margin-left: calc(-6rem - var(--space-4));
         flex-direction: row;
         gap: var(--space-2);
     }
@@ -2305,6 +2745,8 @@ main,
         --gray-dark: lab(80% 0 0);
         --gray: lab(80% 0 0);
         --gray-light: lab(25% 0 0);
+        --tag-border: var(--gray);
+        --text-rule: var(--gray);
         --bg: var(--black);
         --text: lab(90% 0 0);
         --surface: var(--black);
@@ -2323,6 +2765,8 @@ main,
     --gray-dark: lab(80% 0 0);
     --gray: lab(80% 0 0);
     --gray-light: lab(25% 0 0);
+    --tag-border: var(--gray);
+    --text-rule: var(--gray);
     --bg: var(--black);
     --text: lab(90% 0 0);
     --surface: var(--black);
@@ -3276,6 +3720,28 @@ main,
    a compact row: the thumbnail in the card crop, the title, the authors;
    one column below 900 px, two from 900 px. */
 
+/* The sides as the article's above it (.article): the text 1rem from the
+   screen's edge on a phone. */
+.article-issue {
+    padding-inline: var(--space-2);
+}
+
+/* An article in no issue: the "Następny numer" block alone after it, at
+   the same sides. */
+.article + .next-issue {
+    margin-inline: var(--space-2);
+}
+
+@media (min-width: 1024px) {
+    .article-issue {
+        padding-inline: 0;
+    }
+
+    .article + .next-issue {
+        margin-inline: 0;
+    }
+}
+
 .article-issue__intro {
     margin: 0 0 var(--space-5);
     color: var(--gray);
@@ -3299,8 +3765,7 @@ main,
     border-top: 1px solid var(--gray-light);
 }
 
-.article-issue__item:first-child,
-.article-issue__item--current + .article-issue__item {
+.article-issue__item:first-child {
     border-top: 0;
 }
 
@@ -3363,8 +3828,7 @@ a.article-issue__row:hover .article-issue__title {
     text-transform: uppercase;
 }
 
-/* "czytasz" and "następny"; on the text being read in ink, as the
-   orange on the highlight is below 4.5:1 in the light theme. */
+/* "czytasz" and "następny". */
 .article-issue__mark {
     margin-left: var(--space-1);
     color: var(--accent-text);
@@ -3374,19 +3838,15 @@ a.article-issue__row:hover .article-issue__title {
     white-space: nowrap;
 }
 
-/* The text being read: in one column the highlight runs into the page's
-   8 px margin, so its thumbnail stays in line with the others. */
-.article-issue__item--current {
-    margin-inline: calc(-1 * var(--space-2));
-    padding-inline: calc(var(--space-2) - 4px) var(--space-2);
-    border-left: 4px solid var(--accent);
-    background: var(--surface-light);
+/* The text being read: a plain row, dimmed (not a link, aria-current) -
+   the eye goes to the texts not read yet; "czytasz" stays orange. */
+.article-issue__item--current .article-issue__picture {
+    opacity: 0.55;
 }
 
 .article-issue__item--current .article-issue__title,
-.article-issue__item--current .article-issue__authors,
-.article-issue__item--current .article-issue__mark {
-    color: var(--on-surface-light);
+.article-issue__item--current .article-issue__authors {
+    color: var(--gray);
 }
 
 .article-issue__whole {
@@ -3424,13 +3884,6 @@ a.article-issue__row:hover .article-issue__title {
 
     .article-issue__item--column {
         border-top: 0;
-    }
-
-    /* In two columns the highlight stays inside its column (the rules'
-       width): the row's content moves in instead. */
-    .article-issue__item--current {
-        margin-inline: 0;
-        padding-inline: var(--space-2);
     }
 }
 
@@ -3679,16 +4132,34 @@ a.article-issue__row:hover .article-issue__title {
 /* ============================================================
    ABOUT PAGE / TEAM CARDS
    ============================================================ */
-/* Known limitation: at 216 px /pages/about/ scrolls 74 px sideways with
-   the test content's team cards (the production content does not). */
 .team-section {
     margin-bottom: var(--space-12);
 }
 
+/* From 320 px every word of a section's title fits ("Współpracowali",
+   260 px at 32 px in Noto Sans), so none is split: Chromium's text-wrap:
+   balance with the body's break-word splits a word that would fit
+   ("Współpraco-wali" at 390 px), as in the article's title. */
+@media (min-width: 320px) {
+    .text-page .section-title {
+        overflow-wrap: normal;
+    }
+}
+
+/* The photo and the text side by side; the text moves under the photo
+   when less than 10 rem is left beside it (a narrow phone), so a long
+   name or role does not push the page sideways. min-width: 0 lets a
+   word longer than the column break instead. */
 .team-card {
     display: flex;
+    flex-wrap: wrap;
     gap: var(--space-6);
     align-items: flex-start;
+}
+
+.team-card > div {
+    flex: 1 1 10rem;
+    min-width: 0;
 }
 
 .team-card__photo,
