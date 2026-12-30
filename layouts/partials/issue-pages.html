@@ -1,0 +1,15 @@
+{{- /*
+  In: an issue page (content/wydania/). Out: its texts - the articles whose
+  edition is the page's file name - in the issue's order: the editorial
+  (artykul_glowny) first, then the texts with issue_order > 0 ascending, then
+  the rest in Hugo's default order (date, newest first, then title). A
+  missing issue_order, or the "" Decap saves for a cleared one, counts as
+  unnumbered; without numbers the order is the one from before issue_order.
+*/ -}}
+{{- $mainSlug := .Params.artykul_glowny -}}
+{{- $all := where site.RegularPages "Params.edition" .File.ContentBaseName -}}
+{{- $main := where $all "File.ContentBaseName" $mainSlug | first 1 -}}
+{{- $others := where $all "File.ContentBaseName" "ne" $mainSlug -}}
+{{- $numbered := sort (where $others "Params.issue_order" ">" 0) "Params.issue_order" -}}
+{{- $rest := complement $numbered $others -}}
+{{- return ($main | append $numbered | append $rest) -}}

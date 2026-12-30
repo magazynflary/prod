@@ -1,6 +1,7 @@
 {
   "id": "flary",
   "viewports": [
+    {"label": "phone-216", "width": 216, "height": 480},
     {"label": "phone-320", "width": 320, "height": 640},
     {"label": "phone-360", "width": 360, "height": 800},
     {"label": "phone-390", "width": 390, "height": 844},
@@ -10,11 +11,32 @@
     {"label": "desktop-1280", "width": 1280, "height": 900}
   ],
   "scenarios": [
-    {"label": "home", "url": "http://localhost:1313/", "hideSelectors": [".posts-grid"]},
+    {"label": "home", "url": "http://localhost:1313/"},
     {"label": "article-with-audio", "url": "http://localhost:1313/2026/03/20/reforma-czy-rewolucja-z-przypisami-redakcji/"},
+    {"label": "article-without-audio", "url": "http://localhost:1313/2026/03/12/jeden-podpis-bez-nawias%C3%B3w/"},
     {"label": "subscribe", "url": "http://localhost:1313/subskrybuj/"},
     {"label": "about", "url": "http://localhost:1313/pages/about/"},
     {"label": "editions", "url": "http://localhost:1313/wydania/"},
+    {"label": "issue", "url": "http://localhost:1313/wydania/2026-2/", "viewports": [
+      {"label": "phone-216", "width": 216, "height": 480},
+      {"label": "phone-270", "width": 270, "height": 600},
+      {"label": "phone-320", "width": 320, "height": 640},
+      {"label": "phone-390", "width": 390, "height": 844},
+      {"label": "tablet-768", "width": 768, "height": 1024},
+      {"label": "desktop-1280", "width": 1280, "height": 900}
+    ]},
+    {"label": "issue-next-target", "url": "http://localhost:1313/wydania/2026-2/#nr-2100-1", "viewports": [
+      {"label": "phone-320", "width": 320, "height": 640},
+      {"label": "tablet-768", "width": 768, "height": 1024},
+      {"label": "desktop-1280", "width": 1280, "height": 900}
+    ]},
+    {"label": "calls", "url": "http://localhost:1313/cfp/"},
+    {"label": "call", "url": "http://localhost:1313/cfp/praca-w-chmurze-nabor-testowy/"},
+    {"label": "articles", "url": "http://localhost:1313/artykuly/"},
+    {"label": "tag", "url": "http://localhost:1313/tags/praca/"},
+    {"label": "authors", "url": "http://localhost:1313/autorzy/"},
+    {"label": "author", "url": "http://localhost:1313/autorzy/anna-mrozek/"},
+    {"label": "newsletter-check-inbox", "url": "http://localhost:1313/newsletter/sprawdz-skrzynke/"},
     {"label": "newsletter", "url": "http://localhost:1313/newsletter/"},
     {"label": "privacy-policy", "url": "http://localhost:1313/polityka-prywatnosci/"},
     {"label": "nav-dark", "url": "http://localhost:1313/", "selectors": [".site-header", ".site-nav"], "onReadyScript": "interactions.js", "clickIfVisibleSelector": ".menu-toggle"},
@@ -25,13 +47,13 @@
       {"label": "desktop-1108", "width": 1108, "height": 800},
       {"label": "desktop-1280", "width": 1280, "height": 900}
     ]},
-    {"label": "nav-200", "url": "http://localhost:1313/", "selectors": ["viewport"], "hideSelectors": [".posts-grid"], "viewports": [{"label": "phone-200", "width": 200, "height": 400}]}
+    {"label": "nav-200", "url": "http://localhost:1313/", "selectors": ["viewport"], "viewports": [{"label": "phone-200", "width": 200, "height": 400}]}
   ],
   "scenarioDefaults": {
     "selectors": ["document"],
     "onBeforeScript": "theme.js",
     "theme": "dark",
-    "onReadyScript": "header-width.js",
+    "onReadyScript": "ready.js",
     "delay": 0,
     "misMatchThreshold": 0.1,
     "requireSameDimensions": true

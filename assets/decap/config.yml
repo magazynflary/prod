@@ -60,7 +60,7 @@ collections:
     fields:
       - {label: "Wydanie", name: "edition", widget: "relation", collection: "editions", value_field: "{{slug}}", search_fields: ["issue", "title"], display_fields: ["issue", "title"], required: false}
       # Orders texts inside the issue only (not Hugo's weight, which would reorder every list); a cleared field is saved as "".
-      - {label: "Kolejność w numerze", name: "issue_order", widget: "number", value_type: "int", min: 1, required: false, hint: "1 = pierwszy po słowie od redakcji; puste = po ponumerowanych, alfabetycznie"}
+      - {label: "Kolejność w numerze", name: "issue_order", widget: "number", value_type: "int", min: 1, required: false, hint: "1 = pierwszy po słowie od redakcji; puste = po ponumerowanych, od najnowszego"}
       - {label: "Autorzy", name: "author", widget: "relation", collection: "authors", search_fields: ["name"], value_field: "{{slug}}", display_fields: ["name"], multiple: true, required: false}
       - {label: "Tytuł", name: "title", widget: "string"}
       - label: "Stały adres (nadpisuje zwykły URL)"
@@ -102,7 +102,7 @@ collections:
     editor:
       preview: false
     fields:
-      - {label: "Numer", name: "issue", widget: "string", hint: "np.: 2026/1 – w naborze do tego numeru wpisz to samo w „Numer wydania”"}
+      - {label: "Numer", name: "issue", widget: "string", hint: "np.: 4 – w naborze do tego numeru wpisz to samo w „Numer wydania”"}
       - {label: "Tytuł", name: "title", widget: "string"}
       - {label: "Data wydania", name: "date", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss"}
       - {label: "Artykuł główny wydania", name: "artykul_glowny", widget: "relation", collection: "posts", value_field: "{{slug}}", search_fields: ["title"], display_fields: ["title"], required: false}
@@ -123,9 +123,11 @@ collections:
       preview: true
     fields:
       - {label: "Temat", name: "title", widget: "string"}
-      - {label: "Termin nadsyłania tekstów", name: "deadline", widget: "datetime", default: "", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", hint: "Nabór trwa do końca tego dnia; potem znika z paska i strony głównej, a zostaje w archiwum."}
+      - {label: "Termin nadsyłania tekstów", name: "deadline", widget: "datetime", default: "", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", hint: "Nabór trwa do końca tego dnia; potem znika z paska, blok na stronie głównej zostaje z informacją o zakończeniu naboru do wydania numeru (gdy wpisany jest „Numer wydania”), a nabór zostaje na liście naborów pod /cfp/."}
       - {label: "Numer wydania", name: "issue", widget: "string", required: false, hint: "Wpisz dokładnie tak jak pole „Numer” wydania, które powstanie z tego naboru, z tymi samymi znakami; wtedy archiwum naborów linkuje do numeru, który z niego powstał, a adres /wydania/ z tym numerem prowadzi do naboru, dopóki tego wydania nie ma"}
       - {label: "Planowany miesiąc wydania", name: "planned_release", widget: "string", required: false, hint: "np.: marzec 2027"}
+      - {label: "Objętość tekstów", name: "length", widget: "string", required: false, default: "do 2000–2500 słów", hint: "W ramce z faktami na stronie naboru; puste pole – bez tego wiersza"}
+      - {label: "Formy tekstów", name: "forms", widget: "string", required: false, default: "felieton, esej, reportaż, komentarz, recenzja", hint: "W ramce z faktami na stronie naboru; puste pole – bez tego wiersza"}
       - {label: "Podpis (autorzy)", name: "author", widget: "relation", collection: "authors", search_fields: ["name"], value_field: "{{slug}}", display_fields: ["name"], multiple: true, required: false}
       - {label: "Data publikacji", name: "date", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss"}
       - {label: "Wersja robocza", name: "draft", widget: "boolean", default: false}
@@ -174,7 +176,7 @@ collections:
       - {label: "Aktywny/-a", name: "is_active", widget: "boolean", default: true, hint: "Odznacz dla byłych współpracowników"}
       - {label: "W redakcji", name: "is_editor", widget: "boolean", default: false, hint: "Zaznacz jeśli należy do redakcji"}
       - {label: "Rola w redakcji", name: "role", widget: "string", required: false, hint: "np.: Redaktor naczelna, Publicysta"}
-      - {label: "Kolejność", name: "weight", widget: "number", value_type: "int", default: 1, hint: "Niższy numer = wyżej na liście"}
+      - {label: "Kolejność", name: "weight", widget: "number", value_type: "int", min: 1, default: 1, hint: "Niższy numer = wyżej na liście"}
       - {label: "Rok urodzenia", name: "birth_year", widget: "number", value_type: "int", required: false}
       - {label: "Bio", name: "bio", widget: "text", required: false}
       - {label: "Zdjęcie", name: "photo", widget: "image", required: false}

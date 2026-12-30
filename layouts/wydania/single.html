@@ -1,34 +1,48 @@
 {{ define "main" }}
-{{ $mainSlug := .Params.artykul_glowny }}
-{{ $allPages := where .Site.RegularPages "Params.edition" .File.ContentBaseName }}
-
-{{ $mainPages := where $allPages "File.ContentBaseName" $mainSlug | first 1 }}
-{{ $otherPages := where $allPages "File.ContentBaseName" "ne" $mainSlug }}
-
-{{- $mainPage := index $mainPages 0 -}}
-{{- $bannerFocus := "" -}}
-{{- with $mainPage -}}{{- $bannerFocus = .Params.image_focus_banner | default .Params.image_focus -}}{{- end -}}
-
-{{ if .Params.image }}
-<div class="edition-banner">
-    <div class="edition-banner__image-wrapper">
-        {{ partial "banner-image.html" (dict "page" . "class" "post-card__image edition-banner__image" "sizes" "100vw" "focus" $bannerFocus "loadingPriority" "high") }}
-    </div>
-    <div class="edition-card__title-bar">
-        {{ with .Params.issue }}<span class="post-card__issue">{{ partial "issue-label.html" . }}</span>{{ end }}
-        <time class="edition-banner__date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-        <h1 class="post-card__title">{{ .Title }}</h1>
-    </div>
+{{- /* The issue as a whole: the time axis, the head (the editorial is
+  its opening and "czytaj dalej"), every other text as a tile in the
+  issue's order (issue-pages.html), the issue's end and the compact
+  "Następny numer" block (next-issue.html), in every call state. An issue in
+  preparation (no text yet, newer than the current issue:
+  issues-with-texts.html) has only the axis and the head, which says so
+  (issue-head.html).
+  While the next issue comes from a call and has no issue page - the call
+  open, or after its deadline until the issue is out (cfp-upcoming.html) -
+  the page is wrapped in .issue-target with the id "nr-<N>", and the full
+  "Następny numer" block waits hidden under the axis: the axis's
+  dashed sign links to "#nr-<N>", and CSS (:target) then shows only the
+  axis and that block; the page's own sign on the axis links to "#",
+  back to the issue. The block's heading is an h1: the issue's own h1 is
+  hidden then, so each state has one. The issue itself is then the
+  reading-depth box (data-depth, reading-depth.js): hidden at "#nr-<N>",
+  it sends no "read 100 %" for an issue the reader did not see. */}}
+<div class="issue-page">
+{{- $target := partial "cfp-upcoming.html" . }}
+{{- with $target }}
+<div class="issue-target" id="{{ .anchor }}">
+{{- end }}
+{{ partial "issue-axis.html" . }}
+{{- with $target }}
+<div class="issue-target__next">{{ partial "next-issue.html" (dict "headingLevel" 1) }}</div>
+<div class="issue-target__issue" data-depth="100">
+{{- end }}
+{{ partial "issue-head.html" (dict "page" . "loadingPriority" "high") }}
+{{- $tiles := where (partial "issue-pages.html" .) "File.ContentBaseName" "ne" (.Params.artykul_glowny | default "") }}
+{{- with $tiles }}
+<h2 class="issue-list-heading">Artykuły</h2>
+<ul class="issue-tiles">
+    {{- range . }}
+    {{- partial "issue-tile.html" . }}
+    {{- end }}
+</ul>
+{{- end }}
+{{- if not (in (partialCached "issues-with-texts.html" . "issues-with-texts").newer .) }}
+{{ partial "issue-end.html" (dict "page" .) }}
+{{ partial "next-issue.html" (dict "form" "compact") }}
+{{- end }}
+{{- with $target }}
 </div>
-{{ end }}
-
-{{ $gridPages := $mainPages | append $otherPages }}
-
-{{ if $gridPages }}
-<div class="articles-grid">
-    {{ range $i, $page := $gridPages }}
-    {{ partial "post-card.html" (dict "page" $page "featured" (eq $i 0)) }}
-    {{ end }}
 </div>
-{{ end }}
+{{- end }}
+</div>
 {{ end }}

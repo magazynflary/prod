@@ -1,0 +1,49 @@
+{{- /*
+  In: a call-for-texts page. Out: the card of the issue made from it, for
+  the earlier calls on /cfp/ and the end of a closed call's page; "" when
+  the call has no issue set.
+  - The issue is out (cfp-issue-page.html): its cover in the card crop
+    (390:290, crop-vars.html), its sign (issue-sign.html: filled for the
+    newest issue, outlined for an older one), the month, the title - left
+    out when it equals the call's topic (cfp-topic.html; case and quotes
+    ignored), so the pair never reads "X -> X" - and "15 tekstów i słowo od
+    redakcji · Spis numeru →" (the count copies issue-end.html's lines:
+    change both).
+  - Not out yet (cfp-pending-card.html): a dashed frame in the cover's
+    cell with the dashed sign, "w przygotowaniu", the planned release if
+    the call has one ("planujemy na marzec 2027" when it is a month, else
+    as typed) and the subscribe link.
+*/ -}}
+{{- $call := . -}}
+{{- with $call.Params.issue -}}
+{{- $number := printf "%v" . -}}
+{{- with partial "cfp-issue-page.html" $call -}}
+{{- $issue := . -}}
+{{- $texts := partial "issue-pages.html" $issue -}}
+{{- $count := len $texts -}}
+{{- $hasEditorial := false -}}
+{{- with $issue.Params.artykul_glowny -}}
+  {{- with where $texts "File.ContentBaseName" . -}}{{- $hasEditorial = true -}}{{- $count = sub $count 1 -}}{{- end -}}
+{{- end -}}
+{{- $strip := `[„“”"]` -}}
+{{- $sameTitle := eq (lower (trim (replaceRE $strip "" $issue.Title) " ")) (lower (trim (replaceRE $strip "" (partial "cfp-topic.html" $call)) " ")) }}
+<div class="cfp-issue-card{{ if not $issue.Params.image }} cfp-issue-card--no-image{{ end }}">
+    {{- with $issue.Params.image }}
+    <div class="cfp-issue-card__picture">{{ partial "image.html" (dict "src" . "alt" "" "class" "cfp-issue-card__image" "style" (partial "crop-vars.html" (dict "page" $issue)) "sizes" "(max-width: 299px) 100vw, (max-width: 899px) 112px, 160px") }}</div>
+    {{- end }}
+    <div class="cfp-issue-card__text">
+        <p class="cfp-kicker cfp-issue-card__kicker">{{ with partial "issue-sign.html" $issue }}{{ partial "issue-sign-mark.html" (dict "sign" .) }}{{ end }} <time datetime="{{ $issue.Date.Format "2006-01" }}">{{ partial "month-name.html" $issue.Date }}</time></p>
+        {{- if not $sameTitle }}
+        <p class="cfp-issue-card__title"><a href="{{ $issue.RelPermalink }}">{{ $issue.Title }}</a></p>
+        {{- end }}
+        <p class="cfp-issue-card__meta">{{ partial "texts-count.html" $count }}{{ if $hasEditorial }} i słowo od redakcji{{ end }} · <a href="{{ $issue.RelPermalink }}">Spis numeru →</a></p>
+    </div>
+</div>
+{{- else }}
+{{- $title := printf "Numer %s" $number }}
+{{- with trim (string ($call.Params.planned_release | default "")) " " }}
+  {{- if partial "month-locative.html" . }}{{ $title = printf "%s, planujemy na %s" $title (lower .) }}{{ else }}{{ $title = printf "%s · planowane wydanie: %s" $title . }}{{ end }}
+{{- end }}
+{{ partial "cfp-pending-card.html" (dict "number" $number "page" $call "kicker" "w przygotowaniu" "title" $title "link" "Subskrybuj, damy znać o numerze →") }}
+{{- end }}
+{{- end -}}

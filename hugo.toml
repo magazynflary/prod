@@ -72,6 +72,9 @@ maxAge = 0
 
 [params]
 description = 'W trosce o dobro wspólne. Solidarni. Otwarci na dialog.'
+# The editors' address, the one place for it: the footer and the call for
+# texts page ("Gdzie wysłać", the send button). Empty = neither shows it.
+editorialEmail = 'redakcja@magazynflary.pl'
 
 [params.podcast]
 # The audio server's article -> recording list (audio-feed). CI overrides it

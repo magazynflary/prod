@@ -6,25 +6,27 @@
 {{ $byString := where $articles ".Params.author" $authorSlug -}}
 {{ $textArticles := intersect $articles (union $byList $byString) }}
 {{ $graphicsOnly := where $articles ".Params.image_credit_author" $authorSlug | complement $textArticles }}
-
-<header class="author-header">
-    {{ with .Params.photo }}{{ partial "image.html" (dict "src" . "alt" ($.Params.name | default $.Title) "class" "author-photo") }}{{ end }}
-    {{ with .Params.role }}<div class="article-meta">{{ . }}</div>{{ end }}
-    <h1 class="page-title">{{ .Params.name | default .Title }}</h1>
-    {{ with .Params.bio }}<p class="author-bio">{{ . }}</p>{{ end }}
-</header>
-
-{{ range slice (dict "title" "Artykuły" "pages" $textArticles) (dict "title" "Grafika" "pages" $graphicsOnly) }}
-    {{ $sectionTitle := .title }}
-    {{ with .pages }}
-    <h2 class="section-title">{{ $sectionTitle }}</h2>
-    <div class="posts-grid">
-        {{ range . }}{{ partial "post-card.html" (dict "page" .) }}{{ end }}
-    </div>
-    {{ end }}
-{{ end }}
-
-{{ if and (not $textArticles) (not $graphicsOnly) }}
+{{- /* The head as on a list of texts (list-head.html): the role as the
+  kicker, the name, the bio and one count for both lists, "4 teksty z 2
+  numerów", "32 ilustracje z 3 numerów"; then "Artykuły" and "Grafika",
+  each with its count and the issue page's tiles, and one end line. */ -}}
+{{- $count := partial "list-count.html" (dict "texts" $textArticles "illustrations" $graphicsOnly) }}
+<div class="list-page">
+{{ partial "list-head.html" (dict "photo" .Params.photo "kicker" .Params.role "title" (.Params.name | default .Title) "bio" .Params.bio "count" $count) }}
+{{- $eager := true }}
+{{- range slice (dict "title" "Artykuły" "pages" $textArticles "count" "texts-count.html") (dict "title" "Grafika" "pages" $graphicsOnly "count" "illustrations-count.html") }}
+{{- $sectionTitle := .title }}
+{{- $countPartial := .count }}
+{{- with .pages }}
+<h2 class="issue-list-heading">{{ $sectionTitle }} <small class="list-heading-count">{{ partial $countPartial (len .) }}</small></h2>
+{{ partial "list-tiles.html" (dict "pages" . "eager" $eager) }}
+{{- $eager = false }}
+{{- end }}
+{{- end }}
+{{- if or $textArticles $graphicsOnly }}
+{{ partial "list-end.html" $count }}
+{{- else }}
 <p class="no-posts">Brak artykułów tego autora.</p>
-{{ end }}
+{{- end }}
+</div>
 {{ end }}

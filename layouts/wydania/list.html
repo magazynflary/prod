@@ -1,26 +1,97 @@
 {{ define "main" }}
-{{ if .Pages }}
-<div class="editions-list">
-    {{ range .Pages }}
-    {{- $mainSlug := .Params.artykul_glowny -}}
-    {{- $mainPage := index (where $.Site.RegularPages "File.ContentBaseName" $mainSlug) 0 -}}
-    {{- $bannerFocus := "" -}}
-    {{- with $mainPage -}}{{- $bannerFocus = .Params.image_focus_banner | default .Params.image_focus -}}{{- end -}}
-    <article class="post-card edition-card">
-        <a href="{{ .Permalink }}" class="post-card__link">
-            <div class="post-card__image-wrapper">
-                {{ partial "banner-image.html" (dict "page" . "class" "post-card__image" "sizes" "100vw" "focus" $bannerFocus) }}
-            </div>
-            <div class="edition-card__title-bar">
-                {{ with .Params.issue }}<span class="post-card__issue">{{ partial "issue-label.html" . }}</span>{{ end }}
-                {{ if not .Date.IsZero }}<time class="edition-banner__date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>{{ end }}
-                <h3 class="post-card__title">{{ .Title }}</h3>
-            </div>
-        </a>
-    </article>
-    {{ end }}
+{{- /* /wydania/: the list of issues. The head, then the next issue as
+  the first row: the compact "Następny numer" block (next-issue.html) -
+  the open call's topic, deadline, planned release and both links; after
+  the last call's deadline until its issue is out, its topic, "Nabór
+  zakończony." and both links; or, with no call open (an issue page with
+  no text yet or not), the no-call state - then the issues. */ -}}
+{{- $withTexts := partialCached "issues-with-texts.html" . "issues-with-texts" }}
+<div class="issue-archive">
+<header class="issue-archive__head">
+    <h1 class="issue-archive__title">{{ .Title }}</h1>
+    <p class="issue-archive__sub">Kwartalnik: nowy numer co trzy miesiące, między numerami nabór tekstów.</p>
+</header>
+<div class="issue-archive__next">
+{{ partial "next-issue.html" (dict "form" "compact") }}
 </div>
-{{ else }}
-<p class="no-posts">Brak artykułów w tej sekcji.</p>
-{{ end }}
+{{- /* The issues with a text (issues-with-texts.html: an issue page with
+  no text yet is left out, as on the home page), newest first, under the
+  year of their date, "2026 · 3 numery". Each: the whole cover (its own
+  ratio, reserved before it loads; alt "" beside the title, as in the
+  issue's head; the original's width for sharp screens; only the first
+  cover drawn loads eagerly, whichever issue has it), the
+  sign (filled for the current issue, outlined for the others) and the
+  month, the title linking to the issue page, the editorial's opening as
+  in the issue's head (issue-head.html) and the count as at the issue's
+  end (issue-end.html), then "Spis numeru". Headings: h1 the page, h2 a
+  year, h3 an issue's title. */}}
+{{- with $withTexts.issues }}
+{{- $eager := true }}
+{{- $years := slice }}
+{{- range . }}{{ if not (in $years .Date.Year) }}{{ $years = $years | append .Date.Year }}{{ end }}{{ end }}
+{{- range $year := $years }}
+{{- $inYear := slice }}
+{{- range $withTexts.issues }}{{ if eq .Date.Year $year }}{{ $inYear = $inYear | append . }}{{ end }}{{ end }}
+<section class="issue-archive__year" aria-labelledby="issues-{{ $year }}">
+    <div class="issue-archive__year-head">
+        <h2 class="issue-archive__year-title" id="issues-{{ $year }}">{{ $year }}</h2>
+        <p class="issue-archive__year-count">{{ partial "issues-count.html" (len $inYear) }}</p>
+    </div>
+    <ol class="issue-archive__list">
+    {{- range $page := $inYear }}
+    {{- $texts := partial "issue-pages.html" $page }}
+    {{- $editorial := "" }}
+    {{- $count := len $texts }}
+    {{- with $page.Params.artykul_glowny }}
+    {{- range first 1 (where $texts "File.ContentBaseName" .) }}{{ $editorial = . }}{{ $count = sub $count 1 }}{{ end }}
+    {{- end }}
+        <li class="issue-archive__issue">
+            {{- with $page.Params.image }}
+            {{- /* A panorama (2.6:1 or wider) whole, at its own ratio; any
+              other cover cut to 2.6:1 at the card focus (crop-vars.html),
+              as in the issue's head from 900 px, so a portrait picture
+              cannot fill the screen. The ratio is on the frame, so the
+              space is kept before a lazy picture loads.
+              sizes: the column - the screen below 900 px (to its edges),
+              then less the page's edges, 1000 px at most. */}}
+            {{- $R := partial "image-ratio.html" . }}
+            {{- $class := "issue-archive__cover" }}
+            {{- $style := "" }}
+            {{- if ge $R 2.6 }}
+            {{- $style = printf "aspect-ratio: %.4f" $R }}
+            {{- else if gt $R 0.0 }}
+            {{- $class = printf "%s %s" $class "issue-archive__cover--cut" }}
+            {{- $style = printf "aspect-ratio: 2.6; %s" (partial "crop-vars.html" (dict "page" $page)) }}
+            {{- end }}
+            <div class="{{ $class }}"{{ with $style }} style="{{ . | safeCSS }}"{{ end }}>
+                {{ partial "image.html" (dict "src" . "alt" "" "class" "issue-archive__image" "sizes" "(max-width: 899px) 100vw, (max-width: 1023px) calc(100vw - 32px), (max-width: 1063px) calc(100vw - 64px), 1000px" "full" true "loadingPriority" (cond $eager "high" "")) }}
+            </div>
+            {{- $eager = false }}
+            {{- end }}
+            <div class="issue-archive__text">
+                <div class="issue-archive__name">
+                    <p class="issue-archive__kicker">
+                        {{- with partial "issue-sign.html" $page }}{{ partial "issue-sign-mark.html" (dict "sign" .) }} {{ end -}}
+                        <time datetime="{{ $page.Date.Format "2006-01" }}">{{ partial "month-name.html" $page.Date }}</time></p>
+                    <h3 class="issue-archive__issue-title"><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h3>
+                </div>
+                <div class="issue-archive__about">
+                    {{- with $editorial }}
+                    {{- $intro := .Summary | plainify }}
+                    {{- if trim $intro " \n\t" }}
+                    <p class="issue-archive__lead">{{ partial "polish-orphans.html" ($intro | truncate 400) }}</p>
+                    {{- end }}
+                    {{- end }}
+                    <p class="issue-archive__count">{{ partial "texts-count.html" $count }}{{ if $editorial }} i słowo od redakcji{{ end }} · <a href="{{ $page.RelPermalink }}">Spis numeru →</a></p>
+                </div>
+            </div>
+        </li>
+    {{- end }}
+    </ol>
+</section>
+{{- end }}
+{{- else }}
+<p class="no-posts">Nie ma jeszcze wydanych numerów.</p>
+{{- end }}
+</div>
 {{ end }}

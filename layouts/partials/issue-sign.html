@@ -1,0 +1,58 @@
+{{- /*
+  In: an article, an issue page (content/wydania/) or a call for texts.
+  Out: the issue's sign as a dict, or "" when the page belongs to no issue:
+    number  the issue's number as text (.Params.issue of the issue page, or
+            the call's issue),
+    label   "Nr N" (issue-label.html),
+    state   "current" - the newest issue page with a text, the first the
+                        home page lists (issues-with-texts.html);
+            "other"   - an older issue page;
+            "upcoming" - an issue page newer than the current one, with no
+                        text yet, or the open call's issue (cfp-open.html)
+                        with no issue page,
+    page    the issue page, or the open call for "upcoming" with no issue
+            page.
+  An article finds its issue page by edition = the issue page's file name.
+  A call finds it by issue (compared as text, as cfp-issue-page.html does); a
+  closed call with no issue page has no sign here - next-issue-sign.html
+  builds the same dict for the last call's issue ("upcoming", the call as
+  its page) from its deadline until that issue is out.
+*/ -}}
+{{- $issues := sort (where site.RegularPages "Type" "wydania") "Date" "desc" -}}
+{{- $issuePage := "" -}}
+{{- $sign := "" -}}
+{{- if eq .Type "wydania" -}}
+  {{- $issuePage = . -}}
+{{- else if eq .Section "cfp" -}}
+  {{- with .Params.issue -}}
+    {{- $number := printf "%v" . -}}
+    {{- range $issues -}}
+      {{- if eq (printf "%v" .Params.issue) $number -}}{{- $issuePage = . -}}{{- break -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $issuePage -}}
+    {{- $open := partialCached "cfp-open.html" . "cfp-open" -}}
+    {{- if and $open (eq $open .) .Params.issue -}}
+      {{- $number := printf "%v" .Params.issue -}}
+      {{- $sign = dict "number" $number "label" (partial "issue-label.html" $number) "state" "upcoming" "page" . -}}
+    {{- end -}}
+  {{- end -}}
+{{- else -}}
+  {{- with .Params.edition -}}
+    {{- range first 1 (where $issues "File.ContentBaseName" (printf "%v" .)) -}}{{- $issuePage = . -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- with $issuePage -}}
+  {{- with .Params.issue -}}
+    {{- $number := printf "%v" . -}}
+    {{- $withTexts := partialCached "issues-with-texts.html" . "issues-with-texts" -}}
+    {{- $state := "other" -}}
+    {{- if eq $issuePage $withTexts.current -}}
+      {{- $state = "current" -}}
+    {{- else if in $withTexts.newer $issuePage -}}
+      {{- $state = "upcoming" -}}
+    {{- end -}}
+    {{- $sign = dict "number" $number "label" (partial "issue-label.html" $number) "state" $state "page" $issuePage -}}
+  {{- end -}}
+{{- end -}}
+{{- return $sign -}}

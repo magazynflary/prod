@@ -23,7 +23,10 @@
           {{- $cover = printf `<img src="%s" alt="%s">` $large.Permalink $.Title }}
         {{- end }}
       {{- end }}
-      <description>{{ printf "<![CDATA[%s%s]]>" $cover .Content | safeHTML }}</description>
+      {{- /* A call's facts box (cfp-facts.html) is not in its body: before it. */}}
+      {{- $facts := "" }}
+      {{- if eq .Section "cfp" }}{{ $facts = partial "cfp-facts.html" . }}{{ end }}
+      <description>{{ printf "<![CDATA[%s%s%s]]>" $cover $facts .Content | safeHTML }}</description>
     </item>
     {{- end }}
   </channel>

@@ -8,63 +8,90 @@
        (params.podcast.feedURL; before it, links to the show on platforms that
        do not take an RSS address, params.podcast.platforms), then the
        profiles on social media (params.social). Empty settings leave their
-       section out. */ -}}
+       section out.
+       The newsletter sits in the accent frame of the "Następny numer" family
+       with the next issue's dashed sign in its kicker (next-issue-sign.html;
+       no sign when that issue is not known); the other channels follow as a
+       list, each under an accent rule, title left and content right from
+       640 px. One orange button on the page: the newsletter's. */ -}}
 {{- $nl := site.Params.newsletter | default dict }}
 {{- $nlPage := site.GetPage "/pages/newsletter" }}
 {{- $nlOpen := and $nl.url $nl.listuuid $nlPage }}
 <div class="text-page">
     <h1 class="text-page__title">{{ .Title }}</h1>
-    <div class="article-content">
+    <div class="article-content text-page__lead">
         {{ partial "polish-orphans.html" .Content }}
     </div>
 
     {{ if $nlOpen }}
     {{ with $nlPage }}
-    <section class="subscribe-panel" id="newsletter">
-        <h2 class="subscribe-panel__title">Newsletter</h2>
-        <p>Damy Ci znać o premierze każdego nowego numeru, a od czasu do czasu napiszemy też o innych ważnych sprawach.</p>
-        <a class="subscribe-button subscribe-panel__link" href="{{ .RelPermalink }}">Zapisz się</a>
+    <section class="subscribe-frame" id="newsletter" aria-labelledby="newsletter-title">
+        {{ partial "subscribe-kicker.html" . }}
+        <h2 class="subscribe-frame__title" id="newsletter-title">Newsletter: damy znać, gdy wyjdzie nowy numer</h2>
+        <p>Napiszemy o premierze każdego numeru, a od czasu do czasu o czymś innym ważnym: naborze tekstów, spotkaniu, zmianie w piśmie. Bez reklam i bez śledzenia.</p>
+        <a class="subscribe-button subscribe-frame__button" href="{{ .RelPermalink }}">Zapisz się do newslettera</a>
     </section>
     {{ end }}
     {{ end }}
 
-    <section class="subscribe-panel" id="artykuly">
-        <h2 class="subscribe-panel__title">Artykuły</h2>
-        <p>Wszystkie nowe artykuły w czytniku RSS, np. Feedly, Inoreader, NetNewsWire albo Thunderbird. Wklej w nim ten adres:</p>
-        {{ partial "feed-address.html" ("index.xml" | absURL) }}
+    <div class="subscribe-channels">
+    <section class="subscribe-channel" id="artykuly">
+        <div class="subscribe-channel__head">
+            <h2 class="subscribe-channel__title">Artykuły</h2>
+            <p class="subscribe-channel__label">RSS · każdy nowy tekst</p>
+        </div>
+        <div class="subscribe-channel__body">
+            <p>Każdy nowy tekst w Twoim czytniku RSS – Feedly, Inoreader, NetNewsWire albo Thunderbird. Wklej w nim ten adres:</p>
+            {{ partial "feed-address.html" (dict "url" ("index.xml" | absURL) "label" "Adres RSS artykułów") }}
+        </div>
     </section>
 
     {{ with site.Params.podcast.feedURL }}
-    <section class="subscribe-panel" id="podcast">
-        <h2 class="subscribe-panel__title">Podcast</h2>
-        {{- with site.Params.podcast.platforms }}
-        <p>Artykuły do słuchania, czytane głosem syntetycznym.</p>
-        <ul class="subscribe-panel__platforms">
-            {{ range . }}<li><a class="subscribe-button" href="{{ .url }}" rel="noopener">Słuchaj na {{ .name }}</a></li>
-            {{ end }}
-        </ul>
-        <p>Albo wklej ten adres w innej aplikacji podcastowej:</p>
-        {{- else }}
-        <p>Artykuły do słuchania, czytane głosem syntetycznym. Wklej ten adres w aplikacji podcastowej:</p>
-        {{- end }}
-        {{ partial "feed-address.html" . }}
-        <ul class="subscribe-panel__apps">
-            <li><strong>Apple Podcasts</strong> – Biblioteka, menu „…”, „Obserwuj program przez URL”.</li>
-            <li><strong>AntennaPod</strong> – „Dodaj podcast”, „Dodaj podcast przez adres RSS”.</li>
-            <li><strong>Pocket Casts</strong> – wklej adres w wyszukiwarce.</li>
-            <li><strong>Overcast</strong> – „+”, „Add URL”.</li>
-        </ul>
+    <section class="subscribe-channel" id="podcast">
+        <div class="subscribe-channel__head">
+            <h2 class="subscribe-channel__title">Podcast</h2>
+            <p class="subscribe-channel__label">Do słuchania</p>
+        </div>
+        <div class="subscribe-channel__body">
+            {{- with site.Params.podcast.platforms }}
+            <p>Teksty do słuchania, czytane głosem syntetycznym.</p>
+            <ul class="subscribe-links">
+                {{ range . }}<li><a href="{{ .url }}" rel="noopener">{{ .name }} →</a></li>
+                {{ end }}
+            </ul>
+            <p>W innej aplikacji podcastowej wklej ten adres:</p>
+            {{- else }}
+            <p>Teksty do słuchania, czytane głosem syntetycznym. W aplikacji podcastowej wklej ten adres:</p>
+            {{- end }}
+            {{ partial "feed-address.html" (dict "url" . "label" "Adres podcastu") }}
+            <details class="subscribe-how">
+                <summary>Jak dodać adres w aplikacji</summary>
+                <ul>
+                    <li><strong>Apple Podcasts</strong> – Biblioteka, menu „…”, „Obserwuj program przez URL”.</li>
+                    <li><strong>AntennaPod</strong> – „Dodaj podcast”, „Dodaj podcast przez adres RSS”.</li>
+                    <li><strong>Pocket Casts</strong> – wklej adres w wyszukiwarce.</li>
+                    <li><strong>Overcast</strong> – „+”, „Add URL”.</li>
+                </ul>
+            </details>
+        </div>
     </section>
     {{ end }}
 
     {{ with site.Params.social }}
-    <section class="subscribe-panel" id="media-spolecznosciowe">
-        <h2 class="subscribe-panel__title">Media społecznościowe</h2>
-        <ul class="subscribe-social">
-            {{ range . }}<li><a href="{{ .url }}" rel="me">{{ .name }}</a></li>
-            {{ end }}
-        </ul>
+    <section class="subscribe-channel" id="media-spolecznosciowe">
+        <div class="subscribe-channel__head">
+            <h2 class="subscribe-channel__title">Media społecznościowe</h2>
+            <p class="subscribe-channel__label">Na bieżąco</p>
+        </div>
+        <div class="subscribe-channel__body">
+            <p>Zapowiedzi numerów i pojedyncze teksty, gdy się ukazują.</p>
+            <ul class="subscribe-links">
+                {{ range . }}<li><a href="{{ .url }}" rel="me">{{ .name }} →</a></li>
+                {{ end }}
+            </ul>
+        </div>
     </section>
     {{ end }}
+    </div>
 </div>
 {{ end }}

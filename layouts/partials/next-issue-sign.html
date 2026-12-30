@@ -1,0 +1,27 @@
+{{- /*
+  In: site.Home (unused; for partialCached). Out: the next issue's sign
+  (issue-sign.html's dict, state "upcoming") or "" when that issue is not
+  known: the open call's issue while it is upcoming (cfp-open.html), else,
+  with no call, the oldest issue page with no text yet
+  (issues-with-texts.html), else the last call's issue from its deadline
+  until that issue is out (cfp-next-call.html's "number" and "published",
+  the issue /wydania/ names in "ogłosimy po wydaniu numeru N"; the call as
+  its page). Used by the "Następny numer" block (next-issue.html) and the
+  newsletter frame of /subskrybuj/ and /newsletter/ (pages/subscribe.html,
+  pages/newsletter.html).
+*/ -}}
+{{- $sign := "" -}}
+{{- with partialCached "cfp-open.html" site.Home "cfp-open" -}}
+  {{- with partial "issue-sign.html" . -}}{{- if eq .state "upcoming" -}}{{- $sign = . -}}{{- end -}}{{- end -}}
+{{- else -}}
+  {{- range last 1 (partialCached "issues-with-texts.html" site.Home "issues-with-texts").newer -}}
+    {{- with partial "issue-sign.html" . -}}{{- $sign = . -}}{{- end -}}
+  {{- end -}}
+  {{- if not $sign -}}
+    {{- $n := partial "cfp-next-call.html" (where site.RegularPages "Section" "cfp").ByDate.Reverse -}}
+    {{- if and $n.number (not $n.published) -}}
+      {{- $sign = dict "number" $n.number "label" (partial "issue-label.html" $n.number) "state" "upcoming" "page" $n.last -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $sign -}}

@@ -202,21 +202,31 @@
             </button>
         </div>
     </header>
-    {{- /* While a call for texts is open (cfp-open.html), its strip replaces "Pisz z nami". */}}
-    {{- with partialCached "cfp-open.html" . "cfp-open" }}
+    {{- /* While a call for texts is open (cfp-open.html), its strip replaces
+           "Pisz z nami"; the pages that show the call in full - its own page
+           and /cfp/ - have neither, nor has /cfp/ with no call open, whose
+           band says when the next one comes. */}}
+    {{- $openCall := partialCached "cfp-open.html" . "cfp-open" }}
+    {{- if or (and .IsSection (eq .Section "cfp")) (and $openCall (eq $openCall .)) }}
+    {{- else if $openCall }}
+    {{- with $openCall }}
+    {{- /* The deadline without its year: an open call's deadline is ahead,
+           so within a year of the build "10 stycznia" can only mean the
+           next one; further ahead the year stays. Known limitations: on a
+           deadline exactly a year after the build day the year is dropped;
+           next-issue.html repeats this date expression - change both. */}}
     {{- $deadline := time.AsTime .Params.deadline }}
-    <div class="header-banner">
-        <p>{{ .Title }} ·&nbsp;do <time datetime="{{ $deadline.Format "2006-01-02" }}">{{ $deadline | time.Format ":date_long" }}</time>
-            <a href="{{ .RelPermalink }}">Napisz dla nas</a>
-        </p>
+    <div class="cfp-strip" role="region" aria-label="Nabór tekstów">
+        <p><strong class="cfp-strip__sep">{{ .Title }}</strong> <span class="cfp-strip__deadline cfp-strip__sep">do <time datetime="{{ $deadline.Format "2006-01-02" }}">{{ $deadline.Day }}&nbsp;{{ if $deadline.Before (now.AddDate 1 0 0) }}{{ $deadline | time.Format "January" }}{{ else }}{{ $deadline | time.Format "January 2006" }}{{ end }}</time></span>
+            <a href="{{ .RelPermalink }}">Zasady naboru →</a></p>
     </div>
+    {{- end }}
     {{- else }}
-    <div class="header-banner">
-        <p>Pisz z nami. Myśl głośno.
-            {{ with site.GetPage "/pages/about" }}
-            <a href="{{ .Permalink }}">Dołącz do nas</a>
-            {{ end }}
-        </p>
+    <div class="cfp-strip" role="region" aria-label="Zaproszenie do pisania">
+        <p><strong>Pisz z&nbsp;nami.</strong> <span class="cfp-strip__sep">Myśl głośno.</span>
+            {{- with site.GetPage "/pages/about" }}
+            <a href="{{ .Permalink }}">Dołącz do nas →</a>
+            {{- end }}</p>
     </div>
     {{- end }}
 
@@ -228,7 +238,9 @@
         <div class="footer-inner">
             <span class="footer-text">&copy; {{ now.Year }} {{ .Site.Title }}</span>
             <span class="footer-quote">{{ .Site.Params.description }}</span>
-            <span class="footer-quote">Dołącz do nas: <a href="mailto:redakcja@magazynflary.pl" class="footer-email">redakcja@magazynflary.pl</a></span>
+            {{- with site.Params.editorialEmail }}
+            <span class="footer-quote">Dołącz do nas: <a href="mailto:{{ . }}" class="footer-email">{{ . }}</a></span>
+            {{- end }}
             {{- with site.GetPage "/pages/polityka-prywatnosci" }}
             <a href="{{ .RelPermalink }}" class="footer-quote footer-email">Polityka prywatności</a>
             {{- end }}

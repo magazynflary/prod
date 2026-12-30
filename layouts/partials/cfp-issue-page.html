@@ -1,0 +1,17 @@
+{{- /*
+  In: a call-for-texts page. Out: the issues page (content/wydania/) whose
+  .Params.issue equals the call's issue, compared as text - the issue made
+  from the call - or "" (no issue set, or that issue not published yet:
+  no issue page, or one with no text yet, issues-with-texts.html).
+*/ -}}
+{{- $issuePage := "" -}}
+{{- with .Params.issue -}}
+  {{- $number := printf "%v" . -}}
+  {{- range where site.RegularPages "Section" "wydania" -}}
+    {{- if eq (printf "%v" .Params.issue) $number -}}{{- $issuePage = . -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- with $issuePage -}}
+  {{- if not (in (partialCached "issues-with-texts.html" . "issues-with-texts").issues .) -}}{{- $issuePage = "" -}}{{- end -}}
+{{- end -}}
+{{- return $issuePage -}}

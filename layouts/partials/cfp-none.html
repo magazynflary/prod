@@ -1,0 +1,27 @@
+{{- /*
+  In: the calls for texts, newest first, none of them open. Out: the head
+  of /cfp/ with no call open - an accent band across the main column:
+  "Teraz nie prowadzimy naboru", one sentence on the next call, the
+  subscribe button and a link to the list of calls (#past-calls). From
+  the last call with a deadline (cfp-next-call.html):
+  - "do numeru N+1" when its issue N is a whole number, else left out;
+  - while issue N is not out the next call comes "po wydaniu numeru N",
+    with "które planujemy na marzec 2027" when the call's planned_release
+    is a month (month-locative.html), else "(planowane wydanie: ...)" as
+    typed, nothing when unset; once the issue is out, "wkrótce".
+*/ -}}
+{{- $n := partial "cfp-next-call.html" . -}}
+{{- $subscribe := "index.xml" | absURL -}}
+{{- with site.GetPage "/pages/subskrybuj" -}}{{- $subscribe = .RelPermalink -}}{{- end }}
+<section class="cfp-band" aria-labelledby="no-call">
+    <div class="cfp-band__inner">
+        <p class="cfp-kicker">Nabór tekstów</p>
+        <h1 class="cfp-band__title" id="no-call">Teraz nie prowadzimy naboru</h1>
+        <p class="cfp-band__lead">Następny{{ with $n.next }}, do numeru {{ . }},{{ end }} ogłosimy
+            {{- if and $n.number (not $n.published) }} po wydaniu numeru {{ $n.number }}
+            {{- with $n.planned }}{{ if partial "month-locative.html" . }}, które planujemy na {{ lower . }}{{ else }} (planowane wydanie: {{ . }}){{ end }}{{ end }}
+            {{- else }} wkrótce{{ end }}.</p>
+        <p class="cfp-band__actions"><a class="cfp-band__button" href="{{ $subscribe }}">Subskrybuj, damy znać o naborze →</a>
+            {{- if . }} <a href="#past-calls">Zobacz wszystkie nabory ↓</a>{{ end }}</p>
+    </div>
+</section>

@@ -1,0 +1,24 @@
+{{- /*
+  In: a free text that may start with a Polish month in the nominative, as
+  editors type a call's planned_release ("styczeń 2100", "Marzec 2027").
+  Out: the month in the locative with its preposition, and the year if
+  one follows: "w styczniu 2100", "we wrześniu", "w marcu 2027" (from
+  "marzec 2027 r."). "" when the text does not start with a month name or
+  anything but a year follows it ("wiosna 2027", "marzec lub kwiecień
+  2027", empty); the box then shows the text as typed. Any letter case.
+*/ -}}
+{{- $locative := dict "styczeń" "w styczniu" "luty" "w lutym" "marzec" "w marcu" "kwiecień" "w kwietniu" "maj" "w maju" "czerwiec" "w czerwcu" "lipiec" "w lipcu" "sierpień" "w sierpniu" "wrzesień" "we wrześniu" "październik" "w październiku" "listopad" "w listopadzie" "grudzień" "w grudniu" -}}
+{{- $out := "" -}}
+{{- $words := findRE `\S+` (strings.TrimSuffix "." (trim (string (. | default "")) " \t\n")) -}}
+{{- with $words -}}
+  {{- with index $locative (lower (index $words 0)) -}}
+    {{- $month := . -}}
+    {{- $rest := delimit (after 1 $words) " " -}}
+    {{- if eq $rest "" -}}
+      {{- $out = $month -}}
+    {{- else if findRE `^[0-9]{4}( ?r\.?)?$` $rest -}}
+      {{- $out = printf "%s %s" $month (substr $rest 0 4) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

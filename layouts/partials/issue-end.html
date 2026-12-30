@@ -1,0 +1,18 @@
+{{- /*
+  In: dict "page" (an issue page) and, optional, "issueLink" (true: link to
+  the issue's page, for a list of issues; else to /wydania/). Out: the line
+  that closes the issue's tiles: "Koniec numeru N. 15 tekstów i słowo od
+  redakcji · Wszystkie numery →".
+*/ -}}
+{{- $page := .page -}}
+{{- $texts := partial "issue-pages.html" $page -}}
+{{- $count := len $texts -}}
+{{- $hasEditorial := false -}}
+{{- with $page.Params.artykul_glowny -}}
+  {{- with where $texts "File.ContentBaseName" . -}}{{- $hasEditorial = true -}}{{- $count = sub $count 1 -}}{{- end -}}
+{{- end -}}
+{{- $number := $page.Params.issue | default "" | printf "%v" }}
+<p class="issue-end"><b>Koniec numeru{{ with $number }} {{ . }}{{ end }}.</b> {{ partial "texts-count.html" $count }}{{ if $hasEditorial }} i słowo od redakcji{{ end }} ·
+    {{- if .issueLink }} <a href="{{ $page.RelPermalink }}">Strona numeru{{ with $number }} {{ . }}{{ end }} →</a>
+    {{- else }}{{ with site.GetPage "/wydania" }} <a href="{{ .RelPermalink }}">Wszystkie numery →</a>{{ end }}
+    {{- end }}</p>

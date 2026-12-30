@@ -1,26 +1,22 @@
 {{ define "main" }}
-{{- /* /cfp/: the open call in full (cfp-open.html), then every other call,
-       newest first. */ -}}
+{{- /* /cfp/: the open call in full (cfp-open.html), then the earlier
+       calls, newest first, as pairs "call -> issue" (cfp-past.html), all in
+       the call's column (.cfp-page). With no call open: a band across the
+       column (cfp-none.html), then every call as a timeline, headed by the
+       planned next call once the last call's issue is out (while it is
+       being made, that call is the active one). */ -}}
 {{- $open := partialCached "cfp-open.html" . "cfp-open" -}}
 {{- $calls := (where site.RegularPages "Section" "cfp").ByDate.Reverse -}}
-{{- $past := $calls -}}
 {{ with $open }}
-{{- $past = $calls | complement (slice .) -}}
-{{ partial "cfp-article.html" . }}
+<div class="cfp-page">
+{{ partial "cfp-article.html" (dict "page" . "more" false) }}
+{{ partial "cfp-past.html" (dict "calls" ($calls | complement (slice .)) "title" "Wcześniejsze nabory" "rhythm" true) }}
+</div>
 {{ else }}
-<h1 class="page-title">Nabory tekstów</h1>
-<p class="no-posts">Teraz nie prowadzimy naboru tekstów.</p>
-{{ end }}
-
-{{ with $past }}
-<h2 class="section-title">Wcześniejsze nabory</h2>
-<ul class="cfp-archive">
-    {{ range . }}
-    <li>
-        <a href="{{ .Permalink }}">{{ .Title }}</a>
-        {{ partial "cfp-details.html" . }}
-    </li>
-    {{ end }}
-</ul>
+{{ partial "cfp-none.html" $calls }}
+<div class="cfp-page cfp-page--none">
+{{- $next := partial "cfp-next-call.html" $calls }}
+{{ partial "cfp-past.html" (dict "calls" $calls "title" "Nabory" "planned" (cond (and $next.published $next.next) $next "")) }}
+</div>
 {{ end }}
 {{ end }}

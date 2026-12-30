@@ -1,0 +1,27 @@
+{{- /*
+  In: the calls for texts, newest first. Returns a dict on the next call,
+  from the last call with a deadline ("last"; "" when there is none), for
+  the band of /cfp/ with no call open (cfp-none.html) and its planned row
+  (cfp-past.html):
+  - "number": the last call's issue as typed ("" when unset);
+  - "next": that number + 1 when it is a whole number ("do numeru 4"); ""
+    for any other number ("2100/1", "09": a leading zero would make Hugo's
+    int read it as octal and fail); whether issue N+1 already exists is
+    not checked;
+  - "published": true once that issue is out (cfp-issue-page.html: its
+    issue page has a text);
+  - "planned": the call's planned_release, trimmed ("" when unset).
+*/ -}}
+{{- $last := "" -}}
+{{- range . -}}{{- if and (not $last) .Params.deadline -}}{{- $last = . -}}{{- end -}}{{- end -}}
+{{- $number := "" -}}
+{{- $next := "" -}}
+{{- $published := false -}}
+{{- $planned := "" -}}
+{{- with $last -}}
+  {{- $number = printf "%v" (.Params.issue | default "") -}}
+  {{- if findRE `^(0|[1-9][0-9]*)$` $number -}}{{- $next = add (int $number) 1 -}}{{- end -}}
+  {{- if partial "cfp-issue-page.html" . -}}{{- $published = true -}}{{- end -}}
+  {{- $planned = trim (string (.Params.planned_release | default "")) " " -}}
+{{- end -}}
+{{- return dict "last" $last "number" $number "next" $next "published" $published "planned" $planned -}}

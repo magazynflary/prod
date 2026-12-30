@@ -1,0 +1,79 @@
+{{- /*
+  In: an article. Out, when its edition leads to an issue page
+  (issue-sign.html) that lists it (issue-pages.html), the block after the
+  article (its licence), outside the
+  <article>: "W tym numerze" - one sentence naming the
+  issue, then every text of the issue as a row in the issue's order
+  (thumbnail in the card crop, title, authors). The text being read is
+  marked "czytasz" (aria-current, not a link), the next one "następny";
+  after the last text the next one is the first (the editorial, if the
+  issue has one). Then "Cały numer N →" and the compact "Następny numer"
+  block (next-issue.html), in every call state. Otherwise nothing.
+  The rows run down the first column, then the second, from 900 px:
+  --rows on the list is the number of rows per column.
+*/ -}}
+{{- $page := . -}}
+{{- with partial "issue-sign.html" $page -}}
+{{- $issue := .page -}}
+{{- $number := .number -}}
+{{- $texts := cond (eq $issue.Type "wydania") (partial "issue-pages.html" $issue) slice -}}
+{{- $at := -1 -}}
+{{- range $i, $text := $texts -}}
+  {{- if eq $text $page -}}{{- $at = $i -}}{{- end -}}
+{{- end -}}
+{{- if ge $at 0 -}}
+{{- $count := len $texts -}}
+{{- $next := cond (gt $count 1) (mod (add $at 1) $count) -1 -}}
+{{- $hasEditorial := false -}}
+{{- with $issue.Params.artykul_glowny -}}
+  {{- if eq (index $texts 0).File.ContentBaseName . -}}{{- $hasEditorial = true -}}{{- end -}}
+{{- end -}}
+{{- $isEditorial := and $hasEditorial (eq $at 0) -}}
+{{- $others := cond $hasEditorial (sub $count 1) $count -}}
+{{- $rows := div (add $count 1) 2 -}}
+<div class="article-issue">
+<nav class="article-issue__toc" aria-labelledby="article-issue-title">
+    <h2 class="issue-list-heading" id="article-issue-title">W tym numerze</h2>
+    <p class="article-issue__intro">
+    {{- if $isEditorial -}}
+        To słowo od redakcji otwiera numer {{ $number }} <a href="{{ $issue.RelPermalink }}">„{{ $issue.Title }}”</a> ({{ partial "month-name.html" $issue.Date }})
+        {{- with $others }}, w którym {{ if in (slice "tekst" "tekstów") (index (split (partial "texts-count.html" .) " ") 1) }}jest{{ else }}są{{ end }} {{ partial "texts-count.html" . }}{{ end }}.
+    {{- else -}}
+        {{- $rest := sub $others 1 -}}
+        Ten tekst ukazał się w numerze {{ $number }} <a href="{{ $issue.RelPermalink }}">„{{ $issue.Title }}”</a> ({{ partial "month-name.html" $issue.Date }})
+        {{- if gt $rest 1 }}, razem z {{ $rest }} innymi{{ if $hasEditorial }} i słowem od redakcji{{ end }}
+        {{- else if eq $rest 1 }}, razem z jednym innym tekstem{{ if $hasEditorial }} i słowem od redakcji{{ end }}
+        {{- else if $hasEditorial }}, razem ze słowem od redakcji
+        {{- end }}.
+    {{- end -}}
+    </p>
+    <ul class="article-issue__list" style="--rows: {{ $rows }}">
+        {{- range $i, $text := $texts }}
+        {{- $current := eq $i $at }}
+        {{- $class := "article-issue__item" }}
+        {{- if $current }}{{ $class = printf "%s %s" $class "article-issue__item--current" }}{{ end }}
+        {{- if eq $i $rows }}{{ $class = printf "%s %s" $class "article-issue__item--column" }}{{ end }}
+        <li class="{{ $class }}"{{ if $current }} aria-current="page"{{ end }}>
+            {{- if $current }}<div class="article-issue__row">{{ else }}<a class="article-issue__row" href="{{ $text.RelPermalink }}">{{ end }}
+                <div class="article-issue__picture">
+                    {{- with $text.Params.image }}{{ partial "image.html" (dict "src" . "alt" "" "class" "article-issue__image" "style" (partial "crop-vars.html" (dict "page" $text)) "sizes" "(max-width: 299px) 72px, (max-width: 899px) 96px, 128px") }}{{ end -}}
+                </div>
+                <div class="article-issue__text">
+                    <h3 class="article-issue__title">{{ $text.Title }}
+                        {{- if $current }} <span class="article-issue__mark">czytasz</span>
+                        {{- else if eq $i $next }} <span class="article-issue__mark">następny</span>
+                        {{- end }}</h3>
+                    {{- with partial "article-authors.html" $text }}
+                    <p class="article-issue__authors">{{ partial "author-names.html" (dict "authors" . "plain" true) }}</p>
+                    {{- end }}
+                </div>
+            {{ if $current }}</div>{{ else }}</a>{{ end }}
+        </li>
+        {{- end }}
+    </ul>
+    <p class="article-issue__whole"><a href="{{ $issue.RelPermalink }}">Cały numer {{ $number }} →</a></p>
+</nav>
+{{ partial "next-issue.html" (dict "form" "compact") }}
+</div>
+{{- end -}}
+{{- end -}}
