@@ -78,7 +78,7 @@
         {{- else }}
         <p class="issue-head__sig"><b>{{ partial "texts-count.html" $count }}</b>
             {{- with $editorial }} i słowo od redakcji
-            {{- with partial "article-authors.html" . }}: <b>{{ partial "author-names.html" (dict "authors" . "plain" true) }}</b>{{ end }} · <a href="{{ .RelPermalink }}">czytaj dalej</a>
+            {{- with partial "article-authors.html" . }}: <b>{{ partial "author-names.html" (dict "authors" . "plain" true) }}</b>{{ end }}&nbsp;· <a href="{{ .RelPermalink }}">czytaj dalej</a>
             {{- end }}</p>
         {{- end }}
     </div>

@@ -4,4 +4,4 @@
   Wszystkie numery →".
 */ -}}
 <p class="issue-end"><b>Koniec listy.</b> {{ . }}
-    {{- with site.GetPage "/wydania" }} · <a href="{{ .RelPermalink }}">Wszystkie numery →</a>{{ end }}</p>
+    {{- with site.GetPage "/wydania" }}&nbsp;· <a href="{{ .RelPermalink }}">Wszystkie numery →</a>{{ end }}</p>

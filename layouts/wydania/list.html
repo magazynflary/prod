@@ -82,7 +82,7 @@
                     <p class="issue-archive__lead">{{ partial "polish-orphans.html" ($intro | truncate 400) }}</p>
                     {{- end }}
                     {{- end }}
-                    <p class="issue-archive__count">{{ partial "texts-count.html" $count }}{{ if $editorial }} i słowo od redakcji{{ end }} · <a href="{{ $page.RelPermalink }}">Spis numeru →</a></p>
+                    <p class="issue-archive__count">{{ partial "texts-count.html" $count }}{{ if $editorial }} i słowo od redakcji{{ end }}&nbsp;· <a href="{{ $page.RelPermalink }}">Spis numeru →</a></p>
                 </div>
             </div>
         </li>

@@ -14,7 +14,7 @@
       {{- $minutes = math.Max 1 (math.Round (div (float .) 60)) | int -}}
     {{- end -}}
 <div class="article-audio">
-    <span class="article-audio__label">Posłuchaj artykułu{{ with $minutes }} · {{ . }} min{{ end }}</span>
+    <span class="article-audio__label">Posłuchaj artykułu{{ with $minutes }}&nbsp;· {{ . }} min{{ end }}</span>
     <audio class="article-audio__player" controls preload="none" src="{{ . }}"></audio>
     <span class="article-audio__unavailable" hidden>Nagranie jest chwilowo niedostępne.</span>
     {{- with site.GetPage "/pages/subskrybuj" }}

@@ -79,12 +79,12 @@
     <p class="next-issue__kicker">Następny numer w przygotowaniu</p>
     {{- with $call }}
     {{- $deadline := time.AsTime .Params.deadline }}
-    <p class="next-issue__line"><b>{{ partial "cfp-topic.html" . }}</b> · nabór tekstów do <time datetime="{{ $deadline.Format "2006-01-02" }}">{{ $deadline.Day }}&nbsp;{{ $deadline | time.Format "January 2006" }}</time>
-        {{- with $month }} · planujemy {{ . }}{{ else }}{{ with $planned }} · planowane wydanie: {{ . }}{{ end }}{{ end }}</p>
+    <p class="next-issue__line"><b>{{ partial "cfp-topic.html" . }}</b>&nbsp;· nabór tekstów do <time datetime="{{ $deadline.Format "2006-01-02" }}">{{ $deadline.Day }}&nbsp;{{ $deadline | time.Format "January 2006" }}</time>
+        {{- with $month }}&nbsp;· planujemy {{ . }}{{ else }}{{ with $planned }}&nbsp;· planowane wydanie: {{ . }}{{ end }}{{ end }}</p>
     <p class="next-issue__links"><a href="{{ .RelPermalink }}">Temat i zasady naboru →</a>
         <a href="{{ $subscribe }}">Subskrybuj, damy znać o numerze →</a></p>
     {{- else }}{{ with $closed }}
-    <p class="next-issue__line"><b>{{ partial "cfp-topic.html" . }}</b> · Nabór zakończony.</p>
+    <p class="next-issue__line"><b>{{ partial "cfp-topic.html" . }}</b>&nbsp;· Nabór zakończony.</p>
     <p class="next-issue__links"><a href="{{ $subscribe }}">Subskrybuj, damy znać o numerze →</a>
         <a href="{{ .RelPermalink }}">Temat numeru →</a></p>
     {{- else }}
@@ -96,7 +96,7 @@
 </section>
 {{- else }}
 <section class="next-issue next-issue--full" aria-labelledby="{{ $id }}">
-    <p class="next-issue__kicker">{{ with $sign }}{{ partial "issue-sign-mark.html" (dict "sign" .) }} {{ end }}<span>Następny numer · {{ with $month }}planujemy {{ . }}{{ else }}w przygotowaniu{{ end }}</span></p>
+    <p class="next-issue__kicker">{{ with $sign }}{{ partial "issue-sign-mark.html" (dict "sign" .) }} {{ end }}<span>Następny numer&nbsp;· {{ with $month }}planujemy {{ . }}{{ else }}w przygotowaniu{{ end }}</span></p>
     {{- with $call }}
     {{- $deadline := time.AsTime .Params.deadline }}
     {{ printf "<h%d class=\"next-issue__title\" id=\"%s\">" $level $id | safeHTML }}{{ partial "cfp-topic.html" . }}{{ printf "</h%d>" $level | safeHTML }}

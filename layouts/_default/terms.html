@@ -1,9 +1,25 @@
 {{ define "main" }}
+{{- /* /tags/: the lists' head ("Spis", "Tagi", "59 tagów w 36 tekstach z 3
+  numerów, od najczęstszego"), then every tag as an outlined chip with its
+  number of texts inside, the most frequent first. */ -}}
 {{ if .Data.Terms }}
-<div class="tags-list">
-    {{ range .Data.Terms.ByCount }}
-    <a href="{{ .Page.Permalink }}" class="tag tag--link tag--lg">{{ .Page.Title }} ({{ .Count }})</a>
-    {{ end }}
+{{- $terms := .Data.Terms.ByCount }}
+{{- $texts := slice }}
+{{- range $terms }}{{ $texts = $texts | union .Pages }}{{ end }}
+{{- $n := len $terms }}
+{{- $tagWord := "tagów" }}
+{{- if eq $n 1 }}{{ $tagWord = "tag" }}
+{{- else if and (ge (mod $n 10) 2) (le (mod $n 10) 4) (not (and (ge (mod $n 100) 12) (le (mod $n 100) 14))) }}{{ $tagWord = "tagi" }}{{ end }}
+{{- /* list-count.html's line less its "N tekstów": " z 3 numerów", " z numeru 2" or nothing. */}}
+{{- $issues := strings.TrimPrefix (partial "texts-count.html" (len $texts)) (partial "list-count.html" (dict "texts" $texts)) }}
+{{- $count := printf "%d %s w %d %s%s, od najczęstszego" $n $tagWord (len $texts) (cond (eq (len $texts) 1) "tekście" "tekstach") $issues }}
+<div class="list-page">
+{{ partial "list-head.html" (dict "kicker" "Spis" "title" "Tagi" "count" $count) }}
+<div class="tag-chips tag-chips--index">
+    {{- range $terms }}
+    <a href="{{ .Page.Permalink }}" class="tag-chip">{{ .Page.Title }} <small class="tag-chip__count">{{ .Count }}</small></a>
+    {{- end }}
+</div>
 </div>
 {{ else }}
 <p class="no-posts">Brak tagów.</p>

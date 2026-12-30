@@ -36,13 +36,13 @@
         {{- if not $sameTitle }}
         <p class="cfp-issue-card__title"><a href="{{ $issue.RelPermalink }}">{{ $issue.Title }}</a></p>
         {{- end }}
-        <p class="cfp-issue-card__meta">{{ partial "texts-count.html" $count }}{{ if $hasEditorial }} i słowo od redakcji{{ end }} · <a href="{{ $issue.RelPermalink }}">Spis numeru →</a></p>
+        <p class="cfp-issue-card__meta">{{ partial "texts-count.html" $count }}{{ if $hasEditorial }} i słowo od redakcji{{ end }}&nbsp;· <a href="{{ $issue.RelPermalink }}">Spis numeru →</a></p>
     </div>
 </div>
 {{- else }}
 {{- $title := printf "Numer %s" $number }}
 {{- with trim (string ($call.Params.planned_release | default "")) " " }}
-  {{- if partial "month-locative.html" . }}{{ $title = printf "%s, planujemy na %s" $title (lower .) }}{{ else }}{{ $title = printf "%s · planowane wydanie: %s" $title . }}{{ end }}
+  {{- if partial "month-locative.html" . }}{{ $title = printf "%s, planujemy na %s" $title (lower .) }}{{ else }}{{ $title = printf "%s · planowane wydanie: %s" $title . }}{{ end }}
 {{- end }}
 {{ partial "cfp-pending-card.html" (dict "number" $number "page" $call "kicker" "w przygotowaniu" "title" $title "link" "Subskrybuj, damy znać o numerze →") }}
 {{- end }}
