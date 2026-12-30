@@ -21,6 +21,10 @@ Szlachetna zasada, że wszyscy mają prawa, regularnie zatrzymuje się w połowi
 
 Włodkowic miał rację w 1415 roku. De las Casas miał rację w 1550 roku. Nikt ich nie słuchał przez odpowiednio długi czas — do momentu, kiedy słuchanie zaczęło leżeć w interesie silniejszych.
 
+> Prawo naturalne nie pyta o wyznanie: obowiązuje także tych, którzy w nie nie wierzą.
+
+(Redakcja testowa, 2026, s. 12)
+
 Redakcja testowa wyróżnia trzy etapy tej drogi:
 
 1. **Teoria** — zasada zostaje zapisana i wszyscy się z nią zgadzają.
@@ -31,7 +35,7 @@ Redakcja testowa wyróżnia trzy etapy tej drogi:
 
 > Prawo, które obowiązuje tylko wtedy, gdy nikomu nie przeszkadza, jest raczej życzeniem niż prawem.
 >
-> Tak przynajmniej mówi fikcyjny protokół z posiedzenia redakcji.
+> – fikcyjny protokół z posiedzenia redakcji testowej
 
 ## Wniosek redakcji testowej
 
