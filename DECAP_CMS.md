@@ -178,7 +178,7 @@ Znane ograniczenia:
 - Na stronie naboru każdy akapit zaraz pod cytatem wygląda jak źródło.
 - Na stronach tekstowych akapit pod cytatem nie jest rozpoznawany jako źródło (tylko źródło w cytacie).
 
-**Dla programistów:** źródło w cytacie `layouts/_default/_markup/render-blockquote.html` (na każdej stronie), źródło pod cytatem `layouts/partials/quote-source.html` (wołany tylko w `layouts/_default/single.html`); wygląd w `assets/css/style.css`: SINGLE ARTICLE (lead, cytat, przypisy: `.footnotes ol::before`, `h2 + .footnotes`), `.text-page` i `.cfp-body`. Nagłówki stron tekstowych: `layouts/pages/_markup/render-heading.html` (tylko sekcja `pages`; artykuły i inne strony mają nagłówki Goldmarka). Spis treści: `layouts/pages/page.html` (z nagłówków strony, `.Fragments`); opis strony: `layouts/partials/page-description.html`.
+**Dla programistów:** zasady wyglądu wspólne dla całej strony (linki, nagłówki sekcji, kolumna tekstu, ramki, znak numeru) opisuje `PLAN_PROJEKTU.md`, „Wygląd”. Źródło w cytacie `layouts/_default/_markup/render-blockquote.html` (na każdej stronie), źródło pod cytatem `layouts/partials/quote-source.html` (wołany tylko w `layouts/_default/single.html`); wygląd w `assets/css/style.css`: SINGLE ARTICLE (lead, cytat, przypisy: `.footnotes ol::before`, `h2 + .footnotes`), `.text-page` i `.cfp-body` (treść naboru dzieli z artykułem reguły akapitów, list, śródtytułów i cytatu). Nagłówki stron tekstowych: `layouts/pages/_markup/render-heading.html` (tylko sekcja `pages`; artykuły i inne strony mają nagłówki Goldmarka). Spis treści: `layouts/pages/page.html` (z nagłówków strony, `.Fragments`); opis strony: `layouts/partials/page-description.html`.
 
 ## Autorzy artykułu
 
@@ -189,6 +189,15 @@ Znane ograniczenia:
 **Stary zapis jednego autora** (`author: jan-kowalski` zamiast `author: [jan-kowalski]`) jest przestarzały. Strona pokazuje taki artykuł tak samo, ale build wypisuje ostrzeżenie, a w CMS pole „Autorzy” jest dla niego puste. Wybierz autora ponownie i zapisz.
 
 **Pole „Kolejność w numerze”** (artykuły) porządkuje teksty tylko wewnątrz numeru; puste pole znaczy „bez ustawionej kolejności”. Strona numeru, strona główna i „W tym numerze” pod artykułem pokazują najpierw słowo od redakcji, potem teksty z numerem od 1 w górę, potem teksty bez numeru, od najnowszego (`layouts/partials/issue-pages.html`).
+
+**Gdzie widać osobę z kolekcji „Autorzy”:**
+- `/autorzy/` - lista osób, które mają opublikowany tekst albo ilustrację do cudzego tekstu; każdy wiersz prowadzi do strony osoby. Kogoś bez tekstu i bez ilustracji na liście nie ma (Dominik, 2026-12-31), więc nowo dodany autor pojawia się na niej dopiero z pierwszym opublikowanym tekstem albo ilustracją; podpis pod naborem się nie liczy. Kolejność jest alfabetyczna, według nazwiska, czyli ostatniego wyrazu pola „Imię i nazwisko”, a „Redakcja” stoi na końcu. Pola „Aktywny/-a”, „W redakcji” i „Kolejność” nie zmieniają tej listy.
+- O nas - wszystkie osoby, także bez tekstów. „Aktywny/-a” i „W redakcji” decydują, w której części strony jest osoba, a „Kolejność” - na którym miejscu w tej części (niższy numer wyżej, przy równych według nazwiska). Nazwisko jest linkiem do strony osoby tylko wtedy, gdy osoba jest na liście `/autorzy/`.
+
+Znane ograniczenia:
+- Spacja wpisana po nazwie autora zbiorowego („Redakcja ”) dodaje na O nas kartę „Redakcja” wśród osób.
+
+**Dla programistów:** teksty i ilustracje osoby wybiera jedno miejsce, `layouts/partials/author-works.html`; korzystają z niego strona osoby (`layouts/autorzy/single.html`), lista `/autorzy/` (`layouts/autorzy/list.html`) i linki na O nas (`layouts/partials/team-card.html`). Kolejność na O nas ustala `layouts/pages/about.html`.
 
 ## Wydania
 
@@ -206,6 +215,8 @@ Kolekcja „Wydania” to numery magazynu. Artykuł należy do numeru przez swoj
 - strona numeru: nad okładką oś numerów (ostatnie numery, a na stronie starszego numeru jego sąsiedzi i bieżący; „Wszystkie numery →” prowadzi do `/wydania/`), okładka, kafelki, „Koniec numeru N” i mały blok „Następny numer”;
 - `/wydania/`: mały blok „Następny numer”, potem wszystkie numery;
 - pod artykułem: „W tym numerze” - wszystkie teksty numeru po kolei, czytany oznaczony „czytasz”, następny „następny”, potem „Cały numer N →” i mały blok „Następny numer”.
+
+**Wypełniony znak „Nr N”** znaczy „jesteś w tym numerze” (Dominik, 2026-12-31). Wypełnione są: okładka na stronie numeru, znak tego numeru na jej osi, znak nad tytułem artykułu z numeru i, na stronie głównej, okładka bieżącego numeru, bo strona główna otwiera się jego treścią. Wszędzie indziej (kafelki, `/wydania/`, karty przy naborach) znak jest w obrysie, a znak numeru w przygotowaniu jest przerywany i nigdy nie jest wypełniony; kliknięty na osi dostaje jasne tło.
 
 **Wydanie bez tekstów**, nowsze od bieżącego numeru, jest „w przygotowaniu”: strona główna je pomija, a jego strona ma tylko oś i okładkę ze zdaniem „Numer w przygotowaniu. Teksty pojawią się tutaj po wydaniu.”. Bieżącym numerem staje się wtedy, gdy ma pierwszy opublikowany tekst. Wydania tworzy się dopiero w dniu wydania (Dominik, 2026-12-22).
 
@@ -230,7 +241,7 @@ Kolekcja „Nabory tekstów” to ogłoszenia naboru tekstów do kolejnych numer
 - „Data publikacji” - kolejność naborów: gdy otwartych jest kilka, na pasku, na stronie głównej i pod `/cfp/` jest najnowszy, a pozostałe otwarte stoją pod `/cfp/` w „Wcześniejszych naborach”, ze swoim przyszłym terminem.
 - „Obrazek wyróżniający”, kadrowanie i autor obrazka - jak w artykułach.
 - „Opis” - tekst bloku na stronie głównej (bez niego początek treści) i opis dla wyszukiwarek i podglądów linku, także `/cfp/`, gdy nabór jest otwarty.
-- „Treść” - pełne ogłoszenie na stronie naboru.
+- „Treść” - pełne ogłoszenie na stronie naboru. Akapity, listy, śródtytuły (`##`, `###`) i cytaty wyglądają tak jak w artykule.
 
 Nabory są też w kanale RSS strony, razem z artykułami.
 
@@ -256,6 +267,7 @@ Znane ograniczenia:
 - Przycisk „Wyślij tekst do <dzień miesiąc>” na stronie naboru nie ma roku, nawet przy terminie za ponad rok.
 - Nabór, z którego numer nigdy nie wyjdzie, na zawsze pokazuje „powstanie” i numer „w przygotowaniu”.
 - Zdanie o rytmie naborów pod `/cfp/` jest w kodzie (`layouts/partials/cfp-past.html`); gdy rytm się zmieni, trzeba je zmienić tam.
+- W treści naboru pierwszy akapit nie jest leadem, a przypisy nie dostają napisu „Przypisy”, inaczej niż w artykule.
 
 **Dla programistów:** który nabór jest otwarty: `layouts/partials/cfp-open.html` (wołany przez `partialCached`), chwila zamknięcia: `layouts/partials/cfp-expiry.html`; pasek w `layouts/_default/baseof.html` (tam też nagłówek `/cfp/` z tytułem, opisem i obrazkiem otwartego naboru), blok „Następny numer” `layouts/partials/next-issue.html` (stany i miejsca w jego nagłówku; znak numeru `next-issue-sign.html`, stan po terminie `cfp-upcoming.html`, ostatni nabór `cfp-next-call.html`), strona naboru `layouts/partials/cfp-article.html` i `cfp-facts.html`, sekcja `layouts/cfp/` (bez naboru `cfp-none.html`, lista `cfp-past.html`). `editorialEmail` w `hugo.toml` to adres w stopce, w wierszu „Gdzie wysłać” i na przycisku „Wyślij tekst” (dwa ostatnie tylko przy otwartym naborze); pusty ukrywa wszystkie trzy. `/next-due.json` (`layouts/index.nextdue.json`) to najbliższa chwila, w której strona zmienia się bez commita; sprawdzenie co godzinę w `.github/workflows/deploy.yml` buduje, gdy ta chwila nadeszła, według `scripts/next-due-check.py` (test: `tests/test_next_due_check.py`). Przekierowania `/wydania/<numer>/`: `layouts/partials/cfp-issue-redirects.html` (wołany z `layouts/index.html`). Prefiks `cfp` jest zarezerwowany dla pola „Stały adres”: `pattern` w `assets/decap/config.yml` i `tests/reference-integrity/url_collisions_test.go`. Nie ma `content/cfp/_index.md`, bo Decap pokazałby go w „Nabory tekstów” jako nabór (tytuł sekcji: `[params.sectionTitles]` w `hugo.toml`). Strona testowa (piaskownica) nie ma harmonogramu, więc testowy otwarty nabór (`content-test/cfp/`) ma termin daleko w przyszłości.
 
@@ -282,6 +294,9 @@ Nagrania nie leżą w tym repo, tylko na serwerze `audio.magazynflary.pl`. Feed 
 **Opis odcinka:** aplikacje podcastowe pokazują pole „Opis dla wyszukiwarek”, poprzedzone nazwiskiem autora. Bez niego pokazują lead, czyli pierwszy akapit artykułu (ten pogrubiony na stronie), więc warto je wypełnić, i to **przed wrzuceniem nagrania**. Późniejsze poprawki tytułu i opisu trafiają do feedu w kilka minut, ale część aplikacji (np. Pocket Casts) zapamiętuje odcinek przy pierwszym pobraniu i dalej pokazuje starą wersję.
 
 **Odtwarzacz na stronie artykułu:** artykuł z nagraniem dostaje pod tytułem odtwarzacz „Posłuchaj artykułu · N min”. Strona sprawdza listę nagrań według harmonogramu „co godzinę”, który GitHub w praktyce uruchamiał 1-3 razy dziennie (2026-11-26..12-10), i przebudowuje się wtedy, gdy lista się zmieniła (albo gdy kończy się nabór tekstów, zob. „Nabory tekstów”), więc odtwarzacz może pojawić się dopiero po kilku godzinach od wrzucenia pliku (od razu, jeśli w międzyczasie ktoś coś opublikuje). Jeśli w czasie buildu serwer audio nie odpowiada, strona korzysta z listy z poprzedniego buildu i odtwarzacze nie znikają. Gdy nagranie zostanie usunięte, odtwarzacz znika przy najbliższym buildzie, a do tego czasu po kliknięciu pokazuje „Nagranie jest chwilowo niedostępne”.
+
+Znane ograniczenia:
+- Prostokątny obrys odtwarzacza jest tylko dla przeglądarek, które znają pseudoelement paska odtwarzacza z Chromium, `::-webkit-media-controls-enclosure` (reguła `.article-audio__player` w `assets/css/style.css`).
 
 **Coś się nie pojawia?**
 - `https://audio.magazynflary.pl/episodes.json`: `episodes` to przypisane nagrania, `not_in_feed` to pliki poza feedem z powodem, `warnings` to uwagi do artykułów (np. brak opisu).
