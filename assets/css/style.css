@@ -23,6 +23,9 @@
     --accent: #e58c23;
     --accent-dark: lab(56.78% 29.64 64.71);
     --accent-text: lab(45% 32 62);
+    /* The accent at 22 % over the page's background, in both themes: the
+       chosen issue in preparation (.issue-target). */
+    --accent-tint: rgb(229 140 35 / 0.22);
     --focus: var(--accent-text);
     /* Header: light in the light theme, black in the dark one; the logo is
        inline SVG (partials/site-logo.html), so its subtitle and outline
@@ -44,7 +47,6 @@
     --text-rule: var(--gray-light);
     --bg: lab(98% 0 0);
     --text: var(--black);
-    --text-soft: lab(70% 0 0);
     --surface: lab(100% 0 0);
     --surface-light: lab(85% 0 15);
     --on-surface-light: var(--black);
@@ -81,6 +83,10 @@
     /* Layout */
     --max-width: 1280px;
     --content-width: 720px;
+    /* The column of a long text - an article's, a text page's, a call's:
+       about 74 characters per line at 18 px in Noto Sans. rem, not ch, so
+       the width does not depend on the reader's font. */
+    --reading-width: 40rem;
     --card-image-aspect: 390/290;
     --banner-aspect: 1200/350;
 
@@ -213,11 +219,106 @@ a {
     transition: color var(--transition);
 }
 
+/* Two forms of a link. In a sentence: underlined, in the colour of the
+   text around it (grey in grey text). Before a:hover, which has the same
+   specificity and must win. Two keep their colour under the pointer, from
+   a later rule of their own: .cfp-facts a and .newsletter-form__note a.
+   On the facts box, and in the note's reduced opacity, the accent text
+   colour is under 4.5:1 in the light theme. */
+.article-content a,
+.article-image-credit a,
+.article-issue__intro a,
+.article-license a,
+.cfp-body a,
+.cfp-facts a,
+a.footer-email,
+.list-head__bio a,
+.newsletter-form__note a,
+.page-toc a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* A list of links, not a sentence: no text around them to follow. */
+.page-toc a {
+    color: var(--text);
+}
+
 a:hover {
     color: var(--accent-text);
 }
 
+
+/* An action of its own, with the arrow ("Spis numeru →"): bold, in the
+   accent text colour, underlined only under the pointer. Titles and names
+   on a tile stay plain: the whole tile is their link. A name that is the
+   link itself (.author-note__name a, .team-card__name a) is bold in the
+   text's colour, underlined only under the pointer. Two actions have a
+   form of their own, for contrast, underlined in the text's colour: the
+   call strip's (.cfp-strip a) and "Zobacz wszystkie nabory ↓" in the
+   accent band (.cfp-band__actions a). */
+.article-audio__subscribe,
+.article-issue__whole a,
+.cfp-issue-card__meta a,
+.cfp-links a,
+.cfp-more a,
+.cfp-pair__meta a,
+.issue-archive__count a,
+.issue-axis__all,
+.issue-end a,
+.issue-feed__more a,
+.issue-head__sig a,
+.newsletter-other a,
+.next-issue__links a,
+.subscribe-links a {
+    color: var(--accent-text);
+    font-weight: 700;
+    text-underline-offset: 3px;
+}
+
+.article-audio__subscribe:hover,
+.article-issue__whole a:hover,
+.cfp-issue-card__meta a:hover,
+.cfp-links a:hover,
+.cfp-more a:hover,
+.cfp-pair__meta a:hover,
+.issue-archive__count a:hover,
+.issue-axis__all:hover,
+.issue-end a:hover,
+.issue-feed__more a:hover,
+.issue-head__sig a:hover,
+.newsletter-other a:hover,
+.next-issue__links a:hover,
+.subscribe-links a:hover {
+    text-decoration: underline;
+}
+
+/* Arrow links are a target at least 24 px high (WCAG 2.2, 2.5.8). The
+   negative margin takes the padding back where the link is a block or a
+   flex or grid item; in a line of text neither moves the lines. */
+.article-audio__subscribe,
+.article-issue__whole a,
+.cfp-band__actions a:not(.cfp-band__button),
+.cfp-issue-card__meta a,
+.cfp-links a,
+.cfp-more a,
+.cfp-pair__meta a,
+.cfp-strip a,
+.issue-archive__count a,
+.issue-axis__all,
+.issue-end a,
+.issue-feed__more a,
+.issue-head__sig a,
+.newsletter-other a,
+.next-issue__links a,
+.subscribe-links a {
+    padding-block: var(--space-1);
+    margin-block: calc(-1 * var(--space-1));
+}
+
 .subscribe-button,
+.cfp-send,
 .tag--link {
     color: var(--on-accent);
     background: var(--accent);
@@ -225,15 +326,22 @@ a:hover {
 }
 
 .subscribe-button:hover,
+.cfp-send:hover,
 .tag--link:hover {
     color: var(--on-accent);
     background: var(--accent-dark);
 }
 
-.subscribe-button {
-    padding: var(--space-3) var(--space-6);
+/* The filled button of the framed blocks: a link (/subskrybuj/, the end
+   of a call) or the newsletter form's submit button. */
+.subscribe-button,
+.cfp-send {
+    display: inline-block;
+    max-width: 100%;
+    padding: var(--space-3) var(--space-5);
     font: inherit;
     font-weight: 700;
+    line-height: 1.5;
     border: none;
     cursor: pointer;
 }
@@ -282,8 +390,8 @@ a:hover {
    (.cfp-strip__sep) ends in a no-break space and "·" from ::after, so a
    wrapped line ends with the "·" and the next one starts with a word;
    below 353 px each part takes its own line without them.
-   The link in the accent text colour in both themes, as in the design,
-   although on this surface it is below 4.5:1 in the light theme. */
+   The link in the strip's text colour, bold and underlined: the accent
+   text colour is only 3.7:1 on this surface in the light theme. */
 .cfp-strip {
     background: var(--surface-light);
     color: var(--on-surface-light);
@@ -300,16 +408,18 @@ a:hover {
 
 .cfp-strip a,
 .cfp-strip a:hover {
-    color: var(--accent-text);
+    color: inherit;
 }
 
 .cfp-strip a {
     font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
     white-space: nowrap;
 }
 
 .cfp-strip a:hover {
-    text-decoration: underline;
+    text-decoration-thickness: 2px;
 }
 
 .cfp-strip__deadline {
@@ -728,34 +838,44 @@ main,
     }
 }
 
-/* The text of a text page: the article's column (44 rem) and the site's
-   section-title motif for its headings ("Redakcja" on O nas,
-   "Wcześniejsze nabory" on /cfp/): orange, a 2 px line to the right edge,
-   one rank below the section title (24-28 px / 800 against 32 px / 900).
+/* The text of a text page: the article's column (--reading-width) and the site's
+   section-title motif for its headings ("Redakcja" on O nas): orange, a
+   2 px line to the right edge, one rank below the section title (24-28 px
+   / 800 against 32 px / 900). It is the head of every part of a text; the
+   channels on /subskrybuj/ have its type without the line, as an article's
+   h2; the head of a list is .issue-list-heading.
    The article keeps its own lead, drop cap, footnotes and headings. The
    grid lets the heading's column shrink below its longest word, as in
    .section-title; on a narrow screen the line shrinks to nothing.
-   The 44 rem holds for everything but the headings: a heading's line runs
+   The column holds for everything but the headings: a heading's line runs
    to the page's edge (--content-width), where "Redakcja"'s line and the
    team cards under it end on O nas. */
 .text-page .article-content {
     min-width: 0;
 }
 
-/* border-box: the 44 rem includes a block's own padding and border (a
-   list's indent, a quote's bar), so its lines are as long as in a 44 rem
-   column. */
+/* border-box: the width includes a block's own padding and border (a
+   list's indent, a quote's bar), so its lines are as long as in a column
+   of that width. */
 .text-page .article-content > :not(h2) {
     box-sizing: border-box;
-    max-width: 44rem;
+    max-width: var(--reading-width);
 }
 
 .text-page .article-content h2,
-.text-page .article-content h3 {
+.text-page .article-content h3,
+.subscribe-channel .subscribe-channel__title {
     font-style: normal;
     line-height: 1.25;
     letter-spacing: -0.01em;
     text-wrap: balance;
+}
+
+.text-page .article-content h2,
+.subscribe-channel .subscribe-channel__title {
+    color: var(--accent-text);
+    font-size: clamp(1.5rem, 0.75vw + 1.25rem, 1.75rem);   /* 24 → 28px */
+    font-weight: 800;
 }
 
 .text-page .article-content h2 {
@@ -764,13 +884,10 @@ main,
     align-items: center;
     gap: var(--space-4);
     margin: var(--space-12) 0 var(--space-4);
-    color: var(--accent-text);
-    font-size: clamp(1.5rem, 0.75vw + 1.25rem, 1.75rem);   /* 24 → 28px */
-    font-weight: 800;
 }
 
 /* --gray-light, as the section title's line ("Redakcja" on the same
-   page): --text-rule is as bright as the text in the dark theme
+   page): --text-rule is nearly as bright as the text in the dark theme
    (Dominik, 2026-12-30). */
 .text-page .article-content h2::after {
     content: "";
@@ -817,7 +934,7 @@ main,
    under the title at every width, in the apparatus register (14 px grey,
    the label as the footnotes' "Przypisy"), two columns from 640 px. */
 .page-toc {
-    max-width: 44rem;
+    max-width: var(--reading-width);
     margin: 0 0 var(--space-8);
     color: var(--gray-dark);
     font-size: var(--text-sm);
@@ -845,16 +962,6 @@ main,
     break-inside: avoid;
 }
 
-.page-toc a {
-    color: var(--text);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
-.page-toc a:hover {
-    color: var(--accent-text);
-}
-
 @media (min-width: 640px) {
     .page-toc ol,
     .page-toc ul {
@@ -875,7 +982,7 @@ main,
 /* A page whose text is only its head (/subskrybuj/, the newsletter
    pages): the lead at body size, a little apart from what follows; rem,
    not ch, so the width does not depend on the reader's font. After
-   .text-page .article-content, whose 44 rem it narrows. */
+   .text-page .article-content, whose column it narrows. */
 .text-page .text-page__lead {
     max-width: 36rem;
     margin-bottom: var(--space-8);
@@ -1073,7 +1180,7 @@ main,
     display: inline-block;
 }
 
-/* The default section list (_default/list.html: /autorzy/, /pages/): bare cards; hide chrome around the title. */
+/* The default section list (_default/list.html: /pages/): bare cards; hide chrome around the title. */
 :is(.articles-grid) :is(.post-card__excerpt, .post-card__date, .post-card__byline-sep) {
     display: none;
 }
@@ -1112,22 +1219,15 @@ main,
     color: var(--gray);
 }
 
-.article-image-credit a {
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-}
-
-.article-image-credit a:hover {
-    color: var(--accent-text);
-}
-
-/* Article Content Typography */
-.article-content {
+/* The long text of an article, a text page and a call (.cfp-body): 18 px,
+   the body's line height (1.7), its paragraphs and lists. */
+.article-content,
+.cfp-body {
     font-size: var(--text-lg);
 }
 
-.article-content p {
+.article-content p,
+.cfp-body p {
     margin-bottom: var(--space-6);
     letter-spacing: -0.01rem;
 }
@@ -1142,22 +1242,20 @@ main,
 }
 
 .article-content ul,
-.article-content ol {
+.article-content ol,
+.cfp-body ul,
+.cfp-body ol {
     margin-bottom: var(--space-6);
     padding-left: var(--space-6);
 }
 
-.article-content li {
+.article-content li,
+.cfp-body li {
     margin-bottom: var(--space-2);
 }
 
 .article-content img {
     margin: var(--space-8) 0;
-}
-
-.article-content a {
-    text-decoration: underline;
-    text-underline-offset: 3px;
 }
 
 .article-license {
@@ -1171,7 +1269,7 @@ main,
 
 /* The article page: the head across the full width (the issue's sign and
    title, the title, "authors · date", the tags), then the panorama, then
-   the text at 18 px, 44 rem wide from 900 px (style below). */
+   the text at 18 px in the column of --reading-width (style below). */
 .article-header {
     margin-bottom: var(--space-5);
 }
@@ -1359,18 +1457,24 @@ main,
 
 /* minmax(0, ...) and min-width: 0: the text's longest unbreakable string
    (a long URL as a link's text) must not widen the column past the
-   screen - it wraps (overflow-wrap: break-word) instead. From 900 px the
-   column is 44 rem (77 characters per line at 18 px in Noto Sans; rem,
-   not ch, so the width does not depend on the reader's font); at 1024 px
-   it fills the layout. */
+   screen - it wraps (overflow-wrap: break-word) instead. At 900 px the
+   column beside the authors' note is narrower than --reading-width
+   (596 px); it has its full width from 944 px. From 900 px the licence is
+   as wide as the text, on narrower screens as the authors' note. */
 .article .article-content,
 .article .article-license {
     min-width: 0;
-    max-width: 60ch;
+    max-width: var(--reading-width);
 }
 
 .article .article-content {
     font-size: var(--text-lg);
+}
+
+@media (max-width: 899.98px) {
+    .article .article-license {
+        max-width: 60ch;
+    }
 }
 
 /* The article's text styles, on the article page only (the text pages,
@@ -1396,8 +1500,11 @@ main,
     font-weight: inherit;
 }
 
+/* The headings, also of a call's text (.cfp-body). */
 .article .article-content h2,
-.article .article-content h3 {
+.article .article-content h3,
+.cfp-body h2,
+.cfp-body h3 {
     color: var(--text);
     font-style: normal;
     line-height: 1.25;
@@ -1405,14 +1512,16 @@ main,
     text-wrap: balance;
 }
 
-.article .article-content h2 {
+.article .article-content h2,
+.cfp-body h2 {
     margin: var(--space-12) 0 var(--space-4);
     color: var(--accent-text);
     font-size: clamp(1.375rem, 1vw + 1rem, 1.625rem);   /* 22 → 26px */
     font-weight: 800;
 }
 
-.article .article-content h3 {
+.article .article-content h3,
+.cfp-body h3 {
     margin: var(--space-8) 0 var(--space-2);
     font-size: var(--text-xl);
     font-weight: 700;
@@ -1426,10 +1535,11 @@ main,
 /* A block quote: upright in the text's colour, one step smaller, a heavy
    light grey bar as its sign - other people's words in the grey of their
    frame; --gray-light, not --text-rule, which glares as a bar this wide
-   in the dark theme. The text pages share it (.text-page); the base
-   blockquote serves the rest. */
+   in the dark theme. The text pages (.text-page) and the calls (.cfp-body)
+   share it; the base blockquote serves the rest. */
 .article .article-content blockquote,
-.text-page .article-content blockquote {
+.text-page .article-content blockquote,
+.cfp-body blockquote {
     margin: var(--space-8) 0;
     padding: 0 0 0 var(--space-5);
     border-left: var(--space-2) solid var(--gray-light);
@@ -1440,12 +1550,14 @@ main,
 }
 
 .article .article-content blockquote p,
-.text-page .article-content blockquote p {
+.text-page .article-content blockquote p,
+.cfp-body blockquote p {
     margin: 0 0 var(--space-3);
 }
 
 .article .article-content blockquote p:last-child,
-.text-page .article-content blockquote p:last-child {
+.text-page .article-content blockquote p:last-child,
+.cfp-body blockquote p:last-child {
     margin-bottom: 0;
 }
 
@@ -1453,12 +1565,15 @@ main,
    the quote's (a transparent border as wide as the quote's bar, then the
    same padding): the figcaption of a
    quote with its source inside (render-blockquote.html) and the paragraph
-   after a quote in older texts (quote-source.html). The paragraph's
+   after a quote in older texts (quote-source.html; in a call any
+   paragraph right after a quote is its source). The paragraph's
    negative top margin collapses with the quote's bottom one to 12 px; the
    figure takes the quote's outer margins, so a quote with a source sits
    in the text as one without. */
 .article .article-content blockquote + .quote-source,
-.text-page .article-content blockquote + .quote-source {
+.text-page .article-content blockquote + .quote-source,
+.cfp-body blockquote + p,
+.cfp-body blockquote + .quote-source {
     margin: calc(var(--space-3) - var(--space-8)) 0 var(--space-8);
     border-left: var(--space-2) solid transparent;
     padding-left: var(--space-5);
@@ -1469,23 +1584,21 @@ main,
     line-height: 1.5;
 }
 
-.article .article-content blockquote + .quote-source a,
-.text-page .article-content blockquote + .quote-source a {
-    color: inherit;
-}
-
 .article .article-content figure.quote,
-.text-page .article-content figure.quote {
+.text-page .article-content figure.quote,
+.cfp-body figure.quote {
     margin: var(--space-8) 0;
 }
 
 .article .article-content figure.quote > blockquote,
-.text-page .article-content figure.quote > blockquote {
+.text-page .article-content figure.quote > blockquote,
+.cfp-body figure.quote > blockquote {
     margin: 0;
 }
 
 .article .article-content figure.quote > .quote-source,
-.text-page .article-content figure.quote > .quote-source {
+.text-page .article-content figure.quote > .quote-source,
+.cfp-body figure.quote > .quote-source {
     margin: var(--space-3) 0 0;
 }
 
@@ -1501,7 +1614,8 @@ main,
 
 /* Lists: the markers in the accent (Safari colours ::marker but keeps
    its weight). */
-.article .article-content li::marker {
+.article .article-content li::marker,
+.cfp-body li::marker {
     color: var(--accent-text);
     font-weight: 700;
 }
@@ -1623,12 +1737,15 @@ main,
     line-height: 1.3;
 }
 
-.author-note__name a {
+/* A linked name, here and on O nas (.team-card). */
+.author-note__name a,
+.team-card__name a {
     color: var(--text);
     font-weight: 700;
 }
 
-.author-note__name a:hover {
+.author-note__name a:hover,
+.team-card__name a:hover {
     color: var(--text);
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -1658,11 +1775,6 @@ main,
         grid-template-columns: 14rem minmax(0, 1fr);
         column-gap: var(--space-12);
         align-items: start;
-    }
-
-    .article .article-content,
-    .article .article-license {
-        max-width: 44rem;
     }
 
     .article-header,
@@ -1709,7 +1821,7 @@ main,
        word, its top on the first line's cap height. */
     margin-right: 0.06em;
     margin-top: 0.04em;
-    color: var(--text-soft);
+    color: var(--text);
 }
 
 /* Audio player (partials/podcast-player.html) - only on articles with a recording. */
@@ -1735,47 +1847,53 @@ main,
     width: 100%;
 }
 
+/* The bar as a rectangle in the page's background with an ink outline, as
+   the feed address field and its copy button have (Dominik, 2026-12-31),
+   where the browser knows the pseudo-element (Chromium); the outline is
+   inside the bar's own size. A rule of its own: a browser that does not
+   know the pseudo-element drops the whole rule and shows its own player. */
+.article-audio__player::-webkit-media-controls-enclosure {
+    box-sizing: border-box;
+    background: var(--bg);
+    border: 2px solid var(--text);
+    border-radius: 0;
+}
+
 .article-audio__subscribe {
     font-size: var(--text-sm);
-    color: var(--gray);
 }
 
 /* ============================================================
-   SUBSCRIBE
-   /subskrybuj/ (layouts/pages/subscribe.html): the articles' RSS
-   and the podcast feed, each address with a copy button
-   (partials/feed-address.html).
-   The newsletter in the 3 px accent frame of the "Następny numer"
-   family (also around the form on /newsletter/), the other channels as
-   a list under short accent dashes, title left and content right from
-   640 px.
+   THE FRAME FAMILY
+   One form for the blocks on the next issue, the call for texts and
+   the newsletter: .next-issue (next-issue.html; its compact form
+   differs only in what .next-issue--compact lists), .cfp-cta (the end
+   of an open call, cfp-article.html) and .subscribe-frame (/subskrybuj/
+   and /newsletter/). What they share is set here and only here; each
+   block's own section holds the rest.
    ============================================================ */
+.next-issue,
+.cfp-cta,
 .subscribe-frame {
-    margin: 0 0 var(--space-8);
     padding: var(--space-5) var(--space-4) var(--space-6);
     border: 3px solid var(--accent);
     color: var(--text);
 }
 
-.subscribe-frame .subscribe-frame__kicker {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2) var(--space-3);
+.next-issue > p,
+.cfp-cta > p,
+.subscribe-frame > p {
     margin: 0 0 var(--space-3);
-    font-size: var(--text-xs);
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--gray);
-    line-height: 1.3;
+    line-height: 1.5;
 }
 
-.subscribe-frame__kicker .issue-sign {
-    letter-spacing: -0.02em;
-    text-transform: none;
+.next-issue > p:last-child,
+.cfp-cta > p:last-child,
+.subscribe-frame > p:last-child {
+    margin-bottom: 0;
 }
 
+.next-issue .next-issue__title,
 .subscribe-frame .subscribe-frame__title {
     margin: 0 0 var(--space-3);
     color: var(--text);
@@ -1784,21 +1902,105 @@ main,
     letter-spacing: 0;
 }
 
-.subscribe-frame > p,
+.next-issue p.next-issue__links,
+.cfp-cta p.cfp-links {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-2);
+    font-weight: 700;
+}
+
+/* The label: the next issue's sign, where it is known, then the words. */
+.next-issue .next-issue__kicker,
+.cfp-cta .cfp-kicker,
+.subscribe-frame .subscribe-frame__kicker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray);
+    line-height: 1.3;
+}
+
+.next-issue__kicker .issue-sign,
+.subscribe-frame__kicker .issue-sign {
+    letter-spacing: -0.02em;
+    text-transform: none;
+}
+
+/* No word broken from 320 px (as in the columns around the blocks);
+   below, a word may break rather than leave the frame. */
+@media (max-width: 319.98px) {
+    .next-issue,
+    .cfp-cta,
+    .subscribe-frame {
+        overflow-wrap: anywhere;
+    }
+
+    .next-issue .next-issue__kicker,
+    .cfp-cta .cfp-kicker,
+    .subscribe-frame .subscribe-frame__kicker {
+        letter-spacing: 0.06em;
+    }
+}
+
+@media (min-width: 320px) {
+    .next-issue,
+    .cfp-cta,
+    .subscribe-frame {
+        overflow-wrap: normal;
+    }
+}
+
+@media (min-width: 640px) {
+    .next-issue p.next-issue__links,
+    .cfp-cta p.cfp-links {
+        grid-auto-flow: column;
+        justify-content: start;
+        gap: var(--space-8);
+    }
+}
+
+@media (min-width: 900px) {
+    .next-issue,
+    .cfp-cta,
+    .subscribe-frame {
+        padding: var(--space-6) var(--space-8);
+    }
+
+    .next-issue .next-issue__title,
+    .subscribe-frame .subscribe-frame__title {
+        font-size: var(--text-3xl);
+    }
+}
+
+/* ============================================================
+   SUBSCRIBE
+   /subskrybuj/ (layouts/pages/subscribe.html): the articles' RSS
+   and the podcast feed, each address with a copy button
+   (partials/feed-address.html).
+   The newsletter in the frame family's frame (also around the form on
+   /newsletter/), the other channels as
+   parts of a text, each under a heading in the type of a text page's
+   (.text-page .article-content h2) without its line, title left and
+   content right from 640 px.
+   ============================================================ */
+.subscribe-frame {
+    margin: 0 0 var(--space-8);
+}
+
 .subscribe-channel__body > p {
     margin: 0 0 var(--space-3);
     line-height: 1.5;
 }
 
-.subscribe-frame > p:last-child {
-    margin-bottom: 0;
-}
-
 .subscribe-frame__button {
-    display: inline-block;
-    max-width: 100%;
     margin-top: var(--space-2);
-    padding: var(--space-3) var(--space-5);
 }
 
 .subscribe-channel {
@@ -1810,18 +2012,6 @@ main,
 
 .subscribe-channel + .subscribe-channel {
     margin-top: var(--space-2);
-}
-
-/* A short accent dash over each channel's title, not a rule across the
-   column: the full 3 px rule marks the issue level (the issue page,
-   /wydania/), and the channels are not one. */
-.subscribe-channel__head::before {
-    content: "";
-    display: block;
-    width: 3rem;
-    height: 3px;
-    margin-bottom: var(--space-3);
-    background: var(--accent);
 }
 
 .subscribe-channel:last-child {
@@ -1839,12 +2029,11 @@ main,
     gap: var(--space-2);
 }
 
+/* Its type: .text-page .article-content h2. No line beside it: in the
+   narrow column from 640 px the lines would differ in length, and a title
+   on two lines would have none (Dominik, 2026-12-31). */
 .subscribe-channel .subscribe-channel__title {
     margin: 0 0 var(--space-1);
-    color: var(--text);
-    font-size: var(--text-2xl);
-    line-height: 1.1;
-    letter-spacing: 0;
 }
 
 .subscribe-channel__head .subscribe-channel__label {
@@ -1869,18 +2058,6 @@ main,
     font-weight: 700;
 }
 
-/* The links in the text's colour, underlined, as everywhere on the site:
-   the short dash over each channel stays the list's only orange. */
-.subscribe-links a {
-    color: var(--text);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
-.subscribe-links a:hover {
-    color: var(--accent-text);
-}
-
 .subscribe-links + p {
     margin-top: var(--space-3);
 }
@@ -1889,25 +2066,78 @@ main,
     margin-top: var(--space-2);
 }
 
+/* 6rem: the field shrinks so far before the button would wrap, so the
+   button stays beside it at 216 px. */
 .feed-address .feed-address__url {
-    flex: 1 1 12rem;
+    flex: 1 1 6rem;
     padding: var(--space-2) var(--space-3);
 }
 
+/* The copy button, 44 px square, a finger's target. :not([hidden]): a
+   display of its own would show it without JavaScript. */
+.feed-address__action:not([hidden]) {
+    position: relative;
+    display: flex;
+}
+
 .feed-address__copy {
-    padding: var(--space-2) var(--space-4);
-    font: inherit;
-    font-size: var(--text-sm);
-    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
     color: var(--text);
     background: transparent;
     border: 2px solid var(--text);
+    border-radius: 0;
     cursor: pointer;
 }
 
-.feed-address__copy:hover {
+.feed-address__copy:hover,
+.is-copied .feed-address__copy {
     color: var(--accent-text);
     border-color: var(--accent-text);
+}
+
+.feed-address__icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4; /* of the 24 units: 2 px at 20 px */
+    stroke-linecap: square;
+}
+
+.feed-address__icon--done,
+.is-copied .feed-address__icon--copy {
+    display: none;
+}
+
+.is-copied .feed-address__icon--done {
+    display: block;
+}
+
+/* "Skopiowano" over the page, above the button: nothing moves. */
+.feed-address__status {
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    margin-bottom: var(--space-1);
+    padding: var(--space-1) var(--space-2);
+    background: var(--text);
+    color: var(--bg);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+/* Transparent, not display: none, which would take the live region away
+   from a screen reader just before its text changes. */
+.feed-address__status:empty {
+    opacity: 0;
+    pointer-events: none;
 }
 
 .subscribe-how {
@@ -1938,14 +2168,6 @@ main,
 }
 
 @media (min-width: 640px) {
-    .subscribe-frame {
-        padding: var(--space-6) var(--space-8);
-    }
-
-    .subscribe-frame .subscribe-frame__title {
-        font-size: var(--text-3xl);
-    }
-
     .subscribe-channel {
         grid-template-columns: minmax(0, 16.5rem) minmax(0, 1fr);
         gap: var(--space-2) var(--space-6);
@@ -1955,9 +2177,17 @@ main,
 /* No word broken from 320 px; below, a word may break rather than leave
    the screen. */
 @media (max-width: 319.98px) {
-    .subscribe-frame,
     .subscribe-channels {
         overflow-wrap: anywhere;
+    }
+}
+
+/* From 640 px "społecznościowe" has 264 px for its 229 (Noto Sans, 28 px):
+   in a wider system font it is longer than its column and runs into the
+   gap beside it rather than split. */
+@media (min-width: 320px) {
+    .subscribe-channels {
+        overflow-wrap: normal;
     }
 }
 
@@ -1975,12 +2205,15 @@ main,
     margin: 0 auto;
 }
 
+/* Grey, as the labels over titles are: orange marks a state, a link or a
+   person's role (.list-head__kicker--role). In the accent band the label
+   is ink (.cfp-band). */
 .cfp-kicker {
     font-size: var(--text-xs);
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--accent-text);
+    color: var(--gray);
     margin-bottom: var(--space-1);
 }
 
@@ -2029,8 +2262,6 @@ main,
 .cfp-facts a {
     color: inherit;
     font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: 3px;
 }
 
 /* The address stays on one line from 320 px; narrower (large text) it may
@@ -2049,78 +2280,19 @@ main,
     }
 }
 
+/* The article's text (.article-content) in the article's column, without
+   its lead and drop cap; the illustration, the facts and the end of the
+   call keep the call's own width. */
 .cfp-body {
-    line-height: 1.6;
-}
-
-.cfp-body p,
-.cfp-body ul,
-.cfp-body ol {
-    margin: 0 0 var(--space-4);
-}
-
-.cfp-body ul,
-.cfp-body ol {
-    padding-left: var(--space-6);
-}
-
-.cfp-body li {
-    margin-bottom: var(--space-2);
-}
-
-.cfp-body ol li::marker {
-    font-weight: 700;
-    color: var(--accent-text);
-}
-
-.cfp-body a {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
-.cfp-body blockquote {
-    margin: var(--space-5) 0 var(--space-1);
-    padding-left: var(--space-4);
-}
-
-/* A quote's source after the quote, or inside it as the figcaption of
-   render-blockquote.html. */
-.cfp-body blockquote + p,
-.cfp-body figure.quote > .quote-source {
-    font-size: var(--text-sm);
-    color: var(--gray);
-    margin-bottom: var(--space-5);
+    max-width: var(--reading-width);
 }
 
 .cfp-cta {
-    border: 3px solid var(--accent);
-    padding: var(--space-5) var(--space-4);
     margin-top: var(--space-8);
 }
 
-.cfp-cta p {
-    margin: 0;
-}
-
 .cfp-send {
-    display: inline-block;
-    max-width: 100%;
-    background: var(--accent);
-    color: var(--on-accent);
-    font-weight: 700;
-    padding: var(--space-3) var(--space-5);
-    margin: var(--space-2) 0 var(--space-4);
-}
-
-.cfp-send:hover {
-    color: var(--on-accent);
-    background: var(--accent-dark);
-}
-
-.cfp-links {
-    display: grid;
-    gap: var(--space-2);
-    font-weight: 700;
+    margin: var(--space-2) 0 var(--space-3);
 }
 
 /* A closed call's end (cfp-article.html): when it closed, then the card
@@ -2133,10 +2305,6 @@ main,
 
 .cfp-closed__became {
     margin-bottom: var(--space-3);
-}
-
-.cfp-more a {
-    font-weight: 700;
 }
 
 .cfp-more {
@@ -2246,14 +2414,15 @@ main,
     margin-top: var(--space-12);
 }
 
-/* The site's section title (its grid and rule) in ink, as the page's own
-   headlines: the accent belongs to the band, kickers, arrows and links.
-   28 px over the 20 px pair titles, 32 px over 24 px from 900 px. */
+/* The head of a list (.issue-list-heading), so without the section title's
+   grid and line. */
 .cfp-past .section-title {
-    color: var(--text);
-    font-size: 1.75rem;
-    letter-spacing: 0.02em;
+    display: block;
     margin-bottom: var(--space-5);
+}
+
+.cfp-past .section-title::after {
+    display: none;
 }
 
 .cfp-past__rhythm {
@@ -2307,11 +2476,6 @@ main,
     margin: 0;
 }
 
-.cfp-pair__meta a,
-.cfp-issue-card__meta a {
-    font-weight: 700;
-}
-
 .cfp-pair__meta a {
     white-space: nowrap;
 }
@@ -2336,9 +2500,8 @@ main,
 }
 
 /* The planned next call (cfp-past.html, no call open, the last issue
-   out): grey throughout, no accent, its frame and sign dotted - not yet
+   out): grey but for its link, its frame and sign dotted - not yet
    being made, as the dashed ones are. */
-.cfp-pair--planned .cfp-kicker,
 .cfp-pair--planned .cfp-pair__arrow,
 .cfp-pair--planned .cfp-pair__arrow::before,
 .cfp-pair--planned .cfp-pair__topic,
@@ -2406,10 +2569,6 @@ main,
     gap: var(--space-2);
 }
 
-.cfp-issue-card--pending .cfp-issue-card__kicker {
-    color: var(--gray);
-}
-
 .cfp-issue-card__title {
     font-weight: 700;
     font-size: var(--text-lg);
@@ -2453,10 +2612,6 @@ main,
         grid-template-columns: minmax(0, 1fr) 6rem minmax(0, 1.25fr);
         gap: var(--space-6);
         align-items: center;
-    }
-
-    .cfp-past .section-title {
-        font-size: var(--text-3xl);
     }
 
     .cfp-pair__topic {
@@ -2504,16 +2659,6 @@ main,
     .cfp-facts {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         padding: var(--space-5) var(--space-6);
-    }
-
-    .cfp-cta {
-        padding: var(--space-6) var(--space-8);
-    }
-
-    .cfp-links {
-        grid-auto-flow: column;
-        justify-content: start;
-        gap: var(--space-8);
     }
 }
 
@@ -2568,7 +2713,8 @@ main,
 .footer-inner > .footer-text,
 .footer-inner > .footer-quote {
     font-size: var(--text-sm);
-    opacity: 0.7;
+    /* --white at 70%. Not opacity: it would dim a link's hover colour too. */
+    color: lab(95% 0 15 / 0.7);
 }
 
 .footer-text {
@@ -2577,8 +2723,10 @@ main,
     text-transform: uppercase;
 }
 
-.footer-email {
-    color: inherit;
+/* The footer is dark in both themes, so its links turn --accent, not the
+   light theme's dark --accent-text. */
+.footer-inner .footer-email:hover {
+    color: var(--accent);
 }
 
 /* ============================================================
@@ -2591,10 +2739,6 @@ main,
     margin-top: var(--space-6);
 }
 
-.newsletter-frame .subscribe-frame__kicker {
-    margin-bottom: var(--space-4);
-}
-
 .newsletter-form {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -2605,18 +2749,9 @@ main,
     flex-basis: 12rem;
 }
 
-.newsletter-form .subscribe-button {
-    padding-inline: var(--space-5);
-}
-
 .newsletter-other {
     color: var(--gray);
     font-size: var(--text-sm);
-}
-
-.newsletter-other a {
-    color: var(--accent-text);
-    font-weight: 700;
 }
 
 /* No word broken from 320 px; below, a word may break rather than leave
@@ -2650,8 +2785,6 @@ main,
 
 .newsletter-form__note a {
     color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 3px;
 }
 
 /* The ALTCHA widget, styled through its CSS custom properties. */
@@ -2673,7 +2806,6 @@ main,
 }
 
 .newsletter-form__unavailable {
-    margin-top: var(--space-8);
     font-style: italic;
     color: var(--gray);
 }
@@ -2733,6 +2865,9 @@ main,
    DARK THEME
    The same dark set twice: for the system preference unless the
    toggle chose light, and for the toggle's dark choice.
+   --gray-dark (descriptions) is a step brighter than --gray (meta
+   text), as it is a step darker in the light theme; on --bg 12.6:1
+   and 8.4:1.
    ============================================================ */
 @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
@@ -2742,8 +2877,8 @@ main,
         --header-accent: #e58c23;
         --logo-subtitle: #ececec;
         --logo-outline: transparent;
-        --gray-dark: lab(80% 0 0);
-        --gray: lab(80% 0 0);
+        --gray-dark: lab(86% 0 0);
+        --gray: lab(72% 0 0);
         --gray-light: lab(25% 0 0);
         --tag-border: var(--gray);
         --text-rule: var(--gray);
@@ -2762,8 +2897,8 @@ main,
     --header-accent: #e58c23;
     --logo-subtitle: #ececec;
     --logo-outline: transparent;
-    --gray-dark: lab(80% 0 0);
-    --gray: lab(80% 0 0);
+    --gray-dark: lab(86% 0 0);
+    --gray: lab(72% 0 0);
     --gray-light: lab(25% 0 0);
     --tag-border: var(--gray);
     --text-rule: var(--gray);
@@ -2861,20 +2996,21 @@ main,
    the issue's sign, the texts as tiles, the issue's end
    ============================================================ */
 
-/* The issue's sign (issue-sign-mark.html): "Nr" and the number, filled
-   for the current issue, outlined for another, dashed for the upcoming
-   one. Inline 20 px with "Nr" at 0.6 of it (four signs and their lines
-   fit one row of the axis at 320 px; measured in DejaVu Sans, the widest
-   fallback); on the cover 60 px, 80 px from 900 px, with "Nr" at half
-   the number's size. */
+/* The issue's sign (issue-sign-mark.html): "Nr" and the number,
+   outlined; filled only where the reader is in that issue (its cover, its
+   place on the axis, the heads of its articles, the current issue's cover
+   on the home page), dashed for the upcoming one. Inline 20 px with "Nr"
+   at 0.6 of it (four signs and their lines fit one row of the axis at
+   320 px; measured in DejaVu Sans, the widest fallback); on the cover
+   60 px, 80 px from 900 px, with "Nr" at half the number's size. */
 .issue-sign {
     display: inline-flex;
     align-items: baseline;
     gap: 0.2em;
     padding: 0.2em 0.3em 0.15em;
-    border: 2px solid var(--accent);
-    background: var(--accent);
-    color: var(--on-accent);
+    border: 2px solid var(--accent-text);
+    background: transparent;
+    color: var(--text);
     font-size: 1.25rem;
     font-weight: 900;
     line-height: 1;
@@ -2890,14 +3026,13 @@ main,
     text-transform: uppercase;
 }
 
-.issue-sign--other {
-    background: transparent;
-    color: var(--text);
-    border-color: var(--accent-text);
+.issue-sign--here {
+    background: var(--accent);
+    color: var(--on-accent);
+    border-color: var(--accent);
 }
 
 .issue-sign--upcoming {
-    background: transparent;
     color: var(--gray);
     border-color: var(--gray);
     border-style: dashed;
@@ -2908,8 +3043,7 @@ main,
    has its line before it, and the track clips the line of the first sign
    of each row (the list starts one line further left), so a wrapped axis
    has no line dangling at a row's start. The track's 5 px padding keeps
-   the focus ring (3 + 2 px) and the second ring inside it, hence the
-   5 px between a line and a sign. Below 640 px the lines are 6 px, so
+   the focus ring (3 + 2 px) inside it, hence the 5 px between a line and a sign. Below 640 px the lines are 6 px, so
    four one-digit signs and the wider space before the newest fit 288 px. */
 .issue-axis__track {
     --axis-line: 0.375rem;
@@ -3031,12 +3165,6 @@ main,
     text-align: center;
 }
 
-/* On an older issue's page its own sign is outlined like the others; a
-   second ring tells it apart. */
-.issue-axis__item--here .issue-sign--other {
-    box-shadow: 0 0 0 2px var(--accent-text);
-}
-
 .issue-axis__month {
     display: none;
     margin-top: var(--space-1);
@@ -3050,9 +3178,7 @@ main,
 
 .issue-axis__all {
     margin-left: auto;
-    color: var(--text);
     font-size: var(--text-xs);
-    font-weight: 700;
 }
 
 @media (min-width: 640px) {
@@ -3155,7 +3281,7 @@ main,
 }
 
 /* Outlined or dashed on a picture: on the page's background. */
-.issue-sign--big:not(.issue-sign--current) {
+.issue-sign--big:not(.issue-sign--here) {
     background: var(--bg);
 }
 
@@ -3166,6 +3292,11 @@ main,
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
+}
+
+/* "Numer bieżący · grudzień 2026" wraps after the dot, not in the month. */
+.issue-head__month time {
+    white-space: nowrap;
 }
 
 .issue-head__title {
@@ -3198,11 +3329,6 @@ main,
 
 .issue-head__sig b {
     color: var(--text);
-}
-
-.issue-head__sig a {
-    color: var(--accent-text);
-    font-weight: 700;
 }
 
 @media (min-width: 640px) {
@@ -3266,13 +3392,19 @@ main,
     }
 }
 
-/* The texts as tiles (issue-tile.html): even, one column below 640 px,
-   two from 640 px, three from 900 px; title > authors > description
-   (4 lines). */
-.issue-list-heading {
-    margin: var(--space-8) 0 var(--space-5);
+/* The head of a list, one form on the whole site: small capitals under a
+   3 px accent rule. An issue's texts, an author's, the earlier calls on
+   /cfp/, a year on /wydania/ (the rule over the year and its count). */
+.issue-list-heading,
+.cfp-past .section-title,
+.issue-archive__year-head {
     padding-top: var(--space-2);
     border-top: 3px solid var(--accent);
+}
+
+.issue-list-heading,
+.cfp-past .section-title,
+.issue-archive__year-title {
     color: var(--text);
     font-size: var(--text-sm);
     font-weight: 700;
@@ -3281,6 +3413,13 @@ main,
     text-transform: uppercase;
 }
 
+.issue-list-heading {
+    margin: var(--space-8) 0 var(--space-5);
+}
+
+/* The texts as tiles (issue-tile.html): even, one column below 640 px,
+   two from 640 px, three from 900 px; title > authors > description
+   (4 lines). */
 .issue-tiles {
     margin: 0;
     padding: 0;
@@ -3416,11 +3555,6 @@ main,
     color: var(--text);
 }
 
-.issue-end a {
-    color: var(--accent-text);
-    font-weight: 700;
-}
-
 @media (min-width: 900px) {
     .issue-end {
         margin-top: var(--space-6);
@@ -3469,28 +3603,6 @@ main,
     border-top: 6px solid var(--accent);
 }
 
-.issue-feed__call h2 {
-    margin: 0 0 var(--space-3);
-    color: var(--text);
-    font-size: var(--text-2xl);
-    line-height: 1.1;
-}
-
-.issue-feed__call p {
-    margin: 0 0 var(--space-3);
-    line-height: 1.5;
-}
-
-.issue-feed__call p:last-child {
-    margin-bottom: 0;
-}
-
-.issue-feed__call a,
-.issue-feed__more a {
-    color: var(--accent-text);
-    font-weight: 700;
-}
-
 .issue-feed__more {
     margin: 2.5rem 0 0;
     font-size: var(--text-lg);
@@ -3514,125 +3626,37 @@ main,
 }
 
 /* ============================================================
-   THE NEXT ISSUE (next-issue.html): one family for the next issue,
-   the call for texts and the subscribe link - an accent frame, a
+   THE NEXT ISSUE (next-issue.html): the next issue, the call for
+   texts and the subscribe link in the frame family's form (above) - a
    kicker in small capitals (the dashed sign at the axis's 20 px in the
    full form), the text, the two links
    ============================================================ */
 
 .next-issue {
     margin-top: var(--space-8);
-    padding: var(--space-4);
-    border: 3px solid var(--accent);
-    color: var(--text);
-}
-
-.next-issue--full {
-    padding: var(--space-5) var(--space-4) var(--space-6);
-}
-
-.next-issue__kicker {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2) var(--space-3);
-    margin: 0 0 var(--space-3);
-    font-size: var(--text-xs);
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--gray);
-    line-height: 1.3;
-}
-
-.next-issue__kicker .issue-sign {
-    letter-spacing: -0.02em;
-    text-transform: none;
-}
-
-.next-issue .next-issue__title {
-    margin: 0 0 var(--space-3);
-    color: var(--text);
-    font-size: var(--text-2xl);
-    line-height: 1.1;
-    letter-spacing: 0;
-    text-wrap: balance;
-}
-
-.next-issue p {
-    margin: 0 0 var(--space-3);
-    line-height: 1.5;
-}
-
-.next-issue p.next-issue__links {
-    display: grid;
-    justify-items: start;
-    gap: var(--space-2);
-    margin: 0;
-    font-weight: 700;
-}
-
-.next-issue__links a {
-    color: var(--accent-text);
-    font-weight: 700;
-}
-
-/* No word broken from 320 px (as in the columns around it); below, a
-   word may break rather than leave the frame. */
-@media (max-width: 319.98px) {
-    .next-issue,
-    .next-issue p,
-    .next-issue .next-issue__title {
-        overflow-wrap: anywhere;
-    }
-
-    .next-issue__kicker {
-        letter-spacing: 0.06em;
-    }
-}
-
-@media (min-width: 320px) {
-    .next-issue {
-        overflow-wrap: normal;
-    }
-}
-
-@media (min-width: 640px) {
-    .next-issue--full p.next-issue__links {
-        grid-auto-flow: column;
-        justify-content: start;
-        gap: var(--space-8);
-    }
 }
 
 @media (min-width: 900px) {
-    .next-issue--full {
-        padding: var(--space-6) var(--space-8);
-    }
-
-    .next-issue--full .next-issue__title {
-        font-size: var(--text-3xl);
-    }
-
     .issue-feed__call .next-issue {
         margin-top: var(--space-12);
     }
 }
 
 /* The compact form, where the page's own content comes first (the end of
-   an issue page or an article, the head of /wydania/): a 2 px frame, the
-   head in words on its own line, then the line and the links, which
-   share one line where they fit (from about 1100 px). The links wrap as
-   flex items: a link too wide for the line goes to a line of its own. */
+   an issue page or an article, the head of /wydania/). It differs from
+   the family in its type (--text-sm, the topic --text-base), its padding
+   and its flow: 4 px between the rows instead of the paragraphs' margins,
+   the label on its own line, then the line and the links, which share one
+   line where they fit (from about 1100 px). The links wrap as flex items:
+   a link too wide for the line goes to a line of its own. The frame, the
+   label and the line height are the family's. */
 .next-issue--compact {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     gap: var(--space-1) var(--space-5);
     padding: var(--space-2) var(--space-3);
-    border-width: 2px;
     font-size: var(--text-sm);
-    line-height: 1.4;
 }
 
 .next-issue--compact .next-issue__kicker {
@@ -3663,10 +3687,10 @@ main,
 
 /* The issue in preparation on an issue page (wydania/single.html): the
    full form waits hidden under the axis; at "#nr-<N>" only the axis and
-   the full form show. On the axis the call's dashed sign alone reads as
-   "here" - its dash and digit (and the full form's sign) in the accent
-   text colour - while every other sign is outlined, without the current
-   issue's fill or the page's own ring. Only :target, descendant, class
+   the full form show. The reader is then in the call, not in the page's
+   issue: that issue's sign on the axis loses its fill, and the call's (and
+   the full form's) takes a light tint of the accent, a dashed accent edge
+   and the digit in the text colour - chosen, not an issue yet. Only :target, descendant, class
    and :not() selectors. The axis is in the page's first screen, so a
    scroll margin of a screen's height keeps the jump at the page's top:
    the sticky header covers neither the axis nor half of the strip. */
@@ -3692,18 +3716,15 @@ main,
 
 .issue-target:target .issue-axis__item--call .issue-sign--upcoming,
 .issue-target__next .next-issue__kicker .issue-sign--upcoming {
+    background: var(--accent-tint);
     border-color: var(--accent-text);
-    color: var(--accent-text);
+    color: var(--text);
 }
 
-.issue-target:target .issue-axis .issue-sign--current {
+.issue-target:target .issue-axis .issue-sign--here {
     background: transparent;
     color: var(--text);
     border-color: var(--accent-text);
-}
-
-.issue-target:target .issue-axis__item--here .issue-sign {
-    box-shadow: none;
 }
 
 @media (min-width: 900px) {
@@ -3749,9 +3770,7 @@ main,
     line-height: 1.5;
 }
 
-.article-issue__intro a,
-.article-issue__whole a {
-    color: var(--accent-text);
+.article-issue__intro a {
     font-weight: 700;
 }
 
@@ -3821,7 +3840,7 @@ a.article-issue__row:hover .article-issue__title {
 .article-issue__authors {
     margin: var(--space-1) 0 0;
     color: var(--text);
-    font-size: 0.6875rem;
+    font-size: var(--text-xs);
     font-weight: 700;
     letter-spacing: 0.08em;
     line-height: 1.4;
@@ -3948,21 +3967,14 @@ a.article-issue__row:hover .article-issue__title {
     margin-top: 0;
 }
 
-/* A year: the accent rule, the year and how many issues it has. */
+/* A year: the head of a list (.issue-list-heading), how many issues it has
+   beside it. */
 .issue-archive__year-head {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     gap: 0 var(--space-3);
     margin-top: var(--space-4);
-    padding-top: var(--space-2);
-    border-top: 3px solid var(--accent);
-}
-
-.issue-archive__year-title {
-    color: var(--text);
-    font-size: var(--text-2xl);
-    letter-spacing: -0.02em;
 }
 
 .issue-archive__year-count {
@@ -4054,11 +4066,6 @@ a.article-issue__row:hover .article-issue__title {
     margin: var(--space-2) 0 0;
     color: var(--gray);
     font-size: var(--text-sm);
-}
-
-.issue-archive__count a {
-    color: var(--accent-text);
-    font-weight: 700;
 }
 
 @media (min-width: 900px) {
@@ -4175,22 +4182,23 @@ a.article-issue__row:hover .article-issue__title {
     flex-shrink: 0;
 }
 
-.team-card__name,
-.team-card__role {
-    font-family: var(--font-display);
-    text-transform: uppercase;
-    margin-bottom: var(--space-1);
-}
-
+/* The name, role and bio as in the note on an article's authors
+   (.author-note); the role orange (.list-head__kicker--role). */
 .team-card__name {
-    font-size: var(--text-xl);
-    letter-spacing: 0.05em;
+    margin-bottom: var(--space-1);
+    font-size: var(--text-base);
+    font-weight: 700;
+    line-height: 1.3;
 }
 
 .team-card__role {
-    font-size: var(--text-sm);
-    letter-spacing: 0.1em;
+    margin-bottom: var(--space-2);
     color: var(--accent-text);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.3;
+    text-transform: uppercase;
 }
 
 .team-card__year {
@@ -4200,9 +4208,9 @@ a.article-issue__row:hover .article-issue__title {
 }
 
 .team-card__bio {
-    font-size: var(--text-base);
+    font-size: var(--text-sm);
     color: var(--gray-dark);
-    line-height: 1.6;
+    line-height: 1.5;
     margin-bottom: 0;
 }
 
@@ -4253,12 +4261,18 @@ a.article-issue__row:hover .article-issue__title {
 
 .list-head__kicker {
     margin: 0 0 var(--space-2);
-    color: var(--accent-text);
+    color: var(--gray);
     font-size: var(--text-sm);
     font-weight: 700;
     letter-spacing: 0.12em;
     line-height: 1.4;
     text-transform: uppercase;
+}
+
+/* A person's role stays orange, here and on the team cards
+   (.team-card__role): it matters on these pages (Dominik, 2026-12-31). */
+.list-head__kicker--role {
+    color: var(--accent-text);
 }
 
 /* 9vw, not the issue head's 10vw: the longest one-word tag,
@@ -4298,6 +4312,92 @@ a.article-issue__row:hover .article-issue__title {
 
 .list-page .issue-end {
     margin-top: var(--space-6);
+}
+
+/* ============================================================
+   AUTHORS (autorzy/list.html): the list page's head, then a row per
+   person - the name and the count, the role under them; the whole row
+   is the link, at least 44 px high. The name and role in the type of
+   the team cards'. Two columns from 900 px, read down.
+   ============================================================ */
+.authors-index {
+    max-width: var(--content-width);
+    margin-inline: auto;
+}
+
+.author-list {
+    margin: 0 0 var(--space-8);
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--gray-light);
+}
+
+.author-list__item {
+    break-inside: avoid;
+    border-bottom: 1px solid var(--gray-light);
+}
+
+.author-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--space-4);
+    align-items: baseline;
+    min-height: 2.75rem;
+    padding: var(--space-3) 0;
+    color: inherit;
+}
+
+.author-row__name {
+    font-size: var(--text-base);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.author-row__count {
+    color: var(--gray);
+    font-size: var(--text-sm);
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.author-row__role {
+    grid-column: 1 / -1;
+    margin-top: var(--space-1);
+    color: var(--accent-text);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.3;
+    text-transform: uppercase;
+}
+
+.author-row:hover .author-row__name {
+    color: var(--accent-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Below 320 px the count goes under the name, so a surname keeps the
+   whole row. */
+@media (max-width: 319.98px) {
+    .author-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .author-row__count {
+        margin-top: var(--space-1);
+    }
+}
+
+@media (min-width: 900px) {
+    .authors-index {
+        max-width: none;
+    }
+
+    .author-list {
+        columns: 2;
+        column-gap: var(--space-12);
+    }
 }
 
 /* ============================================================

@@ -31,7 +31,7 @@
         {{ partial "polish-orphans.html" .Content }}
     </div>
     {{ with .Lastmod }}{{ if not .IsZero }}
-    <p class="article-license">Ostatnia zmiana: <time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006-01-02" }}</time></p>
+    <p class="article-license">Ostatnia zmiana: <time datetime="{{ .Format "2006-01-02" }}">{{ .Day }}&nbsp;{{ . | time.Format "January 2006" }}</time></p>
     {{ end }}{{ end }}
 </div>
 {{ end }}

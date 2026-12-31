@@ -112,6 +112,7 @@ url = "https://x.com/MagazynFlary"
 
 [params.sectionTitles]
 artykuly = "Artykuły"
+autorzy = "Autorzy"
 wydania = "Wydania"
 cfp = "Nabory tekstów"
 

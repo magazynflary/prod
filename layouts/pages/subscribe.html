@@ -12,8 +12,9 @@
        The newsletter sits in the accent frame of the "Następny numer" family
        with the next issue's dashed sign in its kicker (next-issue-sign.html;
        no sign when that issue is not known); the other channels follow as a
-       list, each under an accent rule, title left and content right from
-       640 px. One orange button on the page: the newsletter's. */ -}}
+       list, each under a heading in the type of a text page's, without its
+       line, title left and content right from 640 px. One orange button on
+       the page: the newsletter's. */ -}}
 {{- $nl := site.Params.newsletter | default dict }}
 {{- $nlPage := site.GetPage "/pages/newsletter" }}
 {{- $nlOpen := and $nl.url $nl.listuuid $nlPage }}

@@ -111,7 +111,7 @@ medium-test/
 ├── layouts/
 │   ├── _default/               # Bazowe layouty (baseof, list, single)
 │   ├── wydania/                # Układ wydania
-│   ├── autorzy/                # Układ strony autora
+│   ├── autorzy/                # Strona autora i lista /autorzy/
 │   ├── pages/                  # Układ stron statycznych (O nas)
 │   ├── partials/               # banner-image, card-image, focal-vars, image, team-card
 │   └── index.html              # Strona główna
@@ -122,6 +122,16 @@ medium-test/
     └── workflows/
         └── deploy.yml          # GitHub Actions dla Hugo
 ```
+
+### Wygląd: jedna forma dla jednego rodzaju rzeczy
+Style są w `assets/css/style.css`; nazwy sekcji niżej to nagłówki komentarzy w tym pliku. Nowy element dopisuje się do istniejącej formy, zamiast dostawać własną.
+
+- **Linki** (sekcja LINKS). Link w zdaniu jest podkreślony i ma kolor tekstu wokół; osobna czynność („Spis numeru →”) jest pogrubiona, w kolorze akcentu, podkreślona dopiero pod kursorem; tytuły i nazwiska na kafelkach nie mają ozdób, bo linkiem jest cały kafelek. Nazwisko, które samo jest linkiem (O nas, nota o autorze przy artykule), jest pogrubione, w kolorze tekstu, podkreślone dopiero pod kursorem (`.team-card__name a`, `.author-note__name a`). Nowy link w zdaniu poza treścią artykułu, strony tekstowej i naboru dopisuje się do listy selektorów pierwszej formy, a nowy link-czynność do trzech list: wyglądu, podkreślenia pod kursorem i wysokości celu dotyku. Wyjątki wymienia komentarz w tej sekcji.
+- **Nagłówki sekcji.** Lista ma `.issue-list-heading` (wersaliki pod kreską w kolorze akcentu; tę samą regułę mają rok w `/wydania/` i „Wcześniejsze nabory”). Część tekstu ma nagłówek `.text-page .article-content h2` z linią do krawędzi. Grupa osób na O nas („Redakcja”, „Autorzy”, „Współpracowali z nami”) ma `.section-title`, większy, też z linią; „Wcześniejsze nabory” mają tę samą klasę, ale `.cfp-past .section-title` zdejmuje z niej linię i daje wygląd nagłówka listy. Śródtytuł artykułu i naboru oraz nazwy kanałów na `/subskrybuj/` linii nie mają (Dominik, 2026-12-31).
+- **Etykiety nad tytułami** są szare. Wyjątki: rola osoby, pomarańczowa na jej stronie, na O nas i na liście `/autorzy/` (`.list-head__kicker--role`, `.team-card__role`, `.author-row__role`; Dominik, 2026-12-31), i etykieta w pomarańczowym pasie naboru, w ciemnym kolorze pisma (`.cfp-band`).
+- **Kolumna długiego tekstu** ma jedną szerokość w artykule, na stronach tekstowych i w treści naboru: `--reading-width`.
+- **Ramki** bloku „Następny numer”, końca otwartego naboru i newslettera to jedna rodzina: wspólne reguły są tylko w sekcji THE FRAME FAMILY, a mały blok różni się tym, co ma `.next-issue--compact`.
+- **Znak numeru** rysuje `layouts/partials/issue-sign-mark.html`: wypełniony jest tylko wtedy, gdy szablon poda `here`, więc lista podaje sam znak. Co wypełnienie znaczy i gdzie jest, opisuje `DECAP_CMS.md`, „Wydania”. Wygląd osi po kliknięciu numeru w przygotowaniu ustala CSS (`.issue-target:target`).
 
 ### Warstwa uwierzytelniania - Architektura modularna
 ```

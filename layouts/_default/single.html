@@ -7,7 +7,7 @@
            chips, the audio player. */}}
     <header class="article-header">
         {{- with partial "issue-sign.html" . }}
-        <p class="article-kicker"><a class="article-kicker__link" href="{{ .page.RelPermalink }}">{{ partial "issue-sign-mark.html" (dict "sign" .) }} <span>{{ .page.Title }}</span></a></p>
+        <p class="article-kicker"><a class="article-kicker__link" href="{{ .page.RelPermalink }}">{{ partial "issue-sign-mark.html" (dict "sign" . "here" true) }} <span>{{ .page.Title }}</span></a></p>
         {{- end }}
         {{- /* The title's longest word in characters: from 13 the title's
                size is capped so that word fits the column (style.css,
