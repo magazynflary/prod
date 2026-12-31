@@ -12,7 +12,7 @@
   each with its count and the issue page's tiles, and one end line. */ -}}
 {{- $count := partial "list-count.html" (dict "texts" $textArticles "illustrations" $graphicsOnly) }}
 <div class="list-page">
-{{ partial "list-head.html" (dict "photo" .Params.photo "kicker" .Params.role "title" (.Params.name | default .Title) "bio" .Params.bio "count" $count) }}
+{{ partial "list-head.html" (dict "photo" .Params.photo "kicker" .Params.role "kickerClass" "list-head__kicker--role" "title" (.Params.name | default .Title) "bio" .Params.bio "count" $count) }}
 {{- $eager := true }}
 {{- range slice (dict "title" "Artykuły" "pages" $textArticles "count" "texts-count.html") (dict "title" "Grafika" "pages" $graphicsOnly "count" "illustrations-count.html") }}
 {{- $sectionTitle := .title }}

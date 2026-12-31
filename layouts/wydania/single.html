@@ -29,7 +29,7 @@
 {{ partial "issue-head.html" (dict "page" . "loadingPriority" "high") }}
 {{- $tiles := where (partial "issue-pages.html" .) "File.ContentBaseName" "ne" (.Params.artykul_glowny | default "") }}
 {{- with $tiles }}
-<h2 class="issue-list-heading">Artykuły</h2>
+<h2 class="issue-list-heading">W numerze</h2>
 <ul class="issue-tiles">
     {{- range . }}
     {{- partial "issue-tile.html" . }}

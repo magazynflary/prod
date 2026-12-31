@@ -2,14 +2,14 @@
 {{- partial "cfp-issue-redirects.html" . }}
 {{- /* The issues one after another, newest first, each one whole: its head
   as on the issue page without the axis (issue-head.html; the editorial is
-  its opening and "czytaj dalej"), "Artykuły", every other text as a tile in
+  its opening and "czytaj dalej"), "W numerze", every other text as a tile in
   the issue's order (issue-pages.html), and the issue's end. The full
   "Następny numer" block (next-issue.html) follows the current (newest)
   issue while a call for texts is open, and after the last call's
   deadline until its issue is out (cfp-upcoming.html); otherwise nothing
   takes its place. At the end, "Wszystkie numery".
   Headings: the page's one h1 is the magazine's name (hidden: the logo shows
-  it), each issue's title is an h2 and its tiles' titles h3; "Artykuły" is
+  it), each issue's title is an h2 and its tiles' titles h3; "W numerze" is
   not a heading, so the tiles stay under their issue's title. Only the
   first cover loads eagerly; every other picture loads lazily.
   An issue with no texts yet (created ahead of them) is left out until it
@@ -20,10 +20,10 @@
 <div class="issue-feed">
 {{- range $index, $edition := . }}
 <div class="issue-feed__issue">
-{{ partial "issue-head.html" (dict "page" $edition "headingLevel" 2 "loadingPriority" (cond (eq $index 0) "high" "")) }}
+{{ partial "issue-head.html" (dict "page" $edition "headingLevel" 2 "current" (eq $index 0) "loadingPriority" (cond (eq $index 0) "high" "")) }}
 {{- $tiles := where (partial "issue-pages.html" $edition) "File.ContentBaseName" "ne" ($edition.Params.artykul_glowny | default "") }}
 {{- with $tiles }}
-<p class="issue-list-heading">Artykuły</p>
+<p class="issue-list-heading">W numerze</p>
 <ul class="issue-tiles">
     {{- range . }}
     {{- partial "issue-tile.html" . }}

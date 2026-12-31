@@ -1,8 +1,10 @@
 {{- /*
   In: dict "page" (an issue page, content/wydania/), optional
   "headingLevel" (1, default: the issue's own page; 2: the title links to
-  the issue page, for a list of issues) and "loadingPriority" ("high" for
-  a cover on the first screen; else the cover loads lazily).
+  the issue page, for a list of issues), "current" (true: "Numer bieżący · "
+  before the month, for the first issue of the home page) and
+  "loadingPriority" ("high" for a cover on the first screen; else the cover
+  loads lazily).
   Out: the issue's head - the cover with the big sign on it, the month,
   the title, the opening of the editorial (artykul_glowny: its summary,
   clamped by CSS) and the line "N tekstów i słowo od redakcji: <author> ·
@@ -61,7 +63,7 @@
     {{- end }}
     {{- end }}
     <div class="issue-head__text">
-        <p class="issue-head__month"><time datetime="{{ $page.Date.Format "2006-01" }}">{{ partial "month-name.html" $page.Date }}</time></p>
+        <p class="issue-head__month">{{ if .current }}Numer bieżący&nbsp;· {{ end }}<time datetime="{{ $page.Date.Format "2006-01" }}">{{ partial "month-name.html" $page.Date }}</time></p>
         {{- if eq $level 1 }}
         <h1 class="issue-head__title">{{ $page.Title }}</h1>
         {{- else }}
