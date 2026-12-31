@@ -1,11 +1,7 @@
 {{ define "main" }}
-{{ $authorSlug := .File.ContentBaseName }}
-{{/* author is a list of slugs or one slug as a string (see article-authors.html); intersect with the articles keeps their order. Only articles: calls for texts (content/cfp/) are signed too, but not listed here. */ -}}
-{{ $articles := where site.RegularPages "Section" "artykuly" -}}
-{{ $byList := where $articles ".Params.author" "intersect" (slice $authorSlug) -}}
-{{ $byString := where $articles ".Params.author" $authorSlug -}}
-{{ $textArticles := intersect $articles (union $byList $byString) }}
-{{ $graphicsOnly := where $articles ".Params.image_credit_author" $authorSlug | complement $textArticles }}
+{{ $works := partial "author-works.html" . }}
+{{ $textArticles := $works.texts }}
+{{ $graphicsOnly := $works.illustrations }}
 {{- /* The head as on a list of texts (list-head.html): the role as the
   kicker, the name, the bio and one count for both lists, "4 teksty z 2
   numerów", "32 ilustracje z 3 numerów"; then "Artykuły" and "Grafika",

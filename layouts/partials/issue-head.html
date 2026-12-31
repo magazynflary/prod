@@ -2,7 +2,8 @@
   In: dict "page" (an issue page, content/wydania/), optional
   "headingLevel" (1, default: the issue's own page; 2: the title links to
   the issue page, for a list of issues), "current" (true: "Numer bieżący · "
-  before the month, for the first issue of the home page) and
+  before the month and the sign filled, for the first issue of the home
+  page) and
   "loadingPriority" ("high" for a cover on the first screen; else the cover
   loads lazily).
   Out: the issue's head - the cover with the big sign on it, the month,
@@ -19,14 +20,11 @@
 {{- $page := .page -}}
 {{- $level := .headingLevel | default 1 -}}
 {{- $sign := partial "issue-sign.html" $page -}}
-{{- /* On the issue's own page (level 1) the big sign of an older issue is
-  filled like the current one's (Dominik, 2026-12-21); in a list of
-  issues (level 2, the home page) it stays outlined. An issue in
-  preparation keeps its dashed sign. */ -}}
-{{- $bigSign := $sign -}}
-{{- if eq $level 1 -}}
-  {{- with $sign -}}{{- if eq .state "other" -}}{{- $bigSign = merge . (dict "state" "current") -}}{{- end -}}{{- end -}}
-{{- end -}}
+{{- /* The big sign is filled where the reader is in the issue: on its own
+  page (level 1) and, for the current issue, on the home page, which opens
+  with its contents ("current"); the home page's older issues are outlined.
+  An issue in preparation keeps its dashed sign. */ -}}
+{{- $here := or (eq $level 1) .current -}}
 {{- $texts := partial "issue-pages.html" $page -}}
 {{- $editorial := "" -}}
 {{- $count := len $texts -}}
@@ -55,11 +53,11 @@
     {{- $sizes := printf "(max-width: 639px) %.0fvw, (max-width: 899px) %.0fvw, (max-width: 1023px) calc(100vw - 32px), (max-width: 1279px) calc(100vw - 64px), 1216px" (math.Ceil $phone) (math.Ceil $tablet) }}
     <div class="issue-head__cover">
         {{ partial "image.html" (dict "src" . "alt" "" "class" $class "style" $style "sizes" $sizes "full" true "loadingPriority" $.loadingPriority) }}
-        {{- with $bigSign }}{{ partial "issue-sign-mark.html" (dict "sign" . "big" true) }}{{ end }}
+        {{- with $sign }}{{ partial "issue-sign-mark.html" (dict "sign" . "here" $here "big" true) }}{{ end }}
     </div>
     {{- else }}
-    {{- with $bigSign }}
-    <div class="issue-head__cover issue-head__cover--none">{{ partial "issue-sign-mark.html" (dict "sign" . "big" true) }}</div>
+    {{- with $sign }}
+    <div class="issue-head__cover issue-head__cover--none">{{ partial "issue-sign-mark.html" (dict "sign" . "here" $here "big" true) }}</div>
     {{- end }}
     {{- end }}
     <div class="issue-head__text">

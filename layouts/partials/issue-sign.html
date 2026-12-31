@@ -4,12 +4,11 @@
     number  the issue's number as text (.Params.issue of the issue page, or
             the call's issue),
     label   "Nr N" (issue-label.html),
-    state   "current" - the newest issue page with a text, the first the
-                        home page lists (issues-with-texts.html);
-            "other"   - an older issue page;
-            "upcoming" - an issue page newer than the current one, with no
-                        text yet, or the open call's issue (cfp-open.html)
-                        with no issue page,
+    state   "upcoming" - an issue page newer than the current issue, with no
+                        text yet (issues-with-texts.html), or the open
+                        call's issue (cfp-open.html) with no issue page;
+            ""        - any other issue page (whether its sign is filled is
+                        the caller's "here", issue-sign-mark.html),
     page    the issue page, or the open call for "upcoming" with no issue
             page.
   An article finds its issue page by edition = the issue page's file name.
@@ -46,12 +45,7 @@
   {{- with .Params.issue -}}
     {{- $number := printf "%v" . -}}
     {{- $withTexts := partialCached "issues-with-texts.html" . "issues-with-texts" -}}
-    {{- $state := "other" -}}
-    {{- if eq $issuePage $withTexts.current -}}
-      {{- $state = "current" -}}
-    {{- else if in $withTexts.newer $issuePage -}}
-      {{- $state = "upcoming" -}}
-    {{- end -}}
+    {{- $state := cond (in $withTexts.newer $issuePage) "upcoming" "" -}}
     {{- $sign = dict "number" $number "label" (partial "issue-label.html" $number) "state" $state "page" $issuePage -}}
   {{- end -}}
 {{- end -}}

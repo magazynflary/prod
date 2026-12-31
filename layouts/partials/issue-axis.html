@@ -16,8 +16,8 @@
   When the longest number shown has two characters
   (issue-axis--two-digit), the spaces between the signs from 320 px
   take what the row leaves, so four two-digit signs stay on one row (CSS).
-  The signs' states are issue-sign.html's (the current issue filled, the
-  others outlined, an issue page with no text yet dashed); the call's
+  The page's own issue is filled ("here", issue-sign-mark.html), the
+  others outlined, an issue page with no text yet dashed; the call's
   issue (open, or closed until its issue is out) is next-issue-sign.html's
   through cfp-upcoming.html, dashed. The page's own issue is not a
   link (aria-current); while the call's issue has no issue page (the call
@@ -78,9 +78,9 @@
         {{- if eq .state "upcoming" }}{{ $skip = printf "%s issue-axis__item--upcoming" $skip }}{{ end }}
         {{- if eq $issue $here }}
         {{- if $target }}
-        <li class="issue-axis__item issue-axis__item--here{{ $skip }}"><a class="issue-axis__entry" href="#" aria-current="page">{{ partial "issue-sign-mark.html" (dict "sign" .) }}<span class="issue-axis__month">{{ $month }}</span></a></li>
+        <li class="issue-axis__item issue-axis__item--here{{ $skip }}"><a class="issue-axis__entry" href="#" aria-current="page">{{ partial "issue-sign-mark.html" (dict "sign" . "here" true) }}<span class="issue-axis__month">{{ $month }}</span></a></li>
         {{- else }}
-        <li class="issue-axis__item issue-axis__item--here{{ $skip }}"><span class="issue-axis__entry" aria-current="page">{{ partial "issue-sign-mark.html" (dict "sign" .) }}<span class="issue-axis__month">{{ $month }}</span></span></li>
+        <li class="issue-axis__item issue-axis__item--here{{ $skip }}"><span class="issue-axis__entry" aria-current="page">{{ partial "issue-sign-mark.html" (dict "sign" . "here" true) }}<span class="issue-axis__month">{{ $month }}</span></span></li>
         {{- end }}
         {{- else }}
         <li class="issue-axis__item{{ $skip }}"><a class="issue-axis__entry" href="{{ $issue.RelPermalink }}">{{ partial "issue-sign-mark.html" (dict "sign" .) }}<span class="issue-axis__month">{{ $month }}</span></a></li>
