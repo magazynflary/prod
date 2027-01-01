@@ -84,7 +84,7 @@
     --max-width: 1280px;
     --content-width: 720px;
     /* The column of a long text - an article's, a text page's, a call's:
-       about 74 characters per line at 18 px in Noto Sans. rem, not ch, so
+       about 75 characters per line at 17 px in Noto Sans. rem, not ch, so
        the width does not depend on the reader's font. */
     --reading-width: 40rem;
     --card-image-aspect: 390/290;
@@ -378,7 +378,7 @@ a:hover {
 .header-inner {
     max-width: var(--max-width);
     margin: 0 auto;
-    padding: var(--space-4) var(--space-6);
+    padding: var(--space-4);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -403,7 +403,21 @@ a:hover {
 .cfp-strip > p {
     max-width: var(--max-width);
     margin: 0 auto;
-    padding: var(--space-2) var(--space-4);
+    padding: var(--space-2);
+}
+
+@media (min-width: 640px) {
+    .cfp-strip > p {
+        padding-inline: var(--space-4);
+    }
+}
+
+/* main's box: its sides inside --max-width. */
+@media (min-width: 1024px) {
+    .cfp-strip > p {
+        box-sizing: border-box;
+        padding-inline: var(--space-8);
+    }
 }
 
 .cfp-strip a,
@@ -562,7 +576,7 @@ a:hover {
             grid-template-columns: auto 1fr auto auto;
             align-items: center;
             gap: var(--space-3);
-            padding-inline: var(--space-4);
+            padding-inline: var(--space-2);   /* as main's, the page's edge */
         }
 
         .site-logo {
@@ -629,7 +643,9 @@ a:hover {
             max-width: none;
             max-height: none;
             margin: 0;
-            padding: var(--space-4) var(--space-6) var(--space-8);
+            /* Top and sides as .header-inner's: "Zamknij" opens in the
+               place of "Menu". */
+            padding: var(--space-4) var(--space-2) var(--space-8);
             background: var(--header-bg);
             color: var(--header-text);
             display: flex;
@@ -656,7 +672,8 @@ a:hover {
             display: none;
         }
 
-        .site-nav:popover-open .nav-icon {
+        /* The items' icons only: "Zamknij" keeps the size of "Menu"'s. */
+        .site-nav:popover-open a .nav-icon {
             width: 1.5rem;
             height: 1.5rem;
         }
@@ -670,7 +687,7 @@ a:hover {
     /* Very narrow screens (a phone with enlarged text zooms the page to
        ~200-300 px): "Menu" and "Styl" always stay. Below 353 px the header
        "Subskrybuj" gives way first (it is also in the menu); the logo then
-       narrows when the row is still too tight. The row needs ~337 px with
+       narrows when the row is still too tight. The row needs ~321 px with
        "Subskrybuj" (labels at weight 500 in Inter, a stand-in for SF Pro). */
     @media (max-width: 352.98px) {
         .header-inner {
@@ -696,7 +713,6 @@ a:hover {
     @media (max-width: 272.98px) {
         .header-inner {
             gap: var(--space-2);
-            padding-inline: var(--space-2);
         }
     }
 }
@@ -723,13 +739,13 @@ a:hover {
 
         .header-inner {
             flex-wrap: wrap;
-            padding-left: var(--space-4);
-            padding-right: var(--space-4);
+            padding-left: var(--space-2);
+            padding-right: var(--space-2);
         }
 
         /* The logo leaves room for "Styl" (44 px + the 8 px gap), so both
-           stay on the first row; it narrows below ~220 px (135.5 px logo
-           + 52 px + 32 px header padding). */
+           stay on the first row; it narrows below ~204 px (135.5 px logo
+           + 52 px + 16 px header padding). */
         .site-logo {
             flex-shrink: 1;
             min-width: 0;
@@ -789,6 +805,14 @@ main {
     max-width: var(--max-width);
     margin: 0 auto;
     padding: var(--space-8) var(--space-2);
+}
+
+/* From 640 px every page, the header, its strip and the footer stand 1 rem
+   from the screen's edges, from 1024 px 2 rem. */
+@media (min-width: 640px) {
+    main {
+        padding-inline: var(--space-4);
+    }
 }
 
 @media (min-width: 1024px) {
@@ -1219,11 +1243,11 @@ main,
     color: var(--gray);
 }
 
-/* The long text of an article, a text page and a call (.cfp-body): 18 px,
+/* The long text of an article, a text page and a call (.cfp-body): 17 px,
    the body's line height (1.7), its paragraphs and lists. */
 .article-content,
 .cfp-body {
-    font-size: var(--text-lg);
+    font-size: var(--text-base);
 }
 
 .article-content p,
@@ -1258,6 +1282,23 @@ main,
     margin: var(--space-8) 0;
 }
 
+/* An image in the text with a title (render-image.html): the title as its
+   caption, in the look of the banner's credit on the article page. */
+.text-figure {
+    margin: var(--space-8) 0;
+}
+
+.text-figure img {
+    margin: 0;
+}
+
+.text-figure__caption {
+    margin-top: var(--space-2);
+    color: var(--gray);
+    font-size: var(--text-sm);
+    text-align: right;
+}
+
 .article-license {
     margin-top: var(--space-12);
     padding-top: var(--space-6);
@@ -1269,7 +1310,7 @@ main,
 
 /* The article page: the head across the full width (the issue's sign and
    title, the title, "authors · date", the tags), then the panorama, then
-   the text at 18 px in the column of --reading-width (style below). */
+   the text at 17 px in the column of --reading-width (style below). */
 .article-header {
     margin-bottom: var(--space-5);
 }
@@ -1322,8 +1363,9 @@ main,
    column, width / (characters x 0.66 em) - the widest bold fallback,
    DejaVu Sans, measured 0.58-0.62 em per character in the titles
    (Dominik's rule: no word broken from 320 px). The column is the
-   article's: the screen less main's 0.5 rem sides and the article's own
-   0.5 rem (.article), 1 rem a side; from 1024 px at most
+   article's: the screen less main's sides, 1 rem each from 640 px (below
+   640 px they are 0.5 rem, so the column is 1 rem wider than the cap
+   counts on); from 1024 px at most
    --max-width (in px, as main's) less its 2 rem sides - the same units as
    the layout, so it holds at any root size. Shorter words fit at every
    width. Below 320 px a word may break, so the title keeps its size
@@ -1419,18 +1461,6 @@ main,
     font-size: var(--text-sm);
 }
 
-/* The column as on the issue page (.issue-page): text 1rem from the
-   screen's edge on a phone, main's 0.5 rem and 0.5 rem of its own. */
-.article {
-    padding-inline: var(--space-2);
-}
-
-@media (min-width: 1024px) {
-    .article {
-        padding-inline: 0;
-    }
-}
-
 /* The panorama across the full width, bleeding to the screen's edges
    below 640 px; the credit small and right-aligned under it. The figure
    clips a zoomed picture (image_focus's third value). */
@@ -1447,11 +1477,11 @@ main,
 
 @media (max-width: 639.98px) {
     .article .article-image-figure {
-        margin-inline: calc(-1 * var(--space-4));
+        margin-inline: calc(-1 * var(--space-2));
     }
 
     .article .article-image-credit {
-        padding-inline: var(--space-4);
+        padding-inline: var(--space-2);
     }
 }
 
@@ -1467,10 +1497,6 @@ main,
     max-width: var(--reading-width);
 }
 
-.article .article-content {
-    font-size: var(--text-lg);
-}
-
 @media (max-width: 899.98px) {
     .article .article-license {
         max-width: 60ch;
@@ -1479,14 +1505,14 @@ main,
 
 /* The article's text styles, on the article page only (the text pages,
    /pages/about/ and others, have theirs under .text-page). Three
-   registers: the text 18 px; the voice of others one step smaller with
+   registers: the text 17 px; the voice of others one step smaller with
    a light grey bar as its sign; the apparatus (footnotes) 14 px grey.
    The colours (Dominik, 2026-12-30): orange for the structure the site
    gives a text (the sign, the headings, the footnote references, the
    list markers); the text colour for the words, the title included;
    grey for the frame of other people's words and the apparatus. */
 
-/* The lead: the first paragraph, one step larger and bold; a lead written
+/* The lead: the first paragraph, 20 px and bold; a lead written
    as **...** stays bold and upright. */
 .article .article-content > p:first-of-type {
     margin-bottom: var(--space-8);
@@ -1532,10 +1558,10 @@ main,
     margin-top: var(--space-8);
 }
 
-/* A block quote: upright in the text's colour, one step smaller, a heavy
-   light grey bar as its sign - other people's words in the grey of their
-   frame; --gray-light, not --text-rule, which glares as a bar this wide
-   in the dark theme. The text pages (.text-page) and the calls (.cfp-body)
+/* A block quote: upright in the text's colour, one step smaller (16 px), a
+   heavy light grey bar as its sign - other people's words in the grey of
+   their frame; --gray-light, not --text-rule, which glares as a bar this
+   wide in the dark theme. The text pages (.text-page) and the calls (.cfp-body)
    share it; the base blockquote serves the rest. */
 .article .article-content blockquote,
 .text-page .article-content blockquote,
@@ -1544,7 +1570,7 @@ main,
     padding: 0 0 0 var(--space-5);
     border-left: var(--space-2) solid var(--gray-light);
     color: var(--text);
-    font-size: var(--text-base);
+    font-size: 1rem;   /* 16px, no token */
     font-style: normal;
     line-height: 1.6;
 }
@@ -1695,6 +1721,20 @@ main,
     text-decoration: none;
 }
 
+/* A bibliography typed as paragraphs: everything after the author's own
+   heading "## Bibliografia" (with or without a colon: Hugo gives both the
+   id "bibliografia"), to the end of the text, in the footnotes' look. Any
+   later heading keeps its own. */
+.article .article-content h2#bibliografia ~ :not(h2):not(h3) {
+    color: var(--gray-dark);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+}
+
+.article .article-content h2#bibliografia ~ p {
+    margin-bottom: var(--space-3);
+}
+
 /* The note on the authors (single.html): a rule, the heading ("O autorze",
    "O autorach", "O redakcji"), the name as a link with the role under it,
    the bio 14 px grey and upright - a note, not the text. Below 900 px after
@@ -1811,7 +1851,9 @@ main,
     }
 }
 
-.article .article-content > p:first-of-type::first-letter {
+/* The drop cap, not on a lead that starts with a digit (the class from
+   single.html). */
+.article:not(.article--no-drop-cap) .article-content > p:first-of-type::first-letter {
     font-family: var(--font-display);
     font-size: 4.5em;
     line-height: 0.75;
@@ -2384,6 +2426,11 @@ main,
 }
 
 @media (min-width: 640px) {
+    .cfp-band {
+        margin-inline: calc(-1 * var(--space-4));
+        padding-inline: var(--space-4);
+    }
+
     .cfp-band__actions {
         grid-auto-flow: column;
         justify-content: start;
@@ -2676,11 +2723,23 @@ main,
 .site-footer {
     background: var(--black);
     color: var(--white);
-    padding: 0 var(--space-6);
+    padding: 0 var(--space-2);   /* on a phone as main's, the page's edge */
     min-height: 3.75rem;        /* 60px */
     margin-top: auto;
     display: flex;
     align-items: center;
+}
+
+@media (min-width: 640px) {
+    .site-footer {
+        padding-inline: var(--space-4);
+    }
+}
+
+@media (min-width: 1024px) {
+    .site-footer {
+        padding-inline: var(--space-8);
+    }
 }
 
 .footer-inner {
@@ -2707,6 +2766,8 @@ main,
 @media (min-width: 1024px) {
     .footer-inner {
         grid-template-columns: repeat(4, auto);
+        column-gap: var(--space-4);   /* the least: one line at 1024 px in Noto Sans */
+        max-width: calc(var(--max-width) - 2 * var(--space-8));   /* main's, less its sides */
     }
 }
 
@@ -2924,10 +2985,12 @@ main,
     }
 
     /* The same size as the former <img> with padding: an inline SVG scales
-       its drawing to the padded box, so the space is a margin here. */
+       its drawing to the padded box, so the space is a margin here. None
+       on the left: the logo stands at the page's edge. */
     .site-logo__img {
         height: calc(1em + 2 * var(--space-5) - 2 * var(--space-3));
         margin: calc(-1 * var(--space-5) + var(--space-3)) var(--space-3);
+        margin-inline-start: 0;
     }
 
     .site-nav {
@@ -2963,14 +3026,18 @@ main,
 }
 
 /* Just above 1024 px the one-row header (logo, five menu items, "Styl")
-   does not fit with the spacing above: it needs up to ~1245 px (labels at
-   weight 500 in Inter, a stand-in for SF Pro; Noto Sans and Roboto ~1211).
+   does not fit with the spacing above: it needs up to ~1233 px (labels at
+   weight 500 in Inter, a stand-in for SF Pro; Noto Sans and Roboto ~1199).
    Here only the spacing is tighter - labels (18 px), icons and the logo
-   keep their size - leaving >= 16 px to spare with a classic scrollbar
-   (~17 px) at 1024 px and at 1280 px. From 1280 px the header is as above. */
+   keep their size, the sides stay main's 2 rem - leaving at 1024 px 48 px
+   to spare in Noto Sans and 31 px in DejaVu Sans, less ~17 px where a
+   classic scrollbar takes room. Known limitation (calculated, not
+   rendered): in Apple's system font, ~34 px wider than Noto Sans by Inter,
+   ~14 px remain, and with a classic scrollbar the row is ~3 px short at
+   1024 px: "Styl" then runs that far into the right side, with no wrap and
+   no sideways scroll. From 1280 px the header is as above. */
 @media (min-width: 1024px) and (max-width: 1279.98px) {
     .header-inner {
-        padding-inline: var(--space-4);
         gap: var(--space-2);
     }
 
@@ -3043,8 +3110,10 @@ main,
    has its line before it, and the track clips the line of the first sign
    of each row (the list starts one line further left), so a wrapped axis
    has no line dangling at a row's start. The track's 5 px padding keeps
-   the focus ring (3 + 2 px) inside it, hence the 5 px between a line and a sign. Below 640 px the lines are 6 px, so
-   four one-digit signs and the wider space before the newest fit 288 px. */
+   the focus ring (3 + 2 px) inside it, hence the 5 px between a line and a
+   sign. Below 640 px the lines are 6 px, so four one-digit signs and the
+   wider space before the newest take 285 of the 304 px at 320 px in
+   DejaVu Sans Bold. */
 .issue-axis__track {
     --axis-line: 0.375rem;
     --axis-gap: 0.3125rem;
@@ -3104,7 +3173,7 @@ main,
 }
 
 /* Two-digit numbers from 320 px (issue-axis.html): four two-digit signs
-   take 275 of the 288 px in DejaVu Sans Bold, the widest usual font. The
+   take 275 of the 304 px in DejaVu Sans Bold, the widest usual font. The
    spaces between the signs take what the row leaves, in any font: each
    item is a grid whose line column runs from 3 px to the usual space
    (line + 2 gaps), and the items grow from their narrowest
@@ -3197,12 +3266,17 @@ main,
     }
 }
 
-/* The page's column: the text 1rem from the screen's edge on a phone, as
-   in the cards; the cover runs to the edge (--issue-bleed) below 900 px,
-   the tiles' pictures below 640 px (two columns from there). */
+/* The page's column: main's. The cover runs to the screen's edge over
+   main's side (--issue-bleed) below 900 px, the tiles' pictures below
+   640 px (two columns from there). */
 .issue-page {
-    --issue-bleed: calc(-1 * var(--space-4));
-    padding-inline: var(--space-2);
+    --issue-bleed: calc(-1 * var(--space-2));
+}
+
+@media (min-width: 640px) {
+    .issue-page {
+        --issue-bleed: calc(-1 * var(--space-4));
+    }
 }
 
 /* No word broken from 320 px: the body's break-word lets Chromium's
@@ -3217,12 +3291,6 @@ main,
 @media (min-width: 900px) {
     .issue-page {
         --issue-bleed: 0px;
-    }
-}
-
-@media (min-width: 1024px) {
-    .issue-page {
-        padding-inline: 0;
     }
 }
 
@@ -3246,9 +3314,10 @@ main,
     transform-origin: var(--o-card, 50%) var(--p-y, 50%);
 }
 
+/* On the cover, at the text's left edge. */
 .issue-head__cover .issue-sign--big {
     position: absolute;
-    left: var(--space-4);
+    left: var(--space-2);
     bottom: 0;
 }
 
@@ -3272,9 +3341,9 @@ main,
 }
 
 /* 15vw: a long number ("2026/12", issue-sign-mark.html) stays inside a
-   narrow screen. Known limitation: on an issue without a cover at 216 px
-   such a sign is about 200 px wide in a 184 px column, so the page
-   scrolls about 16 px sideways (numbers are whole numbers, so rare). */
+   narrow screen: at 216 px it is 175 px wide in Noto Sans and 200 px, the
+   whole column, in DejaVu Sans. Known limitation: in a wider fallback font,
+   or with a longer number, it overflows the column there. */
 .issue-sign--big.issue-sign--long {
     font-size: 3.75rem;
     font-size: min(3.75rem, 15vw);
@@ -3332,6 +3401,10 @@ main,
 }
 
 @media (min-width: 640px) {
+    .issue-head__cover .issue-sign--big {
+        left: var(--space-4);
+    }
+
     .issue-head__image {
         aspect-ratio: 2.6 / 1;
         object-position: var(--p-wide, 50%) var(--p-y, 50%);
@@ -3580,13 +3653,17 @@ main,
     border: 0;
 }
 
-/* The column as on the issue page (.issue-page): text 1rem from the
-   screen's edge on a phone, the cover to the edge below 900 px and the
-   tiles' pictures below 640 px, and no word
-   broken from 320 px. */
+/* The column as on the issue page (.issue-page): the cover to the
+   screen's edge below 900 px and the tiles' pictures below 640 px, and no
+   word broken from 320 px. */
 .issue-feed {
-    --issue-bleed: calc(-1 * var(--space-4));
-    padding-inline: var(--space-2);
+    --issue-bleed: calc(-1 * var(--space-2));
+}
+
+@media (min-width: 640px) {
+    .issue-feed {
+        --issue-bleed: calc(-1 * var(--space-4));
+    }
 }
 
 @media (min-width: 320px) {
@@ -3616,12 +3693,6 @@ main,
     .issue-feed__issue + .issue-feed__issue {
         margin-top: var(--space-16);
         padding-top: var(--space-8);
-    }
-}
-
-@media (min-width: 1024px) {
-    .issue-feed {
-        padding-inline: 0;
     }
 }
 
@@ -3740,28 +3811,6 @@ main,
 /* After the article (its licence). Each text
    a compact row: the thumbnail in the card crop, the title, the authors;
    one column below 900 px, two from 900 px. */
-
-/* The sides as the article's above it (.article): the text 1rem from the
-   screen's edge on a phone. */
-.article-issue {
-    padding-inline: var(--space-2);
-}
-
-/* An article in no issue: the "Następny numer" block alone after it, at
-   the same sides. */
-.article + .next-issue {
-    margin-inline: var(--space-2);
-}
-
-@media (min-width: 1024px) {
-    .article-issue {
-        padding-inline: 0;
-    }
-
-    .article + .next-issue {
-        margin-inline: 0;
-    }
-}
 
 .article-issue__intro {
     margin: 0 0 var(--space-5);
@@ -3911,14 +3960,19 @@ a.article-issue__row:hover .article-issue__title {
    preparation as one row, every issue under its year
    ============================================================ */
 
-/* The column as on the issue page (.issue-page): text 1rem from the
-   screen's edge on a phone, the covers to the edge below 900 px, and no
-   word broken from 320 px; at most 1000 px wide, centred in the page. */
+/* The column as on the issue page (.issue-page): the covers to the
+   screen's edge below 900 px, and no word broken from 320 px; at most
+   1000 px wide, centred in the page. */
 .issue-archive {
-    --issue-bleed: calc(-1 * var(--space-4));
+    --issue-bleed: calc(-1 * var(--space-2));
     max-width: 1000px;
     margin-inline: auto;
-    padding-inline: var(--space-2);
+}
+
+@media (min-width: 640px) {
+    .issue-archive {
+        --issue-bleed: calc(-1 * var(--space-4));
+    }
 }
 
 @media (min-width: 320px) {
@@ -3930,12 +3984,6 @@ a.article-issue__row:hover .article-issue__title {
 @media (min-width: 900px) {
     .issue-archive {
         --issue-bleed: 0px;
-    }
-}
-
-@media (min-width: 1024px) {
-    .issue-archive {
-        padding-inline: 0;
     }
 }
 
@@ -4229,12 +4277,16 @@ a.article-issue__row:hover .article-issue__title {
    their issue's sign, the end line
    ============================================================ */
 
-/* The column as on the issue page (.issue-page): text 1rem from the
-   screen's edge on a phone, the tiles' pictures to the edge below
-   640 px, and no word broken from 320 px. */
+/* The column as on the issue page (.issue-page): the tiles' pictures to
+   the screen's edge below 640 px, and no word broken from 320 px. */
 .list-page {
-    --issue-bleed: calc(-1 * var(--space-4));
-    padding-inline: var(--space-2);
+    --issue-bleed: calc(-1 * var(--space-2));
+}
+
+@media (min-width: 640px) {
+    .list-page {
+        --issue-bleed: calc(-1 * var(--space-4));
+    }
 }
 
 @media (min-width: 320px) {
@@ -4246,12 +4298,6 @@ a.article-issue__row:hover .article-issue__title {
 @media (min-width: 900px) {
     .list-page {
         --issue-bleed: 0px;
-    }
-}
-
-@media (min-width: 1024px) {
-    .list-page {
-        padding-inline: 0;
     }
 }
 
@@ -4276,7 +4322,7 @@ a.article-issue__row:hover .article-issue__title {
 }
 
 /* 9vw, not the issue head's 10vw: the longest one-word tag,
-   "międzynarodowa", is 307 px wide at 32 px and must fit the 288 px column
+   "międzynarodowa", is 307 px wide at 32 px and must fit the 304 px column
    at 320 px (276 px at 28.8 px); 32 px from 356 px as before. */
 .list-head__title {
     margin: 0 0 var(--space-2);

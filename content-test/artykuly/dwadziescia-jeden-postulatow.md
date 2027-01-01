@@ -12,6 +12,8 @@ tags:
 
 W sierpniu 1980 roku robotnicy Stoczni Gdańskiej sformułowali 21 postulatów. Były konkretne, numerowane i publiczne — wywieszone na bramie stoczni. Redakcja *Flar* przeczytała je uważnie i chciałaby zaproponować postulat dwudziesty drugi.
 
+![Tłum przed bramą Stoczni Gdańskiej imienia Lenina, widok z góry](images/uploads/solidarnosc.jpg "Brama Stoczni Gdańskiej w sierpniu 1980 roku. Podpis testowy: tytuł obrazka w tekście.")
+
 ## Wybrane postulaty z sierpnia 1980
 
 **Postulat 1.** Akceptacja niezależnych od partii i pracodawców wolnych związków zawodowych, wynikająca z ratyfikowanych przez PRL Konwencji nr 87 i 98 MOP.

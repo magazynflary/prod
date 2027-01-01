@@ -1,6 +1,10 @@
 {{ define "main" }}
 {{- $authors := partial "article-authors.html" . -}}
-<article class="article">
+{{- /* A lead that starts with a digit gets no drop cap (style.css,
+  .article--no-drop-cap): only the "1" of "12 listopada" would be large. */ -}}
+{{- $lead := "" -}}
+{{- range findRE `(?s)<p[ >].*?</p>` .Content 1 -}}{{- $lead = strings.TrimSpace (plainify .) -}}{{- end -}}
+<article class="article{{ if findRE `^[0-9]` $lead }} article--no-drop-cap{{ end }}">
     {{- /* The head across the full width: the issue's in-line sign and the
            issue's title as one link (nothing for a text in no issue), the
            title, one line "authors · date in words", the tags as outlined

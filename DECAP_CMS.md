@@ -167,6 +167,10 @@ wersję całego pliku, także to, co odświeżenie w nim zmieniło.
 
 **Przypisy:** w artykule strona sama dodaje nad przypisami napis „Przypisy”, więc tekst nie potrzebuje własnego nagłówka. Gdy tekst kończy się własnym nagłówkiem autora (np. `## Przypisy` albo `## Bibliografia`), pod którym są już tylko przypisy, strona nie dodaje napisu ani kreski nad przypisami.
 
+**Bibliografia:** w artykule wszystko pod nagłówkiem `## Bibliografia` (także z dwukropkiem), do końca tekstu, ma wygląd przypisów: mniejszą, szarą czcionkę; zwykły tekst wpisany po bibliografii też będzie mały.
+
+**Podpis pod obrazkiem w tekście:** tytuł obrazka, `![opis](images/uploads/plik.jpg "Podpis i źródło")`, strona pokazuje pod obrazkiem jako podpis; obrazek musi stać sam w akapicie, a bez tytułu nie ma podpisu. Podpis liczy się jako tekst artykułu: blisko początku może trafić do zajawki na kafelku, a przy pustym polu „Opis dla wyszukiwarek” także do opisu strony.
+
 **Strony tekstowe** (kolekcja „Strony”: O nas, Polityka prywatności, Subskrybuj, Newsletter, Sprawdź skrzynkę):
 - Tytuł strony pokazuje szablon, z pola „Tytuł”; treść nie zaczyna się od nagłówka z tytułem (np. `## O nas`).
 - Strona z układem `page` (Polityka prywatności) z co najmniej trzema nagłówkami `##` dostaje nad tekstem spis treści „Na tej stronie”, z tych nagłówków.
