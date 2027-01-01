@@ -169,7 +169,7 @@ wersję całego pliku, także to, co odświeżenie w nim zmieniło.
 
 **Bibliografia:** w artykule wszystko pod nagłówkiem `## Bibliografia` (także z dwukropkiem), do końca tekstu, ma wygląd przypisów: mniejszą, szarą czcionkę; zwykły tekst wpisany po bibliografii też będzie mały.
 
-**Podpis pod obrazkiem w tekście:** tytuł obrazka, `![opis](images/uploads/plik.jpg "Podpis i źródło")`, strona pokazuje pod obrazkiem jako podpis; obrazek musi stać sam w akapicie, a bez tytułu nie ma podpisu.
+**Podpis pod obrazkiem w tekście:** tytuł obrazka, `![opis](images/uploads/plik.jpg "Podpis i źródło")`, strona pokazuje pod obrazkiem jako podpis; obrazek musi stać sam w akapicie, a bez tytułu nie ma podpisu. Podpis liczy się jako tekst artykułu: blisko początku może trafić do zajawki na kafelku, a przy pustym polu „Opis dla wyszukiwarek” także do opisu strony.
 
 **Strony tekstowe** (kolekcja „Strony”: O nas, Polityka prywatności, Subskrybuj, Newsletter, Sprawdź skrzynkę):
 - Tytuł strony pokazuje szablon, z pola „Tytuł”; treść nie zaczyna się od nagłówka z tytułem (np. `## O nas`).
