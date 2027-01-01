@@ -13,6 +13,7 @@ tags:
 image: images/uploads/n1_jak-koreański-metalurg-uchwycił-zeitgeist.jpg
 image_focus_banner: 50% 50%
 image_focus_card: 57% 50%
+image_credit_author: katarzyna-brzozowska
 description: Zmęczenie, samotność i przymus sukcesu. Dlaczego filozof Byung-Chul
   Han tak celnie diagnozuje współczesność? Przeczytaj esej o społeczeństwie
   wypalenia.
