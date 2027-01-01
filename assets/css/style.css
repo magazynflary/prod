@@ -206,10 +206,6 @@ blockquote {
     color: var(--gray-dark);
 }
 
-.article-image-credit {
-    font-style: italic;
-}
-
 /* ============================================================
    LINKS
    ============================================================ */
@@ -839,11 +835,6 @@ main,
     margin-bottom: var(--space-16);
 }
 
-.section-title {
-    font-size: var(--text-3xl);
-    margin-bottom: var(--space-6);
-}
-
 /* The head of a text page (layouts/pages/): the title in the accent - an
    orange title marks a page of the site, the issue's pages and texts
    have theirs in the text colour (Dominik, 2026-12-30) - and a plain
@@ -1028,6 +1019,8 @@ main,
    overflow-wrap breaks a long word on a narrow phone instead of the page
    scrolling sideways; a flex item cannot shrink below it. */
 .section-title {
+    font-size: var(--text-3xl);
+    margin-bottom: var(--space-6);
     display: grid;
     grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
     align-items: center;
@@ -1047,6 +1040,7 @@ main,
     display: grid;
     column-gap: 1.25rem;     /* 20px */
     row-gap: 2.8125rem;      /* 45px */
+    margin-top: var(--space-8);
 }
 
 @media (min-width: 640px) {
@@ -1102,12 +1096,8 @@ main,
     background: var(--accent);
     transform: scaleX(0);
     transition: transform var(--transition);
-    z-index: 1;
-    pointer-events: none;
-}
-
-.post-card::before {
     z-index: 2;
+    pointer-events: none;
 }
 
 .post-card:hover::before {
@@ -1135,16 +1125,9 @@ main,
     aspect-ratio: var(--card-image-aspect);
 }
 
-.articles-grid {
-    margin-top: var(--space-8);
-}
-
 .post-card__meta {
     font-family: var(--font-display);
     margin-bottom: var(--space-2);
-}
-
-.post-card__meta {
     font-size: var(--text-sm);
     letter-spacing: 0.15em;
     color: var(--gray);
@@ -1237,6 +1220,7 @@ main,
 }
 
 .article-image-credit {
+    font-style: italic;
     margin-top: var(--space-1);
     text-align: right;
     font-size: clamp(1rem, 0.875rem + 0.5vw, 1.125rem);   /* 16 → 18px */
@@ -2920,7 +2904,6 @@ main,
 }
 
 [data-theme="light"] { color-scheme: light; }
-[data-theme="dark"] { color-scheme: dark; }
 
 /* ============================================================
    DARK THEME
@@ -2952,6 +2935,7 @@ main,
 }
 
 [data-theme="dark"] {
+    color-scheme: dark;
     --accent: lab(66.78% 29.64 64.71);
     --accent-text: lab(66.78% 29.64 64.71);
     --header-text: var(--white);
@@ -3648,7 +3632,7 @@ main,
     margin: -1px;
     padding: 0;
     overflow: hidden;
-    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
     white-space: nowrap;
     border: 0;
 }
