@@ -1811,7 +1811,9 @@ main,
     }
 }
 
-.article .article-content > p:first-of-type::first-letter {
+/* The drop cap, not on a lead that starts with a digit (the class from
+   single.html). */
+.article:not(.article--no-drop-cap) .article-content > p:first-of-type::first-letter {
     font-family: var(--font-display);
     font-size: 4.5em;
     line-height: 0.75;
