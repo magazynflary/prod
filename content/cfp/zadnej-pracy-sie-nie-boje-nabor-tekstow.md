@@ -30,7 +30,7 @@ Po automatyzacji pracy przemysłowej – procesie, na końcu którego majaczą 
 
 Czy stoimy u progu świata „po pracy”? Czy jesteśmy w stanie wrócić do pracy jako sposobu uwolnienia ludzkiego potencjału i tworzenia lepszej przyszłości? Zapraszamy do dyskusji!
 
-**Co warto wiedzieć, zanim zaczniesz pisać?**
+## Co warto wiedzieć, zanim zaczniesz pisać?
 
 - [Pod tym linkiem znajdziesz BRIEF dla autorów – cenna lektura na początek](https://docs.google.com/document/u/0/d/1zPvcZApbm2pbWNvJJ9F_0BF_-gtbQ9Nn/edit)
 - Sugerowana długość: do 2000-2500 słów.
@@ -40,7 +40,7 @@ Czy stoimy u progu świata „po pracy”? Czy jesteśmy w stanie wrócić do pr
 - Formatowanie tekstu (wielkość, rodzaj czcionki czy interlinia) jest drugorzędne. Zostanie ono ujednolicone w szablonie do publikacji, nie musisz się nim przejmować.
 - Oczekujemy zasadniczo artykułów oryginalnych, niepublikowanych wcześniej w innych miejscach. Jeśli masz własnego bloga, substacka, możesz zamieścić swój artykuł na tym kanale, ale dopiero po opublikowaniu go w magazynie „Flary” i z jasnym wskazaniem, że pierwotnie tam się pojawił oraz linkiem.
 
-**Jaką ścieżkę przejdzie Twój artykuł?**
+## Jaką ścieżkę przejdzie Twój artykuł?
 
 Po przeczytaniu Twojego tekstu zdecydujemy o tym, czy zostanie opublikowany w tym numerze. Jeśli tak, tekst przejdzie przez kilka par oczu i wspólnie, we współpracy z Tobą, przygotujemy go do publikacji. Po kolei czeka go:
 

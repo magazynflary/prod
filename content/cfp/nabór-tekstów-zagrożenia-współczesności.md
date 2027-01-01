@@ -33,7 +33,7 @@ Przyjmujemy:
 * komentarze
 * recenzje
 
-Co warto wiedzieć zanim zaczniesz pisać?
+## Co warto wiedzieć zanim zaczniesz pisać?
 
 * Sugerowana długość: ok. 1500–4500 słów
 * [Wskazówki dla autorów](https://docs.google.com/document/d/1aTPBboBHMja_Z3CxKtQ1WFpLsCopwl6PA6O7vZuEJUI/edit?usp=sharing)
@@ -41,7 +41,7 @@ Co warto wiedzieć zanim zaczniesz pisać?
 * Wszystkie teksty publikujemy pod imieniem i nazwiskiem.
 * Formatowanie tekstu jest drugorzędne. Zostanie ono ujednolicone w szablonie do publikacji.
 
-**Jaką ścieżkę przejdzie Twój artykuł?**
+## Jaką ścieżkę przejdzie Twój artykuł?
 
 1. zatwierdzenie do publikacji
 2. redakcja
