@@ -23,6 +23,12 @@ rightDoubleQuote = '&rdquo;'
 leftSingleQuote = '&raquo;'
 rightSingleQuote = '&laquo;'
 
+# An image alone in its paragraph reaches the image template as a block, so
+# that one with a title can be a figure with a caption: a figure is not
+# allowed inside a p (layouts/_default/_markup/render-image.html).
+[markup.goldmark.parser]
+wrapStandAloneImageWithinParagraph = false
+
 [markup.goldmark.extensions]
 strikethrough = false
 

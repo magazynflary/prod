@@ -1,2 +1,19 @@
-{{ $fallbackAlt := printf "Ilustracja do artykułu: %s" .Page.Title }}
-{{ partial "image.html" (dict "src" .Destination "alt" (default $fallbackAlt .Text) "title" .Title "sizes" "(max-width: 640px) 100vw, 720px") }}
+{{- /* An image in a text. Alone in its paragraph and with a title,
+  ![alt](address "title"): a figure with the title as its caption. Without a
+  title: the image in a paragraph. An image in the middle of a sentence
+  cannot be a figure and keeps its title as the title attribute. */ -}}
+{{- $fallbackAlt := printf "Ilustracja do artykułu: %s" .Page.Title -}}
+{{- $image := dict "src" .Destination "alt" (default $fallbackAlt .Text) "sizes" "(max-width: 640px) 100vw, 720px" -}}
+{{- $caption := strings.TrimSpace .Title -}}
+{{- if and .IsBlock $caption -}}
+<figure class="text-figure">
+{{ partial "image.html" $image }}
+<figcaption class="text-figure__caption">{{ $caption }}</figcaption>
+</figure>
+{{ else if .IsBlock -}}
+<p>
+{{ partial "image.html" $image }}
+</p>
+{{ else -}}
+{{- partial "image.html" (merge $image (dict "title" .Title)) -}}
+{{- end -}}

@@ -1258,6 +1258,23 @@ main,
     margin: var(--space-8) 0;
 }
 
+/* An image in the text with a title (render-image.html): the title as its
+   caption, in the look of the banner's credit on the article page. */
+.text-figure {
+    margin: var(--space-8) 0;
+}
+
+.text-figure img {
+    margin: 0;
+}
+
+.text-figure__caption {
+    margin-top: var(--space-2);
+    color: var(--gray);
+    font-size: var(--text-sm);
+    text-align: right;
+}
+
 .article-license {
     margin-top: var(--space-12);
     padding-top: var(--space-6);
