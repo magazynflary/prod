@@ -42,13 +42,18 @@ func assertHasLink(t *testing.T, filename_in, href string) {
 	}
 }
 
-// assertSelectorLinksToValidFile fails if any element matching selector
-// has an href that does not resolve to a file under public/.
+// assertSelectorLinksToValidFile fails if no element matches selector, or if
+// any matching element has an href that does not resolve to a file under
+// public/.
 func assertSelectorLinksToValidFile(t *testing.T, filename_in, selector string) {
 	t.Helper()
 	t.Log(filename_in)
 	bp := siteBasePath(t)
-	openDocument(t, filename_in).Find(selector).Each(func(_ int, s *goquery.Selection) {
+	links := openDocument(t, filename_in).Find(selector)
+	if links.Length() == 0 {
+		t.Errorf("%s: no link matches %q", filename_in, selector)
+	}
+	links.Each(func(_ int, s *goquery.Selection) {
 		href, exists := s.Attr("href")
 		if !exists {
 			t.Errorf("%s: %q element has no href", filename_in, selector)
