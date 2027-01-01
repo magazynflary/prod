@@ -16,9 +16,10 @@ var reservedTopLevelPaths = []string{
 	"admin", "css", "images", "subskrybuj", "newsletter", "polityka-prywatnosci",
 }
 
-var frontMatterURLPattern = regexp.MustCompile(`(?m)^url:\s*["']?(\S+?)["']?\s*$`)
-
-func extractFrontMatterURL(t *testing.T, path string) string {
+// frontMatterField returns the one-word value of a top-level front matter
+// field, without its quotes; "" when the field is missing or empty (Decap
+// saves `url: ""` for a cleared field).
+func frontMatterField(t *testing.T, path, field string) string {
 	t.Helper()
 	data, err := os.ReadFile(path)
 	if err != nil {
@@ -32,11 +33,17 @@ func extractFrontMatterURL(t *testing.T, path string) string {
 	if end < 0 {
 		return ""
 	}
-	match := frontMatterURLPattern.FindStringSubmatch(text[3 : 3+end])
+	pattern := regexp.MustCompile(`(?m)^` + regexp.QuoteMeta(field) + `:[ \t]*["']?(\S*?)["']?[ \t\r]*$`)
+	match := pattern.FindStringSubmatch(text[3 : 3+end])
 	if match == nil {
 		return ""
 	}
 	return match[1]
+}
+
+func extractFrontMatterURL(t *testing.T, path string) string {
+	t.Helper()
+	return frontMatterField(t, path, "url")
 }
 
 func articleSourceFiles(t *testing.T) []string {
