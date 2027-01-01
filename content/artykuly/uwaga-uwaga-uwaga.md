@@ -39,15 +39,15 @@ W takim razie jak się przygotować?
 
 W momencie, w którym [ciągłym modulowanym dźwiękiem zawyją syreny alarmowe](https://gotowi.app/poradnik/syreny-alarmowe-co-oznaczaja.html), w najgorszym wypadku obywatele będą mieć 2-3 minuty na reakcję. Czemu akurat tyle? Zgodnie z doświadczeniami z Kijowa tyle potrzeba, aby rakieta balistyczna wystrzelona przez Rosję dotarła do stolicy Ukrainy. Dlatego szacuje się, że tylko tyle czasu mają cywile na zabezpieczenie siebie i swoich najbliższych. Jest to mało i nie wszyscy będą w stanie dotrzeć do schronów, z którymi w Polsce mamy dość duży problem (o tym będzie poniżej, w sekcji poświęconej komunikacji na linii państwo–obywatel). Co więc zrobić w przeciągu tych 3 minut? Alarm może być ogłoszony o każdej porze, kiedy będziemy przebywać w różnych miejscach: w domu, w aucie, poza domem. W dwóch pierwszych przypadkach warto zajrzeć do opublikowanej przez MSWiA [Instrukcji Reagowania](https://www.gov.pl/web/kgpsp/instrukcja-reagowania-na-zagrozenie-atakiem-z-powietrza).
 
-**1. W domu**
+### 1. W domu
 
 Jeżeli w pobliżu nie ma schronu, do którego można łatwo się dostać, należy udać się do odpowiednio przygotowanego garażu podziemnego, piwnicy, tunelu lub przejścia podziemnego. Jeżeli te miejsca są zbyt daleko od nas, trzeba schować się **W CENTRALNYM POMIESZCZENIU WŁASNEGO MIESZKANIA LUB DOMU, STOSUJĄC ZASADĘ DWÓCH ŚCIAN**: dwie solidne ściany powinny znajdować się pomiędzy nami a przestrzenią zewnętrzną. Musi to być pomieszczenie bez okien lub z jak najmniejszą powierzchnią przeszkleń (odłamki szkła są szczególnie niebezpieczne), położone z dala od ścian zewnętrznych, najlepiej na jak najniższej kondygnacji. Pozbawione kotła, piecyka gazowego, butli gazowych, dużych luster i ciężkich przedmiotów wiszących.
 
-**2. W aucie**
+### 2. W aucie
 
 Koniecznie trzeba zostawić samochód w taki sposób, aby nie blokować drogi dla pojazdów służb. Instrukcja Reagowania nakazuje wysiąść z samochodu i udać się do bezpiecznego miejsca, jeżeli zaś takiego nie ma – paść na ziemię (najlepiej we wgłębieniu), kryjąc głowę.
 
-**3. Poza domem (w tłumie)**
+### 3. Poza domem (w tłumie)
 
 W tym przypadku gama sytuacji jest szeroka, ale wszystkie łączy to, że [konieczne jest zachowanie spokoju i postępowanie zgodnie z instrukcjami kierownictwa zakładu pracy, administratora budynku czy służb porządkowych](https://strefaobrony.pl/alarm-powietrzny-jak-zachowac-sie-po-jego-uslyszeniu/ar/c1p2-27941761). Tak jak przy pożarze galerie, centra handlowe i zakłady pracy muszą mieć przygotowane procedury ewakuacyjne. Największym zagrożeniem będzie panika.
 
