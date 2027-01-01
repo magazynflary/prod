@@ -1,7 +1,8 @@
 ---
 edition: 2026-2
-author: [piotr-domański]
-title: "Betonowe buty"
+author:
+  - piotr-domański
+title: Betonowe buty
 date: 2026-09-01T20:00:00
 draft: false
 tags:
@@ -19,17 +20,17 @@ description: Esej o pojęciu klasy społecznej i rynku pracy w dobie AI. Analiza
   pracownika.
 noindex: false
 ---
-## Albo o tym, dlaczego najlepsze rady nie zawsze rozwiązują właściwy problem
+Albo o tym, dlaczego najlepsze rady nie zawsze rozwiązują właściwy problem
 
 „Kategorie ekonomiczne są tylko wyrażeniami teoretycznymi, abstrakcjami społecznych stosunków produkcji” — Karol Marks, Nędza filozofii
 
-Chcę mocnego otwarcia. Postawię więc prowokacyjną tezę, a potem pokażę na przykładzie z własnego doświadczenia, że jest ona w gruncie rzeczy niekontrowersyjna i że jej zaakceptowanie robi istotną różnicę. Do rzeczy: 
+Chcę mocnego otwarcia. Postawię więc prowokacyjną tezę, a potem pokażę na przykładzie z własnego doświadczenia, że jest ona w gruncie rzeczy niekontrowersyjna i że jej zaakceptowanie robi istotną różnicę. 
 
 {{< pullquote >}}
-nie da się „należeć” do klasy społecznej tak jak nie da się „należeć” do dyskontu w sąsiedztwie,
+Do rzeczy: nie da się „należeć” do klasy społecznej tak jak nie da się „należeć” do dyskontu w sąsiedztwie, nawet jeśli odwiedzamy go regularnie, lubimy i cenimy za wybór towarów, miłą obsługę oraz przystępne ceny i mówimy o nim „nasz sklep”. 
 {{< /pullquote >}}
 
-nawet jeśli odwiedzamy go regularnie, lubimy i cenimy za wybór towarów, miłą obsługę oraz przystępne ceny i mówimy o nim „nasz sklep”. W obu przypadkach mamy do czynienia z relacją, nie — przynależnością. Przynajmniej tak definiuje to Karol Marks, a wybór takiego a nie innego modelu rozumienia klas społecznych musi obronić się siłą argumentów tego tekstu. 
+W obu przypadkach mamy do czynienia z relacją, nie — przynależnością. Przynajmniej tak definiuje to Karol Marks, a wybór takiego a nie innego modelu rozumienia klas społecznych musi obronić się siłą argumentów tego tekstu. 
 
 Poprzeczka zawieszona wysoko, trzeba wziąć dłuższy rozbieg. Opowiem więc anegdotę z własnego doświadczenia. Wydaje się niepowiązana z tematem, ale cierpliwości: będę pracowicie łączył wątki! Pracuję w branży lokalizacyjnej – ta nazwa większości czytelników nic nie powie, więc dla uproszczenia – jestem tłumaczem. W tym sektorze dokonuje się głęboka rewolucja technologiczna skutkująca radykalnymi zmianami w płaszczyźnie stosunków pracy: LLMy jadą przez niego jak walec. 
 
