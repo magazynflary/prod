@@ -516,27 +516,9 @@
     });
     CMS.registerWidget('citekey', CiteKeyControl, CiteKeyPreview);
 
-    CMS.registerEditorComponent({
-      id: 'cite',
-      label: 'Cytowanie (APA)',
-      fields: [
-        { name: 'key', label: 'Źródło', widget: 'citekey' }
-      ],
-      pattern: /{{< cite "([^"]+)" >}}/,
-      fromBlock: function(match) { return { key: match[1] }; },
-      toBlock: function(data) { return '{{< cite "' + data.key + '" >}}'; },
-      toPreview: function(data) { return '<span data-cite-key="' + data.key + '">(' + data.key + ')</span>'; }
-    });
-
-    CMS.registerEditorComponent({
-      id: 'bibliography',
-      label: 'Bibliografia (APA)',
-      fields: [],
-      pattern: /{{< bibliography >}}/,
-      fromBlock: function() { return {}; },
-      toBlock: function() { return '{{< bibliography >}}'; },
-      toPreview: function() { return '<div data-bibliography="1"></div>'; }
-    });
+    // No editor components for the cite and bibliography shortcodes: the site
+    // has no templates for them, so an article using one stops the build. They
+    // come back together with the templates (Dominik, 2027-01-01).
 
     CMS.registerEditorComponent({
       id: 'pullquote',
