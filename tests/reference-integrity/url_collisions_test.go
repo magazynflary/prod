@@ -66,6 +66,16 @@ func pageSourceFiles(t *testing.T) []string {
 	return matches
 }
 
+func callSourceFiles(t *testing.T) []string {
+	t.Helper()
+	pattern := filepath.Join(projectRoot, "content/cfp/*.md")
+	matches, err := filepath.Glob(pattern)
+	if err != nil || len(matches) == 0 {
+		t.Fatal("no call sources found in content/cfp/")
+	}
+	return matches
+}
+
 // TestNoDuplicateArticleURLs fails if two articles declare the same `url:`.
 // Hugo would silently overwrite the first build with the second.
 func TestNoDuplicateArticleURLs(t *testing.T) {
@@ -120,6 +130,31 @@ func TestNoArticleURLCollidesWithPage(t *testing.T) {
 		}
 		if page, ok := pageOwners[strings.Trim(customURL, "/")]; ok {
 			t.Errorf("%s: url %q collides with page %s", filepath.Base(file), customURL, page)
+		}
+	}
+}
+
+// TestNoDuplicateURLsAcrossSections fails if any two of the articles, pages
+// and calls for texts declare the same `url:` (e.g. a call duplicated in the
+// CMS with its url). Hugo would write both to one address without a warning.
+func TestNoDuplicateURLsAcrossSections(t *testing.T) {
+	owners := map[string][]string{}
+	for _, files := range [][]string{articleSourceFiles(t), pageSourceFiles(t), callSourceFiles(t)} {
+		for _, file := range files {
+			customURL := strings.Trim(extractFrontMatterURL(t, file), "/")
+			if customURL == "" {
+				continue
+			}
+			owner := filepath.Join(filepath.Base(filepath.Dir(file)), filepath.Base(file))
+			owners[customURL] = append(owners[customURL], owner)
+		}
+	}
+	if len(owners) == 0 {
+		t.Error("no url: found in content/artykuly/, content/pages/ and content/cfp/")
+	}
+	for customURL, files := range owners {
+		if len(files) > 1 {
+			t.Errorf("url %q declared by %d files: %v", customURL, len(files), files)
 		}
 	}
 }
