@@ -128,7 +128,7 @@ collections:
       - {label: "Planowany miesiąc wydania", name: "planned_release", widget: "string", required: false, hint: "np.: marzec 2027"}
       - {label: "Objętość tekstów", name: "length", widget: "string", required: false, default: "do 2000–2500 słów", hint: "W ramce z faktami na stronie naboru; puste pole – bez tego wiersza"}
       - {label: "Formy tekstów", name: "forms", widget: "string", required: false, default: "felieton, esej, reportaż, komentarz, recenzja", hint: "W ramce z faktami na stronie naboru; puste pole – bez tego wiersza"}
-      - {label: "Podpis (autorzy)", name: "author", widget: "relation", collection: "authors", search_fields: ["name"], value_field: "{{slug}}", display_fields: ["name"], multiple: true, required: false}
+      - {label: "Podpis (autorzy)", name: "author", widget: "relation", collection: "authors", search_fields: ["name"], value_field: "{{slug}}", display_fields: ["name"], multiple: true, required: false, hint: "Nie widać go na stronie naboru; trafia tylko do danych strony dla wyszukiwarek"}
       - {label: "Data publikacji", name: "date", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss"}
       - {label: "Wersja robocza", name: "draft", widget: "boolean", default: false}
       - {label: "Obrazek wyróżniający", name: "image", widget: "image", required: false}
