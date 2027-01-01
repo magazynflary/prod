@@ -84,7 +84,7 @@
     --max-width: 1280px;
     --content-width: 720px;
     /* The column of a long text - an article's, a text page's, a call's:
-       about 74 characters per line at 18 px in Noto Sans. rem, not ch, so
+       about 75 characters per line at 17 px in Noto Sans. rem, not ch, so
        the width does not depend on the reader's font. */
     --reading-width: 40rem;
     --card-image-aspect: 390/290;
@@ -1219,11 +1219,11 @@ main,
     color: var(--gray);
 }
 
-/* The long text of an article, a text page and a call (.cfp-body): 18 px,
+/* The long text of an article, a text page and a call (.cfp-body): 17 px,
    the body's line height (1.7), its paragraphs and lists. */
 .article-content,
 .cfp-body {
-    font-size: var(--text-lg);
+    font-size: var(--text-base);
 }
 
 .article-content p,
@@ -1286,7 +1286,7 @@ main,
 
 /* The article page: the head across the full width (the issue's sign and
    title, the title, "authors · date", the tags), then the panorama, then
-   the text at 18 px in the column of --reading-width (style below). */
+   the text at 17 px in the column of --reading-width (style below). */
 .article-header {
     margin-bottom: var(--space-5);
 }
@@ -1484,10 +1484,6 @@ main,
     max-width: var(--reading-width);
 }
 
-.article .article-content {
-    font-size: var(--text-lg);
-}
-
 @media (max-width: 899.98px) {
     .article .article-license {
         max-width: 60ch;
@@ -1496,14 +1492,14 @@ main,
 
 /* The article's text styles, on the article page only (the text pages,
    /pages/about/ and others, have theirs under .text-page). Three
-   registers: the text 18 px; the voice of others one step smaller with
+   registers: the text 17 px; the voice of others one step smaller with
    a light grey bar as its sign; the apparatus (footnotes) 14 px grey.
    The colours (Dominik, 2026-12-30): orange for the structure the site
    gives a text (the sign, the headings, the footnote references, the
    list markers); the text colour for the words, the title included;
    grey for the frame of other people's words and the apparatus. */
 
-/* The lead: the first paragraph, one step larger and bold; a lead written
+/* The lead: the first paragraph, 20 px and bold; a lead written
    as **...** stays bold and upright. */
 .article .article-content > p:first-of-type {
     margin-bottom: var(--space-8);
@@ -1549,10 +1545,10 @@ main,
     margin-top: var(--space-8);
 }
 
-/* A block quote: upright in the text's colour, one step smaller, a heavy
-   light grey bar as its sign - other people's words in the grey of their
-   frame; --gray-light, not --text-rule, which glares as a bar this wide
-   in the dark theme. The text pages (.text-page) and the calls (.cfp-body)
+/* A block quote: upright in the text's colour, one step smaller (16 px), a
+   heavy light grey bar as its sign - other people's words in the grey of
+   their frame; --gray-light, not --text-rule, which glares as a bar this
+   wide in the dark theme. The text pages (.text-page) and the calls (.cfp-body)
    share it; the base blockquote serves the rest. */
 .article .article-content blockquote,
 .text-page .article-content blockquote,
@@ -1561,7 +1557,7 @@ main,
     padding: 0 0 0 var(--space-5);
     border-left: var(--space-2) solid var(--gray-light);
     color: var(--text);
-    font-size: var(--text-base);
+    font-size: 1rem;   /* 16px, no token */
     font-style: normal;
     line-height: 1.6;
 }
