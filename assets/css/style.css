@@ -1712,6 +1712,20 @@ main,
     text-decoration: none;
 }
 
+/* A bibliography typed as paragraphs: everything after the author's own
+   heading "## Bibliografia" (with or without a colon: Hugo gives both the
+   id "bibliografia"), to the end of the text, in the footnotes' look. Any
+   later heading keeps its own. */
+.article .article-content h2#bibliografia ~ :not(h2):not(h3) {
+    color: var(--gray-dark);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+}
+
+.article .article-content h2#bibliografia ~ p {
+    margin-bottom: var(--space-3);
+}
+
 /* The note on the authors (single.html): a rule, the heading ("O autorze",
    "O autorach", "O redakcji"), the name as a link with the role under it,
    the bio 14 px grey and upright - a note, not the text. Below 900 px after
