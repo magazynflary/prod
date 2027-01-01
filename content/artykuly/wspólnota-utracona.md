@@ -20,7 +20,7 @@ Ilu z nas słuchając tego typu apeli czy wezwań myśli: „Tak, zgadzam się, 
 
 Myślę, że większość z nas zgodzi się ze stwierdzeniem, że przechodzimy obecnie kryzys wspólnoty. 
 
-**Społeczeństwo nieufności i zmęczenia**
+## Społeczeństwo nieufności i zmęczenia
 
 Jednym z największych problemów, na który zwracają uwagę badacze, jest chronicznie niski poziom zaufania społecznego w Polsce. W książce *Nieufność: źródła i konsekwencje* wydanej przez Instytut Problemów Współczesnej Cywilizacji im. Marka Dietricha autorzy, wskazując że jesteśmy jednym z najbardziej nieufnych społeczeństw w Europie, omawiają jednocześnie przyczyny i skutki takiego stanu rzeczy na różnych poziomach. Ufamy rodzinie, czasem najbliższym przyjaciołom, ale normą jest nieufność wobec obcych, instytucji, sąsiadów czy organizacji. W praktyce oznacza to, że współpraca społeczna staje się niezwykle trudna: sąsiad traktuje sąsiada podejrzliwie, obywatel urzędnika jak potencjalnego wroga, a grupy zawodowe czy społeczne nie wierzą w dobre intencje partnerów.
 
@@ -40,7 +40,7 @@ Raport pokazuje także, że mimo różnic Polacy mają wiele wspólnych trosk: p
 To paradoks: potencjał wspólnoty istnieje, ale nie znajduje możliwości wyrazu.
 {{< /pullquote >}}
 
-**Mit samowystarczalności** 
+## Mit samowystarczalności
 
 Jedną z największych iluzji zaszczepionych nam w trakcie ostatnich 35 lat jest przekonanie, że jednostka może być samowystarczalna. Bezrefleksyjnie uznaliśmy prymat jednostki nad dobrem wspólnym. Uwierzyliśmy, że człowiek sam jest w stanie poradzić sobie ze wszystkim, że wystarczy przedsiębiorczość, zaradność, silna wola i ciężka praca. 
 
@@ -48,7 +48,7 @@ Po upadku komunistycznej Polski usłyszeliśmy, że każdy jest kowalem swojego 
 
 Problem w tym, że jednostka samowystarczalna nie istnieje. Człowiek potrzebuje więzi, relacji z innymi, wsparcia i poczucia bycia częścią większej całości. Wieloletnie badania nad szczęściem w życiu prowadzone przez Uniwersytet Harvarda, obecnie koordynowane przez Roberta Waldingera, pokazują jednoznacznie: najważniejszym czynnikiem dobrego życia są relacje z innymi ludźmi. To ich liczba i jakość decydują o zdrowiu, poczuciu sensu, odporności psychicznej, a nawet długości życia. Nie bogactwo, sukces zawodowy czy sława, lecz właśnie więzi społeczne oraz umiejętność ich utrzymania są kluczowe.
 
-**Iluzja wspólnoty – media społecznościowe** 
+## Iluzja wspólnoty – media społecznościowe
 
 Opisując przyczyny kryzysu wspólnoty, nie można nie wspomnieć o mediach społecznościowych. Jeszcze kilkanaście lat temu wydawały się przestrzenią spotkań, wymiany myśli, poznawania nowych ludzi. Dziś coraz częściej okazują się pułapką. Algorytmy, które decydują, co widzimy na ekranach, działają tak, by zatrzymać nas przy nich jak najdłużej. Karmią nas gniewem, oburzeniem i zazdrością. Potęgują poczucie wyobcowania i izolację. 
 
@@ -58,7 +58,7 @@ Co więcej, media społecznościowe rozbijają wspólnotę na tysiące równoleg
 
 I tu pojawia się paradoks: nigdy nie mieliśmy tylu możliwości komunikacji, a jednocześnie nigdy nie byliśmy tak samotni. Nigdy nie byliśmy tak „połączeni”, a jednocześnie tak podzieleni.
 
-**Realna wspólnota. Odporne państwo** 
+## Realna wspólnota. Odporne państwo
 
 Czym jest więc ta prawdziwa wspólnota? Ta w realnym świecie, ta lokalna? Prawdziwa wspólnota to nie wielkie hasła, wielkie idee czy spektakularne, jednorazowe wydarzenia. Wspólnota to ludzie spotykający się wokół jakiejś sprawy, która ich dotyczy, która ich cieszy, napawa obawą, którą uważają za interesująca lub potrzebną. To ludzie spotykający się twarzą w twarz, poświęcający swój czas i angażujący swoją energię. Siadający razem, rozmawiający, spierający się i szukający rozwiązania. Działający. Mimo dzielących ich różnic.
 
@@ -70,7 +70,7 @@ Dlatego to, czego najbardziej dziś potrzebujemy, to spotkania z innymi osobami 
 
 I jest też aspekt bardzo praktyczny. Doświadczenie Ukrainy pokazuje, ile dla państwa znaczą silne lokalne wspólnoty i umiejący się organizować obywatele. Raport Fundacji Batorego z 2025 r. *Odporność i solidarność. Ukraińskie społeczeństwo wobec wojny* pokazuje, że reformy samorządowe z lat 2014–2015 stworzyły fundament odporności państwa i pomogły przeciwstawić się agresji Rosji. Decentralizacja wzmocniła lokalne wspólnoty, które w momencie kryzysu przejęły odpowiedzialność za organizowanie życia swoich mieszkańców. Gdy centrum państwa było przeciążone, peryferie działały. To one zapewniały ewakuację, pomoc humanitarną, wsparcie dla uchodźców, utrzymanie podstawowych usług społecznych, ale również obronę. Już od samego początku wojny część samorządów mogła natychmiast zorganizować formacje ochotnicze obrony terytorialnej, a do 8 kwietnia 2022 r. powołano ponad 450 takich formacji. Przykład Ukrainy pokazuje, jak istotne są dobrze funkcjonujące lokalne wspólnoty dla odporności państwa. Polska powinna wyciągnąć z tego wnioski.
 
-**Wsparcie państwa – odpowiedzialność obywateli.** 
+## Wsparcie państwa – odpowiedzialność obywateli.
 
 Każda aktywność obywateli chcących działać w realnym świecie jest dzisiaj bezcenna. Potrzebne nam są programy wspierające takie działania finansowane przez państwo. Programy maksymalnie proste, zakładające dobrą wolę i dobre intencje obywateli. Ułatwiające sięganie po środki. Bez zbędnych procedur, konkursów i skomplikowanych rozliczeń. Dostępne bez żadnego klucza politycznego czy ideologicznego.
 
@@ -78,7 +78,7 @@ Przykładem, że takie wsparcie jest możliwe, jest program Moc Małych Społecz
 
 Można przywołać w tym miejscu wsparcie dla przedsiębiorców w czasie pandemii COVID-19. Państwo wydało wtedy miliardy złotych. Część pewnie była niepotrzebna, czasem wsparcie było zbyt hojne, ale m.in. dzięki niemu udało się nam przejść ten kryzys w miarę „suchą nogą”. Tak samo dziś powinniśmy potraktować wspieranie lokalnych wspólnot. Zwiększyć przeznaczane na ten cel środki i wprowadzić cykliczność programów: niech wszyscy aktywni obywatele wiedzą, że wsparcie będzie kontynuowane i co rok ich państwo będzie przeznaczać na ten cel z góry określone kwoty. Ktokolwiek chciałby założyć organizacje, wykazując oddolną inicjatywę, powinien być wspierany: pieniędzmi, udostępnieniem miejsca na tą aktywność czy innym działaniem administracji. Być może część tych środków zostanie zmarnowana, część aktywności okaże się niewypałem, ale te osoby, które zdobędą w ten sposób doświadczenie, te inicjatywy, które przetrwają, zbudują relacje nie do przecenienia.
 
-**Wspólnota odzyskana?**
+## Wspólnota odzyskana?
 
 W Polsce nie brakuje energii do działania. Mamy szereg cech, które odróżniają nas od innych narodów. Cechy te pomogły nam przetrwać długi okres bez własnego państwa. 
 

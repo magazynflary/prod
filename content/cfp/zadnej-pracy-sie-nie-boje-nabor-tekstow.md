@@ -11,6 +11,7 @@ draft: false
 image: images/uploads/cfp3.png
 image_focus_banner: 50% 50%
 image_focus_card: 0% 50%
+image_credit_author: katarzyna-brzozowska
 description: Czy stoimy u progu świata „po pracy”? Czy jesteśmy w stanie wrócić
   do pracy jako sposobu uwolnienia ludzkiego potencjału i tworzenia lepszej
   przyszłości? Zapraszamy do dyskusji!

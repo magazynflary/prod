@@ -114,7 +114,9 @@ Wszystko to zależy jednak od tego, czy rzeczywiście był ktoś, kto umarł i p
 
 To zmartwychwstanie i związana z nim eschatologiczna nadzieja jest bowiem punktem zero z którego wyrasta chrześcijaństwo. Niczym metafizyczna inżynieria wsteczna, chcąca uchwycić teologiczne, etyczne czy społeczne implikacje pewnego wydarzenia, a w ramach praktyki religijnej pozwolić w nim także uczestniczyć. Jak ujął to David Bentley Hart:
 
-> nie należy zapominać, że chrześcijaństwo wkroczyło w dzieje ludzkości nie jako nowe wyznanie wiary, droga mądrościowa czy system praktyk religijnych, lecz jako apokalipsa – nagłe odsłonięcie tajemnicy \[…]; pilne wezwanie do wszystkich osób, by opuściły swoje tymczasowe schronienia społecznej, wyznaniowej czy politycznej przynależności, na rzecz stanu zagrożenia i bezbronności, odnajdując w zamian oparcie jedynie w samej osobliwości tego zdarzenia \[…]. Tego „eschatologicznego wtargnięcia wieczności w doczesną historię” (Hart 2022, rozdział 6).
+> nie należy zapominać, że chrześcijaństwo wkroczyło w dzieje ludzkości nie jako nowe wyznanie wiary, droga mądrościowa czy system praktyk religijnych, lecz jako apokalipsa – nagłe odsłonięcie tajemnicy \[…]; pilne wezwanie do wszystkich osób, by opuściły swoje tymczasowe schronienia społecznej, wyznaniowej czy politycznej przynależności, na rzecz stanu zagrożenia i bezbronności, odnajdując w zamian oparcie jedynie w samej osobliwości tego zdarzenia \[…]. Tego „eschatologicznego wtargnięcia wieczności w doczesną historię”.
+>
+> (Hart 2022, rozdział 6)
 
 Bez horyzontu eschatologicznej nadziei i zaufania że był ktoś, kto „*przemienia zachód słońca w świt*” (Klemens Aleksandryjski 1885), bardzo trudno – a może i nie sposób – przezwyciężyć lęku przed śmiercią. Pozostaje ona wówczas niepodzielnym władcą naszego życia i ostatecznym arbitrem wartości. Niedaleka od prawdy mogła więc być Simone Weil, pisząc w XX w., że „błędy naszej epoki pochodzą z chrystianizmu bez pierwiastka nadprzyrodzonego” (Weil 1991, s. 60).
 
