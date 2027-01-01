@@ -422,15 +422,6 @@
               h('div', {},
                 h('strong', {},
                   (src.key || 'Nowe źródło') + ' (' + type + ')'),
-                src.key ? h('button', {
-                  type: 'button',
-                  onClick: function(e) {
-                    var btn = e.target;
-                    navigator.clipboard.writeText('{{< cite "' + src.key + '" >}}');
-                    btn.textContent = 'Skopiowano!';
-                    setTimeout(function() { btn.textContent = 'Kopiuj cytowanie'; }, 1500);
-                  }
-                }, 'Kopiuj cytowanie') : null,
                 h('button', { type: 'button', onClick: function() { self.removeSource(i); } }, 'Usuń')
               ),
               h('div', {},
@@ -516,8 +507,9 @@
     });
     CMS.registerWidget('citekey', CiteKeyControl, CiteKeyPreview);
 
-    // No editor components for the cite and bibliography shortcodes: the site
-    // has no templates for them, so an article using one stops the build. They
+    // No editor components for the cite and bibliography shortcodes, and no
+    // button copying a citation in the sources widget: the site has no
+    // templates for them, so an article using one stops the build. All three
     // come back together with the templates (Dominik, 2027-01-01).
 
     CMS.registerEditorComponent({
