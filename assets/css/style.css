@@ -412,6 +412,14 @@ a:hover {
     }
 }
 
+/* main's box: its sides inside --max-width. */
+@media (min-width: 1024px) {
+    .cfp-strip > p {
+        box-sizing: border-box;
+        padding-inline: var(--space-8);
+    }
+}
+
 .cfp-strip a,
 .cfp-strip a:hover {
     color: inherit;
@@ -800,7 +808,7 @@ main {
 }
 
 /* From 640 px every page, the header, its strip and the footer stand 1 rem
-   from the screen's edges. */
+   from the screen's edges, from 1024 px 2 rem. */
 @media (min-width: 640px) {
     main {
         padding-inline: var(--space-4);
@@ -2730,7 +2738,7 @@ main,
 
 @media (min-width: 1024px) {
     .site-footer {
-        padding-inline: var(--space-6);
+        padding-inline: var(--space-8);
     }
 }
 
@@ -2758,6 +2766,8 @@ main,
 @media (min-width: 1024px) {
     .footer-inner {
         grid-template-columns: repeat(4, auto);
+        column-gap: var(--space-4);   /* the least: one line at 1024 px in Noto Sans */
+        max-width: calc(var(--max-width) - 2 * var(--space-8));   /* main's, less its sides */
     }
 }
 
@@ -2975,10 +2985,12 @@ main,
     }
 
     /* The same size as the former <img> with padding: an inline SVG scales
-       its drawing to the padded box, so the space is a margin here. */
+       its drawing to the padded box, so the space is a margin here. None
+       on the left: the logo stands at the page's edge. */
     .site-logo__img {
         height: calc(1em + 2 * var(--space-5) - 2 * var(--space-3));
         margin: calc(-1 * var(--space-5) + var(--space-3)) var(--space-3);
+        margin-inline-start: 0;
     }
 
     .site-nav {
@@ -3014,14 +3026,18 @@ main,
 }
 
 /* Just above 1024 px the one-row header (logo, five menu items, "Styl")
-   does not fit with the spacing above: it needs up to ~1245 px (labels at
-   weight 500 in Inter, a stand-in for SF Pro; Noto Sans and Roboto ~1211).
+   does not fit with the spacing above: it needs up to ~1233 px (labels at
+   weight 500 in Inter, a stand-in for SF Pro; Noto Sans and Roboto ~1199).
    Here only the spacing is tighter - labels (18 px), icons and the logo
-   keep their size - leaving >= 16 px to spare with a classic scrollbar
-   (~17 px) at 1024 px and at 1280 px. From 1280 px the header is as above. */
+   keep their size, the sides stay main's 2 rem - leaving at 1024 px 48 px
+   to spare in Noto Sans and 31 px in DejaVu Sans, less ~17 px where a
+   classic scrollbar takes room. Known limitation (calculated, not
+   rendered): in Apple's system font, ~34 px wider than Noto Sans by Inter,
+   ~14 px remain, and with a classic scrollbar the row is ~3 px short at
+   1024 px: "Styl" then runs that far into the right side, with no wrap and
+   no sideways scroll. From 1280 px the header is as above. */
 @media (min-width: 1024px) and (max-width: 1279.98px) {
     .header-inner {
-        padding-inline: var(--space-4);
         gap: var(--space-2);
     }
 
