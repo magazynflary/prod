@@ -106,7 +106,7 @@ fi
 # Test 1: Strona główna
 test_http_status "Strona główna zwraca 200" "http://localhost:$PORT/" "200"
 test_http "Strona główna zawiera tytuł" "http://localhost:$PORT/" "Flary"
-test_http "Strona główna zawiera siatkę" "http://localhost:$PORT/" "posts-grid"
+test_http "Strona główna zawiera numery" "http://localhost:$PORT/" 'class="issue-feed__issue"'
 
 # Test 2: CSS (fingerprinted by Hugo Pipes, path read from the home page)
 CSS_URL="http://localhost:$PORT$(curl -s http://localhost:$PORT/ | grep -o '/css/style\.min\.[0-9a-f]*\.css' | head -1)"
@@ -126,13 +126,13 @@ test_http "Artykuł zawiera treść" "http://localhost:$PORT/2026/03/20/reforma-
 # Test 5: Lista wydań
 test_http_status "Lista wydań zwraca 200" "http://localhost:$PORT/wydania/" "200"
 test_http "Lista wydań zawiera nagłówek" "http://localhost:$PORT/wydania/" "Wydania"
-test_http "Lista wydań zawiera listę" "http://localhost:$PORT/wydania/" "editions-list"
-test_http "Lista wydań zawiera kartę wydania" "http://localhost:$PORT/wydania/" "post-card"
+test_http "Lista wydań zawiera listę" "http://localhost:$PORT/wydania/" 'class="issue-archive__list"'
+test_http "Lista wydań zawiera wydanie" "http://localhost:$PORT/wydania/" 'href="/wydania/2026-1/">Nieczytane traktaty</a>'
 
 # Test 6: Pojedyncze wydanie
 test_http_status "Wydanie zwraca 200" "http://localhost:$PORT/wydania/2026-1/" "200"
 test_http "Wydanie zawiera tytuł" "http://localhost:$PORT/wydania/2026-1/" "Nieczytane traktaty"
-test_http "Wydanie zawiera artykuł główny" "http://localhost:$PORT/wydania/2026-1/" "post-card--featured"
+test_http "Wydanie zawiera link do artykułu głównego" "http://localhost:$PORT/wydania/2026-1/" '>czytaj dalej</a>'
 
 # Test 7: HTML structure (strona główna)
 test_http "Strona ma DOCTYPE" "http://localhost:$PORT/" "<!DOCTYPE html>"
