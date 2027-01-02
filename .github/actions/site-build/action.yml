@@ -1,7 +1,9 @@
 name: Build the site
 description: >-
   Builds the Hugo site and uploads it as the Pages artifact, with the
-  newsletter guard and the Decap config check. Used by this repository's
+  newsletter guard, the Decap config check and, in production, the guard
+  that stops the build when a page already on the live site has a future
+  date (scripts/next-future.py). Used by this repository's
   .github/workflows/deploy.yml and by the test site's wrapper workflow
   (uses: ./src/.github/actions/site-build), so the build steps have one home.
   The caller checks out the site and passes what only a workflow can read
