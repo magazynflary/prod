@@ -1,6 +1,7 @@
 ---
 edition: 2026-2
-author: [gabriela-palonek]
+author:
+  - gabriela-palonek
 title: Korporacyjny model rozwoju
 date: 2026-09-01T20:00:00
 draft: false
@@ -35,9 +36,8 @@ Amerykańska socjologia terminem *yuppies* (*young urban professionals*) opisywa
 W Polsce odpowiednikiem *yuppies* byli **karierowicze** nastawieni na szybkie awanse, wysokie pensje oraz możliwość wyjazdów zagranicznych. Ich sukces utrwalał mit o istnieniu **transformacyjnych zwycięzców** – ludzi, którzy bardzo łatwo przystosowali się do nowej rzeczywistości i osiągnęli wymierny sukces zostając dyrektorami polskich oddziałów lub zakładając własne firmy. 
 
 {{< pullquote >}}
-Historie pojedynczych pracowników zaczynających na najniższych stanowiskach i pnących się po szczeblach korporacyjnej drabiny w górę jeszcze bardziej umocniły wiarę w historię od pucybuta do milionera
+Historie pojedynczych pracowników zaczynających na najniższych stanowiskach i pnących się po szczeblach korporacyjnej drabiny w górę jeszcze bardziej umocniły wiarę w historię od pucybuta do milionera oraz opowieść o kapitalizmie, w którym aby zyskać, trzeba chcieć, a trampoliną do sukcesu jest oparcie rozwoju na zagranicznym kapitale.
 {{< /pullquote >}}
-oraz opowieść o kapitalizmie, w którym aby zyskać, trzeba chcieć, a trampoliną do sukcesu jest oparcie rozwoju na zagranicznym kapitale.
 
 ## Centrum usług wspólnych
 
