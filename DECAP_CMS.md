@@ -66,12 +66,19 @@ Osłony (build kończy się błędem):
   motywu, którego katalog leży w katalogu testowym; nie wykrywa dowiązań
   symbolicznych z `content/` do plików testowych; nie widzi flag dopisanych
   do polecenia `hugo` w samym `action.yml` (np. `--contentDir`) - dziś są
-  tam tylko `--minify --buildFuture --baseURL`.
+  tam tylko `--minify --baseURL` (poza produkcją także `--buildFuture`);
+- build `production`, w którym strona opublikowana w serwisie (jest w jego
+  `/live-pages.json`) ma datę w przyszłości i nie jest wersją roboczą
+  (`scripts/next-future.py`; zob. „Wydanie numeru z datą”). Gdy
+  `/live-pages.json` nie da się odczytać, build tylko ostrzega i idzie
+  dalej; gdy nie da się odczytać `hugo list future`, staje.
 
 `make test-guards` buduje celowo zepsute kopie strony (testowe treści w
 montowaniach produkcji, nieznane środowisko, zły adres, brak ustawienia w
 `test`, `config.yml` w podglądzie, powrót `static/config.yml`) i sprawdza,
-że każda z tych osłon zatrzymuje build swoim komunikatem.
+że każda z tych osłon zatrzymuje build swoim komunikatem. Ostatnią osłonę
+z listy, przyszłą datę opublikowanej strony, sprawdza `make test-production`
+(`tests/test_live_pages_guard.py`, `scripts/test-release-by-date.sh`).
 
 Strona testowa to piaskownica: repozytorium
 [`magazynflary/test`](https://github.com/magazynflary/test) bez kodu strony
@@ -212,7 +219,8 @@ Kolekcja „Wydania” to numery magazynu. Artykuł należy do numeru przez swoj
 **Pola i co robią na stronie:**
 - „Numer” - kolejne liczby całkowite: 1, 2, 3… (Dominik, 2026-12-20). Strona pokazuje go jako znak „Nr N”: duży na okładce, mały na osi numerów, nad tytułem karty i kafelka w listach tekstów. Dłuższy zapis (np. „2026/1”) strona też pokaże, ale z mniejszym dużym znakiem. Wydanie bez numeru nie ma znaku, a jego artykuły nie dostają bloku „W tym numerze”.
 - „Tytuł” - tytuł numeru na jego stronie, na stronie głównej, w `/wydania/` i nad tytułami tekstów w listach (`/artykuly/`, tagi).
-- „Data wydania” - kolejność numerów (najnowszy pierwszy) i miesiąc pokazywany przy numerze.
+- „Data wydania” - kolejność numerów (najnowszy pierwszy) i miesiąc pokazywany przy numerze. Data w przyszłości ukrywa wydanie do tej chwili; wydania, które już jest w serwisie, nie przesuwaj tak od razu (zob. „Wydanie numeru z datą”).
+- „Wersja robocza” - ukrywa stronę wydania, a z nią cały numer na stronie głównej i w `/wydania/`; artykuły zostają pod swoimi adresami.
 - „Artykuł główny wydania” - słowo od redakcji: pod okładką jego początek i „czytaj dalej”, w spisie numeru pierwsze. Ten artykuł musi mieć też w polu „Wydanie” to wydanie, inaczej strona numeru go nie pokazuje, a wydanie bez innych tekstów jest puste (zob. „Wydanie bez tekstów”).
 - „Obrazek wyróżniający” - okładka. Jej kadr na każdej szerokości ustawia „Kadrowanie: karta”; „Kadrowanie: baner” na okładkę nie działa. Bardzo szeroka okładka (panorama) jest na komputerze pokazana w całości (`layouts/partials/issue-head.html`). Wydanie bez okładki pokazuje sam duży znak.
 
@@ -224,14 +232,14 @@ Kolekcja „Wydania” to numery magazynu. Artykuł należy do numeru przez swoj
 
 **Wypełniony znak „Nr N”** znaczy „jesteś w tym numerze” (Dominik, 2026-12-31). Wypełnione są: okładka na stronie numeru, znak tego numeru na jej osi, znak nad tytułem artykułu z numeru i, na stronie głównej, okładka bieżącego numeru, bo strona główna otwiera się jego treścią. Wszędzie indziej (kafelki, `/wydania/`, karty przy naborach) znak jest w obrysie, a znak numeru w przygotowaniu jest przerywany i nigdy nie jest wypełniony; kliknięty na osi dostaje jasne tło.
 
-**Wydanie bez tekstów**, nowsze od bieżącego numeru, jest „w przygotowaniu”: strona główna je pomija, a jego strona ma tylko oś i okładkę ze zdaniem „Numer w przygotowaniu. Teksty pojawią się tutaj po wydaniu.”. Bieżącym numerem staje się wtedy, gdy ma pierwszy opublikowany tekst. Wydania tworzy się dopiero w dniu wydania (Dominik, 2026-12-22).
+**Wydanie bez tekstów**, nowsze od bieżącego numeru, jest „w przygotowaniu”: strona główna je pomija, a jego strona ma tylko oś i okładkę ze zdaniem „Numer w przygotowaniu. Teksty pojawią się tutaj po wydaniu.”. Bieżącym numerem staje się wtedy, gdy ma pierwszy opublikowany tekst. Wydania tworzy się dopiero w dniu wydania (Dominik, 2026-12-22) albo wcześniej, z datą w przyszłości; takiego wydania do tej daty w serwisie nie ma (zob. „Wydanie numeru z datą”).
 
 **Stary adres:** `/wydania/2/` prowadzi do `/wydania/2-1/` (plik `static/wydania/2/index.html`), bo numer 2 ma plik o innej nazwie. Adresy `/wydania/<numer>/` przed wydaniem opisuje „Nabory tekstów”.
 
 **Dla programistów:** numery z tekstami, bieżący i w przygotowaniu `layouts/partials/issues-with-texts.html`, kolejność tekstów `issue-pages.html`, znak `issue-sign.html` i `issue-sign-mark.html`, oś `issue-axis.html`, kadry `crop-vars.html`; strona numeru `layouts/wydania/single.html`, `/wydania/` `layouts/wydania/list.html`, strona główna `layouts/index.html`, „W tym numerze” `layouts/partials/article-issue.html`.
 
 Znane ograniczenia:
-- Po terminie naboru puste wydanie ma pierwszeństwo przed numerem z tego naboru: blok „Następny numer” i ramka newslettera pokazują jego znak, a oś pokazuje je zamiast znaku naboru. Zdarza się to tylko w dniu wydania, między opublikowaniem wydania a opublikowaniem pierwszego tekstu z tym wydaniem w polu „Wydanie”, bo wydania tworzy się dopiero w dniu wydania: strona główna nie ma wtedy pełnego bloku „Następny numer”, a mały blok mówi „Teraz nie prowadzimy naboru” i zapowiada następny nabór po wydaniu tego numeru.
+- Po terminie naboru puste wydanie ma pierwszeństwo przed numerem z tego naboru: blok „Następny numer” i ramka newslettera pokazują jego znak, a oś pokazuje je zamiast znaku naboru. Zdarza się to tylko w dniu wydania, między opublikowaniem wydania a opublikowaniem pierwszego tekstu z tym wydaniem w polu „Wydanie”, bo wcześniej wydania nie ma w serwisie (gdy wydanie i teksty mają tę samą datę, pojawiają się razem): strona główna nie ma wtedy pełnego bloku „Następny numer”, a mały blok mówi „Teraz nie prowadzimy naboru” i zapowiada następny nabór po wydaniu tego numeru.
 
 ## Nabory tekstów
 
@@ -244,14 +252,14 @@ Kolekcja „Nabory tekstów” to ogłoszenia naboru tekstów do kolejnych numer
 - „Planowany miesiąc wydania” - na stronie naboru tak, jak wpisany; w bloku „Następny numer”, w pasie `/cfp/` bez naboru i na karcie numeru w przygotowaniu jako „planujemy (na) marzec 2027”, gdy zaczyna się od nazwy miesiąca, po której jest najwyżej rok, a inny tekst jako „planowane wydanie: …” (`layouts/partials/month-locative.html`).
 - „Objętość tekstów” i „Formy tekstów” - po jednym wierszu w ramce z faktami na stronie naboru i w jego wpisie w RSS; puste pole - bez tego wiersza. Nowy nabór dostaje je wypełnione domyślnym tekstem, starsze nabory nie. Ramka ma też „Termin” i, dopóki nabór jest otwarty, „Gdzie wysłać” (adres redakcji).
 - „Podpis (autorzy)” - nie widać go na stronie naboru ani nigdzie indziej na stronie (lista `/cfp/`, pasek, bloki „Następny numer”, RSS); trafia tylko do danych strony naboru dla wyszukiwarek (JSON-LD, `layouts/_default/baseof.html`), a przy pustym polu jest tam „Redakcja Flary”. Nabory nie trafiają na strony autorów (`/autorzy/...`).
-- „Data publikacji” - kolejność naborów: gdy otwartych jest kilka, na pasku, na stronie głównej i pod `/cfp/` jest najnowszy, a pozostałe otwarte stoją pod `/cfp/` w „Wcześniejszych naborach”, ze swoim przyszłym terminem.
+- „Data publikacji” - kolejność naborów: gdy otwartych jest kilka, na pasku, na stronie głównej i pod `/cfp/` jest najnowszy, a pozostałe otwarte stoją pod `/cfp/` w „Wcześniejszych naborach”, ze swoim przyszłym terminem. Data w przyszłości ukrywa nabór do tej chwili; naboru, który już jest w serwisie, nie przesuwaj tak od razu (zob. „Wydanie numeru z datą”).
 - „Obrazek wyróżniający”, kadrowanie i autor obrazka - jak w artykułach.
 - „Opis” - tekst bloku na stronie głównej (bez niego początek treści) i opis dla wyszukiwarek i podglądów linku, także `/cfp/`, gdy nabór jest otwarty.
 - „Treść” - pełne ogłoszenie na stronie naboru. Akapity, listy, śródtytuły (`##`, `###`) i cytaty wyglądają tak jak w artykule.
 
 Nabory są też w kanale RSS strony, razem z artykułami.
 
-**Pasek:** dopóki nabór jest otwarty, jego pasek („Temat · do <termin>” i link „Zasady naboru →”) zastępuje na każdej stronie pasek „Pisz z nami”; nie ma go na stronie tego naboru ani pod `/cfp/`. Termin liczy się w czasie UTC: nabór zamyka się o północy UTC po dniu terminu, czyli o 1:00 czasu polskiego zimą i o 2:00 latem. Pasek znika, a blok „Następny numer” przechodzi w stan „nabór zakończony” (niżej) przy pierwszym buildzie po tej chwili, bez niczyjej publikacji: sprawdzenie „co godzinę” (opisane przy odtwarzaczu w „Podcaście”) wtedy przebudowuje stronę. GitHub uruchamia je rzadziej, niż obiecuje harmonogram, więc pasek może zostać jeszcze kilka godzin (krócej, jeśli w międzyczasie ktoś coś opublikuje).
+**Pasek:** dopóki nabór jest otwarty, jego pasek („Temat · do <termin>” i link „Zasady naboru →”) zastępuje na każdej stronie pasek „Pisz z nami”; nie ma go na stronie tego naboru ani pod `/cfp/`. Termin liczy się w czasie polskim: nabór zamyka się o północy po dniu terminu. Pasek znika, a blok „Następny numer” przechodzi w stan „nabór zakończony” (niżej) przy pierwszym buildzie po tej chwili, bez niczyjej publikacji: sprawdzenie „co godzinę” (opisane przy odtwarzaczu w „Podcaście”) wtedy przebudowuje stronę. GitHub uruchamia je rzadziej, niż obiecuje harmonogram, więc pasek może zostać jeszcze kilka godzin (krócej, jeśli w międzyczasie ktoś coś opublikuje).
 
 **Strona główna:** dopóki nabór jest otwarty, po bieżącym numerze stoi blok „Następny numer”: temat, opis, termin, planowany miesiąc wydania i dwa linki, „Temat i zasady naboru →” (strona naboru) i „Subskrybuj, damy znać o numerze →” (strona Subskrybuj). Po terminie blok zostaje, dopóki numer z „Numeru wydania” tego naboru nie ma opublikowanego tekstu: temat, „Nabór tekstów zakończył się <dzień miesiąc>. Damy znać, gdy numer się ukaże.” i linki „Subskrybuj, damy znać o numerze →” oraz „Temat numeru →” (strona naboru). Potem, do następnego naboru, bloku na stronie głównej nie ma; nie ma go też po terminie naboru bez „Numeru wydania”.
 
@@ -277,6 +285,62 @@ Znane ograniczenia:
 
 **Dla programistów:** który nabór jest otwarty: `layouts/partials/cfp-open.html` (wołany przez `partialCached`), chwila zamknięcia: `layouts/partials/cfp-expiry.html`; pasek w `layouts/_default/baseof.html` (tam też nagłówek `/cfp/` z tytułem, opisem i obrazkiem otwartego naboru), blok „Następny numer” `layouts/partials/next-issue.html` (stany i miejsca w jego nagłówku; znak numeru `next-issue-sign.html`, stan po terminie `cfp-upcoming.html`, ostatni nabór `cfp-next-call.html`), strona naboru `layouts/partials/cfp-article.html` i `cfp-facts.html`, sekcja `layouts/cfp/` (bez naboru `cfp-none.html`, lista `cfp-past.html`). `editorialEmail` w `hugo.toml` to adres w stopce, w wierszu „Gdzie wysłać” i na przycisku „Wyślij tekst” (dwa ostatnie tylko przy otwartym naborze); pusty ukrywa wszystkie trzy. `/next-due.json` (`layouts/index.nextdue.json`) to najbliższa chwila, w której strona zmienia się bez commita; sprawdzenie co godzinę w `.github/workflows/deploy.yml` buduje, gdy ta chwila nadeszła, według `scripts/next-due-check.py` (test: `tests/test_next_due_check.py`). Przekierowania `/wydania/<numer>/`: `layouts/partials/cfp-issue-redirects.html` (wołany z `layouts/index.html`). Prefiks `cfp` jest zarezerwowany dla pola „Stały adres”: `pattern` w `assets/decap/config.yml` i `tests/reference-integrity/url_collisions_test.go`. Nie ma `content/cfp/_index.md`, bo Decap pokazałby go w „Nabory tekstów” jako nabór (tytuł sekcji: `[params.sectionTitles]` w `hugo.toml`). Strona testowa (piaskownica) nie ma harmonogramu, więc testowy otwarty nabór (`content-test/cfp/`) ma termin daleko w przyszłości.
 
+## Wydanie numeru z datą
+
+Artykuł, wydanie i nabór z datą w przyszłości czekają na nią poza stroną, a potem pojawiają się same. Datę i godzinę wpisuje się w czasie polskim. Działa to tak samo dla całego numeru i dla jednego tekstu.
+
+**Jak wydać numer:**
+1. Utwórz wydanie i w „Dacie wydania” ustaw dzień i godzinę premiery.
+2. W każdym artykule numeru wybierz to wydanie i ustaw tę samą „Datę publikacji”.
+3. Opublikuj wszystko w CMS-ie z wyłączoną „Wersją roboczą”. W dniu premiery nie trzeba nic robić.
+
+Różne daty rozdzielają numer. Tekst z datą późniejszą niż wydanie dochodzi do numeru w swoim terminie. Tekst z datą wcześniejszą jest na stronie od razu po niej, ale bez znaku „Nr N” i bez „W tym numerze”, dopóki nie pojawi się wydanie.
+
+**Kiedy dokładnie:** przy pierwszym buildzie po ustawionej chwili. Uruchamia go sprawdzenie „co godzinę”, w praktyce dużo rzadsze (zob. „Odtwarzacz na stronie artykułu” w „Podcaście”), więc strona może pojawić się wiele godzin później. Gdy liczy się godzina, zaraz po niej opublikuj cokolwiek w CMS-ie albo uruchom ręcznie workflow „Deploy Hugo site to Pages” w GitHub Actions.
+
+**Do tej chwili** strony z przyszłą datą nie ma nigdzie w serwisie: ani pod jej adresem, ani na stronie głównej, w `/wydania/`, `/artykuly/`, na listach tagów i autorów, w RSS, mapie strony i `/podcast-index.json` (więc i w podcaście). Adres `/wydania/<numer>/` prowadzi do tego czasu do naboru do tego numeru. Wcześniej widać natomiast:
+- treść w publicznym repozytorium na GitHubie;
+- tekst w podglądzie wydania na serwerze, bo podgląd pokazuje przyszłe daty od razu;
+- nowego autora: jego strona i karta na O nas nie mają daty, więc pojawiają się przy najbliższym buildzie.
+
+**Nabór z datą:** nabór też można opublikować wcześniej. Od pierwszego buildu po swojej „Dacie publikacji” staje się otwartym naborem, także wtedy, gdy termin poprzedniego jeszcze nie minął; poprzedni przechodzi do „Wcześniejszych naborów”.
+
+**Zmiana daty, zanim strona się pojawi:** ustaw nową datę, późniejszą albo wcześniejszą, i opublikuj.
+
+**Przełożenie strony, która już jest w serwisie** (artykuł, wydanie, nabór), ma trzy kroki:
+1. Włącz „Wersję roboczą” i opublikuj.
+2. Poczekaj, aż strona zniknie z serwisu. Wydanie ma zniknąć z listy `/wydania/`: jego adres może wtedy prowadzić do naboru do tego samego numeru, więc nie musi pokazywać błędu.
+3. W jednym zapisie ustaw przyszłą datę i wyłącz „Wersję roboczą”, potem opublikuj. Z włączoną „Wersją roboczą” build się uda, ale strona w swoim terminie się nie pojawi.
+
+Przekładany artykuł od kroku 1 do nowej daty nie jest też w RSS ani w `/podcast-index.json`, więc jego odcinek znika na ten czas z podcastu („row 8” w `scripts/test-release-by-date.sh`).
+
+Gdy wydanie jest wersją roboczą albo czeka na datę, jego numeru nie ma na stronie głównej i w `/wydania/`, a artykuły, które są już w serwisie, tracą znak „Nr N” i „W tym numerze”. Zostają pod swoimi adresami, w RSS i w podcaście.
+
+**Build zatrzymany przez datę.** Przyszła data ustawiona od razu na stronie, która już jest w serwisie, zdjęłaby ją z niego, więc build produkcyjny staje (Dominik, 2027-01-02). Serwis zostaje w ostatniej wersji, a dopóki data nie jest naprawiona, nie pojawiają się w nim także publikacje innych osób.
+- Na Talku przychodzi wiadomość „Site build failed … the site stays on the last good version” z linkiem do logu.
+- W logu błąd wymienia plik strony, datę, z którą jest opublikowana, i nową datę („… is already published with the date …”).
+- Naprawa: w CMS-ie przywróć datę z tego komunikatu, co do dnia, i opublikuj. Artykuł z innym dniem dostałby nowy adres, a stary link przestałby działać. Jeśli strona ma być przełożona, zamiast tego przejdź trzy kroki powyżej.
+- Zatrzymany build naprawia się, a nie przeczekuje (Dominik, 2027-01-02): gdy ustawiona data minie, nic samo nie uruchomi buildu.
+
+**Strony tekstowe** (kolekcja „Strony”) nie mają w CMS-ie daty publikacji, tylko pole „Ostatnia zmiana”. Przyszły dzień w tym polu nie ukrywa strony, ale czytelnicy go zobaczą. Nowa strona ma w nim dzisiejszy dzień; przy zmianie treści istniejącej strony trzeba go ustawić ręcznie. Gdy pole jest puste, strona pokazuje dzień z ukrytego pola „Data”: istniejąca swój dawny, a nowa umowny, wspólny dla wszystkich nowych stron (`default` tego pola w `assets/decap/config.yml`). Ten umowny dzień widać też na liście `/pages/` i w danych strony dla wyszukiwarek.
+
+**Dla programistów:** build produkcyjny nie ma flagi `--buildFuture`; czas polski to `timeZone` w `hugo.toml`. Krok „Build with Hugo” w `.github/actions/site-build/action.yml` przekazuje listę przyszłych stron z `hugo list future` do `scripts/next-future.py`, a ich daty trafiają do `/next-due.json`, według którego sprawdzenie co godzinę uruchamia build. Ten sam skrypt pilnuje opublikowanych stron: porównuje listę z `/live-pages.json` (`layouts/index.livepages.json`: plik treści i jego data, dla każdej strony buildu), pobranym z działającego serwisu (`LIVE_PAGES_URL`). Plik powstaje w każdym środowisku, a czyta go tylko build produkcyjny. Jego daty różnią się od dat w `/podcast-index.json` celowo: daty tekstów opublikowanych przed wprowadzeniem strefy czasowej są w RSS i w podcaście zamrożone (`layouts/partials/feed-date.html`).
+
+Testy: `make test-production` uruchamia testy jednostkowe wymienione w `Makefile`, build produkcyjny i `scripts/test-release-by-date.sh`, który buduje kolejne zmiany dat. Potrzebuje Hugo i python3 w wersji 3.11 lub nowszej.
+
+Znane ograniczenia:
+- Gdy `/live-pages.json` nie da się odczytać (także przy pierwszym buildzie, zanim serwis ma ten plik), build tylko ostrzega: opublikowana strona z przyszłą datą znika wtedy z serwisu (`tests/test_live_pages_guard.py`, `UNREADABLE`; `scripts/test-release-by-date.sh`, „row 12”).
+- Tego ostrzeżenia nikt nie dostaje: build jest zielony, a na Talk trafiają tylko nieudane buildy po publikacji, nie te z harmonogramu ani uruchomione ręcznie (warunek `if` w `.github/workflows/ci-notifications.yml`).
+- GitHub Pages może podawać `/live-pages.json` sprzed kilku minut, do dziesięciu (nagłówek `max-age=600`). Build zaraz po zniknięciu strony może więc jeszcze stanąć, a strona opublikowana przed chwilą może zostać przeoczona (`LIVE_PAGES_URL` w `.github/actions/site-build/action.yml`).
+- Gdy „Wersja robocza” i przyszła data trafią do serwisu w jednym buildzie, bo drugi zapis nastąpił przed buildem pierwszego, build staje tak jak przy samej dacie („row 3”): krok z wersją roboczą trzeba powtórzyć.
+- Data, która mija w trakcie buildu, może nie trafić ani do tego buildu, ani do `/next-due.json`: strona pojawi się wtedy dopiero przy następnym buildzie, uruchomionym z innego powodu (warunek `After now` w `layouts/index.nextdue.json`; `hugo list future` i `hugo` w `.github/actions/site-build/action.yml`).
+- Plik, któremu ręcznie zmieniono nazwę, jest dla tej osłony nową stroną: z przyszłą datą znika bez komunikatu („row 13”).
+- W `/live-pages.json` nie ma plików `_index.md` ani stron z `build: {list: never}`, więc osłona ich nie pilnuje (`site.RegularPages` w `layouts/index.livepages.json`).
+- Artykuł z datą zmienioną na inny dzień dostaje nowy adres, a stary przestaje działać, także bez przyszłej daty („row 6”; `[permalinks]` w `hugo.toml`).
+- Strefa czasowa wpisana ręcznie w dacie tekstu sprzed stałej `$frozenBefore` ginie w RSS i w podcaście (`layouts/partials/feed-date.html`).
+- Przyszły dzień w „Ostatniej zmianie” trafia w mapie strony także do strony głównej i `/pages/` (`layouts/sitemap.xml`).
+- Strona tekstowa napisana ręcznie, bez `date` i z przyszłym `lastmod`, nie powstaje, bo Hugo bierze wtedy datę z `lastmod`. Pilnuje tego przypadek „every text page has a date” w `scripts/test-release-by-date.sh`.
+
 ## Media (obrazki)
 
 **Lokalizacja:** `assets/images/uploads/`
@@ -291,7 +355,7 @@ Nagrania nie leżą w tym repo, tylko na serwerze `audio.magazynflary.pl`. Feed 
 **Dodanie nagrania:**
 1. Nazwa pliku: `RRRR-MM-DD-nazwa-artykulu.mp3`, czyli data publikacji i nazwa pliku artykułu bez polskich znaków, np. `2026-05-13-samotni-wsrod-ludzi.mp3`. Tak nazywa pliki magazynflary-audio.
 2. Wrzuć plik do folderu **Audio publiczne** w Nextcloud (grupa `audio`).
-3. Po ok. 3 minutach odcinek jest w feedzie. W CMS nic nie trzeba zmieniać. Artykuł musi być już opublikowany na stronie.
+3. Po ok. 3 minutach odcinek jest w feedzie. W CMS nic nie trzeba zmieniać. Artykuł musi być już opublikowany na stronie; artykułu z datą w przyszłości do tej daty na niej nie ma.
 
 **Poprawka nagrania:** nowy plik z `-v2` (potem `-v3` itd.), z resztą nazwy bez zmian, nawet jeśli w międzyczasie zmieniła się data artykułu. Feed bierze najwyższą wersję jako ten sam odcinek. Stary plik można potem usunąć. Nie podmieniaj pliku pod tą samą nazwą: aplikacje i przeglądarki trzymają stare kopie.
 
@@ -299,7 +363,7 @@ Nagrania nie leżą w tym repo, tylko na serwerze `audio.magazynflary.pl`. Feed 
 
 **Opis odcinka:** aplikacje podcastowe pokazują pole „Opis dla wyszukiwarek”, poprzedzone nazwiskiem autora. Bez niego pokazują lead, czyli pierwszy akapit artykułu (ten pogrubiony na stronie), więc warto je wypełnić, i to **przed wrzuceniem nagrania**. Późniejsze poprawki tytułu i opisu trafiają do feedu w kilka minut, ale część aplikacji (np. Pocket Casts) zapamiętuje odcinek przy pierwszym pobraniu i dalej pokazuje starą wersję.
 
-**Odtwarzacz na stronie artykułu:** artykuł z nagraniem dostaje pod tytułem odtwarzacz „Posłuchaj artykułu · N min”. Strona sprawdza listę nagrań według harmonogramu „co godzinę”, który GitHub w praktyce uruchamiał 1-3 razy dziennie (2026-11-26..12-10), i przebudowuje się wtedy, gdy lista się zmieniła (albo gdy kończy się nabór tekstów, zob. „Nabory tekstów”), więc odtwarzacz może pojawić się dopiero po kilku godzinach od wrzucenia pliku (od razu, jeśli w międzyczasie ktoś coś opublikuje). Jeśli w czasie buildu serwer audio nie odpowiada, strona korzysta z listy z poprzedniego buildu i odtwarzacze nie znikają. Gdy nagranie zostanie usunięte, odtwarzacz znika przy najbliższym buildzie, a do tego czasu po kliknięciu pokazuje „Nagranie jest chwilowo niedostępne”.
+**Odtwarzacz na stronie artykułu:** artykuł z nagraniem dostaje pod tytułem odtwarzacz „Posłuchaj artykułu · N min”. Strona sprawdza listę nagrań według harmonogramu „co godzinę”, który GitHub w praktyce uruchamiał 1-3 razy dziennie (2026-11-26..12-10), i przebudowuje się wtedy, gdy lista się zmieniła (albo gdy kończy się nabór tekstów, zob. „Nabory tekstów”, lub nadeszła data strony, która na nią czekała, zob. „Wydanie numeru z datą”), więc odtwarzacz może pojawić się dopiero po kilku godzinach od wrzucenia pliku (od razu, jeśli w międzyczasie ktoś coś opublikuje). Jeśli w czasie buildu serwer audio nie odpowiada, strona korzysta z listy z poprzedniego buildu i odtwarzacze nie znikają. Gdy nagranie zostanie usunięte, odtwarzacz znika przy najbliższym buildzie, a do tego czasu po kliknięciu pokazuje „Nagranie jest chwilowo niedostępne”.
 
 Znane ograniczenia:
 - Prostokątny obrys odtwarzacza jest tylko dla przeglądarek, które znają pseudoelement paska odtwarzacza z Chromium, `::-webkit-media-controls-enclosure` (reguła `.article-audio__player` w `assets/css/style.css`).
@@ -323,7 +387,7 @@ Znane ograniczenia:
 
 ## Polityka prywatności
 
-Strona **Polityka prywatności** (`/polityka-prywatnosci/`, kolekcja „Strony”) jest podlinkowana w stopce i pod formularzem newslettera. **Nie zmieniaj jej adresu.** Gdy zmieniasz jej tekst, ustaw w polu „Data” dzień zmiany – strona pokazuje tę datę jako „Ostatnia zmiana”. Tekst musi zgadzać się z tym, co naprawdę dzieje się z danymi (serwery, dostawcy, okresy przechowywania): przed zmianą tekstu i gdy zmienia się praktyka, zapytaj Dominika.
+Strona **Polityka prywatności** (`/polityka-prywatnosci/`, kolekcja „Strony”) jest podlinkowana w stopce i pod formularzem newslettera. **Nie zmieniaj jej adresu.** Gdy zmieniasz jej tekst, ustaw w polu „Ostatnia zmiana” dzień zmiany – strona pokazuje tę datę pod tekstem. Tekst musi zgadzać się z tym, co naprawdę dzieje się z danymi (serwery, dostawcy, okresy przechowywania): przed zmianą tekstu i gdy zmienia się praktyka, zapytaj Dominika.
 
 W akapicie „Statystyki na naszym serwerze” link `(#toggle-site-stats)` wyłącza i ponownie włącza nasz licznik odwiedzin w przeglądarce czytelnika (opis niżej, w „Statystykach odwiedzin”). Zmieniając tekst, zostaw cel linku dokładnie taki, jaki jest: `(#toggle-site-stats)`.
 
@@ -466,6 +530,8 @@ Po push do GitHub otwórz: https://dlrzin.github.io/admin/
 ### Zmiany nie publikują się
 - Sprawdź czy PR został zmergowany
 - Sprawdź GitHub Actions - czy build się udał
+- Sprawdź datę: strona z datą w przyszłości pojawi się dopiero po niej (zob. „Wydanie numeru z datą”)
+- Sprawdź na Talku, czy nie ma wiadomości „Site build failed”: jedna opublikowana strona z datą przesuniętą w przyszłość zatrzymuje publikacje wszystkich. Naprawa: „Build zatrzymany przez datę” w „Wydaniu numeru z datą”
 - Może być opóźnienie 1-2 minuty
 
 ### Media nie wgrywają się
