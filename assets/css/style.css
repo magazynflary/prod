@@ -221,6 +221,7 @@ a {
    a later rule of their own: .cfp-facts a and .newsletter-form__note a.
    On the facts box, and in the note's reduced opacity, the accent text
    colour is under 4.5:1 in the light theme. */
+.article-audio__subscribe,
 .article-content a,
 .article-image-credit a,
 .article-issue__intro a,
@@ -254,7 +255,6 @@ a:hover {
    form of their own, for contrast, underlined in the text's colour: the
    call strip's (.cfp-strip a) and "Zobacz wszystkie nabory ↓" in the
    accent band (.cfp-band__actions a). */
-.article-audio__subscribe,
 .article-issue__whole a,
 .cfp-issue-card__meta a,
 .cfp-links a,
@@ -273,7 +273,6 @@ a:hover {
     text-underline-offset: 3px;
 }
 
-.article-audio__subscribe:hover,
 .article-issue__whole a:hover,
 .cfp-issue-card__meta a:hover,
 .cfp-links a:hover,
@@ -293,7 +292,6 @@ a:hover {
 /* Arrow links are a target at least 24 px high (WCAG 2.2, 2.5.8). The
    negative margin takes the padding back where the link is a block or a
    flex or grid item; in a line of text neither moves the lines. */
-.article-audio__subscribe,
 .article-issue__whole a,
 .cfp-band__actions a:not(.cfp-band__button),
 .cfp-issue-card__meta a,
@@ -1885,7 +1883,13 @@ main,
     border-radius: 0;
 }
 
+/* Quiet, in the label's grey: an aside to the player, not an action with
+   an arrow (Dominik, 2027-01-02); the arrow links' target of at least
+   24 px. Under the pointer a:hover wins. */
 .article-audio__subscribe {
+    padding-block: var(--space-1);
+    margin-block: calc(-1 * var(--space-1));
+    color: var(--gray);
     font-size: var(--text-sm);
 }
 
