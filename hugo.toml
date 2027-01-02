@@ -10,6 +10,10 @@ tag = 'tags'
 [permalinks]
   artykuly = '/:year/:month/:day/:slug/'
   wydania = '/wydania/:contentbasename/'
+  # Calls for texts (content/cfp/, Decap "Nabory tekstów"): /cfp/<file>/,
+  # the section page /cfp/. The two calls from before the section keep
+  # their old date URLs by url: in their front matter.
+  cfp = '/cfp/:contentbasename/'
 
 # Polish quotes: straight "..." becomes „...” (U+201E, U+201D),
 # straight '...' the nested »...«.
@@ -18,6 +22,12 @@ leftDoubleQuote = '&bdquo;'
 rightDoubleQuote = '&rdquo;'
 leftSingleQuote = '&raquo;'
 rightSingleQuote = '&laquo;'
+
+# An image alone in its paragraph reaches the image template as a block, so
+# that one with a title can be a figure with a caption: a figure is not
+# allowed inside a p (layouts/_default/_markup/render-image.html).
+[markup.goldmark.parser]
+wrapStandAloneImageWithinParagraph = false
 
 [markup.goldmark.extensions]
 strikethrough = false
@@ -32,7 +42,7 @@ enable = true
 enable = true
 
 [outputs]
-home = ['html', 'rss', 'podcastindex', 'podcastepisodes']
+home = ['html', 'rss', 'podcastindex', 'podcastepisodes', 'nextdue']
 section = ['html', 'rss']
 
 # /podcast-index.json - article data for the podcast feed, which is built
@@ -53,12 +63,24 @@ baseName = 'podcast-episodes'
 isPlainText = true
 notAlternative = true
 
+# /next-due.json - the earliest future moment at which the rendered site
+# changes without a new commit (today: the open call for texts expires).
+# Template: layouts/index.nextdue.json.
+[outputFormats.nextdue]
+mediaType = 'application/json'
+baseName = 'next-due'
+isPlainText = true
+notAlternative = true
+
 # Remote resources (only episodes.json) are fetched fresh on every build.
 [caches.getresource]
 maxAge = 0
 
 [params]
 description = 'W trosce o dobro wspólne. Solidarni. Otwarci na dialog.'
+# The editors' address, the one place for it: the footer and the call for
+# texts page ("Gdzie wysłać", the send button). Empty = neither shows it.
+editorialEmail = 'redakcja@magazynflary.pl'
 
 [params.podcast]
 # The audio server's article -> recording list (audio-feed). CI overrides it
@@ -96,7 +118,9 @@ url = "https://x.com/MagazynFlary"
 
 [params.sectionTitles]
 artykuly = "Artykuły"
+autorzy = "Autorzy"
 wydania = "Wydania"
+cfp = "Nabory tekstów"
 
 
 # Newsletter - listmonk (infrastructure repository: docs/newsletter.md).

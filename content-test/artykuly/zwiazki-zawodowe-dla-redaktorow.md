@@ -1,5 +1,6 @@
 ---
 edition: 2026-2
+issue_order: ""
 author: [anna-mrozek]
 title: "Związki zawodowe dla redaktorów: praktyczny poradnik"
 date: 2026-03-07

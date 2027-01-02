@@ -1,0 +1,19 @@
+{{- /*
+  Out: the next issue's sign (next-issue-sign.html) while that issue has no
+  issue page yet and comes from a call ("upcoming", the call as its page):
+  the open call's issue, or after the last call's deadline its issue until
+  that issue is out. Plus "anchor" ("nr-3", "nr-2100-1" for "2100/1": the
+  fragment's id). Else "". The axis shows it as its last sign, linked to
+  "#nr-<number>" on an issue page (issue-axis.html), where the full
+  "Następny numer" block waits under the axis (wydania/single.html); the
+  home page shows that block after the current issue (index.html). An
+  issue page created for the call's issue takes its place on the axis as
+  an issue page in preparation.
+*/ -}}
+{{- $sign := "" -}}
+{{- with partialCached "next-issue-sign.html" site.Home "next-issue-sign" -}}
+  {{- if and (eq .state "upcoming") (eq .page.Section "cfp") -}}
+    {{- $sign = merge . (dict "anchor" (printf "nr-%s" (anchorize (replace .number "/" "-")))) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $sign -}}

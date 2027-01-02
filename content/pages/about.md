@@ -1,14 +1,11 @@
 ---
 title: O nas
+description: Jesteśmy niezależnym pismem internetowym poświęconym publicystyce politycznej i kulturalnej. Stawiamy na wspólnotę i solidarność społeczną. Publikujemy artykuły, eseje i recenzje — o pracy, prawach człowieka, kulturze oporu i nie tylko.
 date: 2026-02-07T10:00:00
 draft: false
 layout: about
 ---
-## O nas
-
 Jesteśmy niezależnym pismem internetowym poświęconym publicystyce politycznej i kulturalnej. Stawiamy na wspólnotę i solidarność społeczną. Publikujemy artykuły, eseje i recenzje — o pracy, prawach człowieka, kulturze oporu i nie tylko.
-
-- - -
 
 ## Masz coś do powiedzenia?
 
@@ -18,7 +15,7 @@ Masz przemyślenia, pomysł, gotowy tekst? Chcesz zaprotestować, skomentować, 
 
 Czytamy każdą wiadomość. Odezwiemy się, przekażemy uwagi i wspólnie dopracujemy Twój tekst do publikacji.
 
-- - -
+Sprawdź, jakich tekstów szukamy w aktualnym naborze: [Nabory tekstów →](/cfp/)
 
 ## Twórz Flary razem z nami
 

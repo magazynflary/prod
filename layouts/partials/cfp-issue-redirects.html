@@ -1,0 +1,32 @@
+{{- /*
+  Publishes /wydania/N/ as a redirect to the call for texts for issue N
+  while no edition has that issue, so a link to the coming issue's page
+  (posted before the release) leads to its call until release day and to
+  the issue itself from then on - with no step on release day.
+  N in the path: the call's issue with "/" as "-", as Decap names a new
+  edition's file (editions slug "{{issue}}", hugo.toml /wydania/<file>/).
+  Closed calls count too. Several calls with one N: the newest by date.
+  The markup is Hugo's own alias page plus noindex.
+  Guarantee: this partial publishes /wydania/N/index.html exactly when a call has issue N, no edition has issue N and no page has that URL; it publishes nothing else.
+  Not a page: never in sitemap.xml, RSS or any list. Called once per build,
+  from the home page (layouts/index.html), which every build renders.
+*/ -}}
+{{- $editionIssues := slice -}}
+{{- $pageURLs := slice -}}
+{{- range where site.RegularPages "Section" "wydania" -}}
+  {{- $editionIssues = $editionIssues | append (trim (string .Params.issue) " ") -}}
+  {{- $pageURLs = $pageURLs | append .RelPermalink -}}
+{{- end -}}
+{{- $seen := slice -}}
+{{- range (where site.RegularPages "Section" "cfp").ByDate.Reverse -}}
+  {{- $issue := trim (string .Params.issue) " " -}}
+  {{- if and $issue (not (in $seen $issue)) -}}
+    {{- $seen = $seen | append $issue -}}
+    {{- $url := printf "/wydania/%s/" (replace (urlize $issue) "/" "-") -}}
+    {{- if not (or (in $editionIssues $issue) (in $pageURLs $url)) -}}
+      {{- $target := htmlEscape .Permalink -}}
+      {{- $html := printf `<!DOCTYPE html><html lang="%s"><head><title>%s</title><link rel="canonical" href="%s"><meta name="robots" content="noindex"><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=%s"></head></html>` site.Language.Lang $target $target $target -}}
+      {{- (resources.FromString (printf "%sindex.html" (strings.TrimPrefix "/" $url)) $html).Publish -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

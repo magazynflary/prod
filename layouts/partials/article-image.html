@@ -11,7 +11,7 @@
     <figcaption class="article-image-credit">
         {{- if $authorPage }}Ilustracja: <a href="{{ $authorPage.Permalink }}">{{ . }}</a>
         {{- else if $page.Params.image_credit_url }}Ilustracja: <a href="{{ $page.Params.image_credit_url }}" rel="noopener noreferrer">{{ . }}</a>
-        {{- else }}{{ . }}{{- end -}}
+        {{- else }}Ilustracja: {{ . }}{{- end -}}
     </figcaption>
     {{- end }}
 </figure>

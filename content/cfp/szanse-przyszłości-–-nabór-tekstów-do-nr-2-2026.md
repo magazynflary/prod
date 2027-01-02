@@ -1,13 +1,12 @@
 ---
-edition: "2"
+issue: "2"
+deadline: 2026-10-13
 author:
   - joanna-pędzich-opioła
 title: Przyszłość już tu jest – nabór tekstów do nr 2/2026
-url: ""
+url: /2026/09/21/przyszłość-już-tu-jest-nabór-tekstów-do-nr-2-2026/
 date: 2026-09-21T11:30:00
 draft: false
-tags:
-  - nabór tekstów
 image: images/uploads/cfp_2026-2-przyszlosc.png
 image_focus_banner: 50% 50%
 image_focus_card: 93% 50%
@@ -37,7 +36,7 @@ Przyjmujemy:
 * komentarze
 * recenzje
 
-**Co warto wiedzieć zanim zaczniesz pisać?**
+## Co warto wiedzieć zanim zaczniesz pisać?
 
 * [Pod tym linkiem znajdziesz BRIEF dla autorów – cenna lektura na początek](https://docs.google.com/document/d/1zPvcZApbm2pbWNvJJ9F_0BF_-gtbQ9Nn/edit?usp=sharing&ouid=105984784650934633130&rtpof=true&sd=true)
 * Sugerowana długość: do 2 000 słów.
@@ -45,7 +44,7 @@ Przyjmujemy:
 * Wszystkie teksty publikujemy pod imieniem i nazwiskiem.
 * Formatowanie tekstu jest drugorzędne. Zostanie ono ujednolicone w szablonie do publikacji, nie musisz się nim przejmować.
 
-**Jaką ścieżkę przejdzie Twój artykuł?**
+## Jaką ścieżkę przejdzie Twój artykuł?
 
 Po przeczytaniu Twojego tekstu zdecydujemy o tym, czy zostanie opublikowany w tym numerze. Jeśli tak, tekst przejdzie przez kilka par oczu i wspólnie, we współpracy z Tobą, przygotujemy go do publikacji. 
 Po kolei czeka go:

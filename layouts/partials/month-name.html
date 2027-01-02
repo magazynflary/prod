@@ -1,0 +1,9 @@
+{{- /*
+  In: a date (e.g. an issue page's .Date). Out: the Polish month in the
+  nominative and the year, "grudzień 2026" - for an issue's date. Hugo's
+  Polish month names are the genitive of a full date: time.Format
+  "January 2006" gives "grudnia 2026" (checked with Hugo 0.170.1).
+*/ -}}
+{{- $months := slice "styczeń" "luty" "marzec" "kwiecień" "maj" "czerwiec" "lipiec" "sierpień" "wrzesień" "październik" "listopad" "grudzień" -}}
+{{- $t := time.AsTime . -}}
+{{- return (printf "%s %d" (index $months (sub (int ($t.Format "1")) 1)) $t.Year) -}}

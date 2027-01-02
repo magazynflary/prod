@@ -1,0 +1,20 @@
+{{- /*
+  Out: a dict on the issue pages (content/wydania/), newest first by date:
+    issues   the issue pages with at least one text (issue-pages.html; a
+             call for texts is not a text), as the home page lists them;
+    current  the newest of them, or "" when no issue has a text;
+    newer    the issue pages newer than "current" - created ahead of their
+             texts, so in preparation (all of them when there is no current).
+  The one definition of an issue's emptiness (index.html, issue-sign.html).
+  Call it as partialCached "issues-with-texts.html" . "issues-with-texts".
+*/ -}}
+{{- $issues := slice -}}
+{{- $newer := slice -}}
+{{- range sort (where site.RegularPages "Type" "wydania") "Date" "desc" -}}
+  {{- if partial "issue-pages.html" . -}}
+    {{- $issues = $issues | append . -}}
+  {{- else if not $issues -}}
+    {{- $newer = $newer | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- return dict "issues" $issues "current" (cond (gt (len $issues) 0) (index $issues 0) "") "newer" $newer -}}

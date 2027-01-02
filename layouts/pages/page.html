@@ -1,13 +1,37 @@
 {{ define "main" }}
 {{- /* A plain text page (layout: page): the title and the text from the
-       CMS - e.g. the privacy policy. */ -}}
+       CMS - e.g. the privacy policy. With three or more headings, a
+       table of contents of the h2 above the text: one navigation
+       landmark named "Na tej stronie", built from the page's headings
+       (.Fragments; an h2 under an h1 the text may have is found one
+       level down), so it does not depend on Hugo's own ToC markup. */ -}}
 <div class="text-page">
     <h1 class="text-page__title">{{ .Title }}</h1>
+    {{ if ge (len (findRE "<h2" .Content)) 3 }}
+    {{- /* aria-label, not the visible label: its capitals (text-transform)
+           would reach the landmark's name. */}}
+    <nav class="page-toc" aria-label="Na tej stronie">
+        <p class="page-toc__heading">Na tej stronie</p>
+        {{- $headings := slice }}
+        {{- range .Fragments.Headings }}
+          {{- if eq .Level 2 }}{{ $headings = $headings | append . }}
+          {{- else }}{{ range .Headings }}{{ if eq .Level 2 }}{{ $headings = $headings | append . }}{{ end }}{{ end }}
+          {{- end }}
+        {{- end }}
+        <ul>
+        {{- range $headings }}
+            {{- /* The id as written in the heading (as Hugo's own ToC
+                   does), not percent-encoded as a template URL would be. */}}
+            <li><a {{ printf `href="#%s"` (htmlEscape .ID) | safeHTMLAttr }}>{{ .Title | safeHTML }}</a></li>
+        {{- end }}
+        </ul>
+    </nav>
+    {{ end }}
     <div class="article-content">
         {{ partial "polish-orphans.html" .Content }}
     </div>
     {{ with .Lastmod }}{{ if not .IsZero }}
-    <p class="article-license">Ostatnia zmiana: <time datetime="{{ .Format "2006-01-02" }}">{{ .Format "2006-01-02" }}</time></p>
+    <p class="article-license">Ostatnia zmiana: <time datetime="{{ .Format "2006-01-02" }}">{{ .Day }}&nbsp;{{ . | time.Format "January 2006" }}</time></p>
     {{ end }}{{ end }}
 </div>
 {{ end }}

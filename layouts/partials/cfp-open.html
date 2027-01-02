@@ -1,0 +1,17 @@
+{{- /*
+  Out: the open call for texts - the newest (by date) page in content/cfp/
+  whose expiry (cfp-expiry.html) is later than the build's now - or "" when
+  none is open. Decided at build time: an expired call disappears with the
+  next build, which /next-due.json (index.nextdue.json) asks the scheduled
+  build to run. Call it as partialCached "cfp-open.html" . "cfp-open".
+*/ -}}
+{{- $open := "" -}}
+{{- range $page := (where site.RegularPages "Section" "cfp").ByDate.Reverse -}}
+  {{- with partial "cfp-expiry.html" $page -}}
+    {{- if .After now -}}
+      {{- $open = $page -}}
+      {{- break -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $open -}}

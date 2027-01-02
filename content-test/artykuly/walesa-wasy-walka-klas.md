@@ -1,5 +1,6 @@
 ---
 edition: 2026-2
+issue_order: 1
 author: [anna-mrozek]
 title: Wałęsa, wąsy i walka klas
 url: /staly-adres/

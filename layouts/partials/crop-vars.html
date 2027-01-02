@@ -1,0 +1,57 @@
+{{- /*
+  In: dict "page" (an article or issue page with .Params.image) and, optional,
+  "focus" (for --focal-pos; default the card focus below). Out: the CSS
+  custom properties of focal-vars.html for "focus", followed by the
+  horizontal object-position of the picture cropped to each ratio the issue
+  layout uses: --p-tile (1.95), --p-card (390/290), --p-wide (2.6), each
+  followed by --o-tile / --o-card / --o-wide, the focus x inside that frame
+  (the zoom's origin), and --p-y, the card focus y (default 50%).
+
+  The editors set one focal point per text, image_focus_card, for the
+  390:290 card (fallback image_focus, as card-image.html). Its x places the
+  card's crop inside the picture; every other ratio is centred on the
+  centre of that card crop, clamped to the picture:
+    W/H = R, card ratio RC = 390/290, focus x = fx (0..1),
+    centre c*R = fx * (R - RC) + RC / 2 (R / 2 when R <= RC),
+    x(r) = (c*R - r/2) / (R - r) * 100 %, clamped to 0..100;
+    50% when r >= R - 0.05 (the crop is the whole width or cut top/bottom).
+  So --p-card is fx itself, and a picture this partial cannot measure (not
+  in assets/, external, not a raster image) gets 50% for all three.
+*/ -}}
+{{- $page := .page -}}
+{{- $cardFocus := $page.Params.image_focus_card | default $page.Params.image_focus | default "50% 50%" -}}
+{{- $vars := partial "focal-vars.html" (dict "focus" (.focus | default $cardFocus)) -}}
+{{- $fx := 0.5 -}}
+{{- $x := strings.TrimSuffix "%" (index (split $cardFocus " ") 0) -}}
+{{- if findRE `^[0-9]+(\.[0-9]+)?$` $x -}}{{- $fx = div (float $x) 100 -}}{{- end -}}
+{{- $R := partial "image-ratio.html" $page.Params.image -}}
+{{- $RC := div 390.0 290.0 -}}
+{{- $centre := div $R 2 -}}
+{{- if gt $R $RC -}}{{- $centre = add (mul $fx (sub $R $RC)) (div $RC 2) -}}{{- end -}}
+{{- range slice (slice "p-tile" 1.95) (slice "p-card" $RC) (slice "p-wide" 2.6) -}}
+  {{- $r := index . 1 -}}
+  {{- $pos := 50.0 -}}
+  {{- if lt $r (sub $R 0.05) -}}
+    {{- $pos = math.Max 0 (math.Min 100 (mul (div (sub $centre (div $r 2)) (sub $R $r)) 100)) -}}
+  {{- end -}}
+  {{- $vars = printf "%s; --%s: %.1f%%" $vars (index . 0) $pos -}}
+  {{- /* --o-*: where the focus x lands in the frame of that ratio, the
+    origin of the editor's zoom. Cut left/right (r < R), the picture is
+    drawn R/r frame widths wide and shifted by (r - R) * pos:
+    o = (fx * R + (r - R) * pos) / r; otherwise o = fx. */ -}}
+  {{- $origin := mul $fx 100 -}}
+  {{- if lt $r $R -}}
+    {{- $origin = math.Max 0 (math.Min 100 (mul (div (add (mul $fx $R) (mul (sub $r $R) (div $pos 100))) $r) 100)) -}}
+  {{- end -}}
+  {{- $vars = printf "%s; --%s: %.1f%%" $vars (replace (index . 0) "p-" "o-") $origin -}}
+{{- end -}}
+{{- /* --p-y: the card focus y, for the vertical position of every ratio: a
+  picture narrower than the ratio (portrait) is cut at the top and bottom. */ -}}
+{{- $y := 50.0 -}}
+{{- $parts := split $cardFocus " " -}}
+{{- if ge (len $parts) 2 -}}
+  {{- $yText := strings.TrimSuffix "%" (index $parts 1) -}}
+  {{- if findRE `^[0-9]+(\.[0-9]+)?$` $yText -}}{{- $y = math.Min 100 (float $yText) -}}{{- end -}}
+{{- end -}}
+{{- $vars = printf "%s; --p-y: %.1f%%" $vars $y -}}
+{{- return $vars -}}

@@ -1,20 +1,38 @@
-{{- /* A feed address to copy: the address as selectable text, a "copy" button
-       and a plain link. The button needs JavaScript and the Clipboard API; it
-       stays hidden without them, the address can still be selected by hand. */ -}}
-<div class="address-row">
-    <input class="subscribe-address feed-address__url" type="text" value="{{ . }}" readonly aria-label="Adres feedu" onfocus="this.select()">
-    <button class="subscribe-button" type="button" hidden>Kopiuj adres</button>
+{{- /* A feed address to copy: the address as selectable text and a copy
+       icon. In: dict "url" (the address) and "label" (the field's
+       accessible name, "Adres podcastu"; the button's is "Kopiuj: adres
+       podcastu"). After copying, the icon is a check and "Skopiowano"
+       shows above the button for 2 s, over the page, so nothing moves; when
+       the browser refuses, the address is selected instead. The button needs
+       JavaScript and the Clipboard API; it stays hidden without them, the
+       address can still be selected by hand. */ -}}
+<div class="address-row feed-address">
+    <input class="subscribe-address feed-address__url" type="text" value="{{ .url }}" readonly aria-label="{{ .label }}" onfocus="this.select()">
+    <span class="feed-address__action" hidden>
+        <button class="feed-address__copy" type="button" aria-label="Kopiuj: {{ lower (substr .label 0 1) }}{{ substr .label 1 }}" title="Kopiuj adres">
+            <svg class="feed-address__icon feed-address__icon--copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11"/><path d="M15 5H4v11"/></svg>
+            <svg class="feed-address__icon feed-address__icon--done" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12.5l5.5 5.5L20 7"/></svg>
+        </button>
+        <span class="feed-address__status" role="status"></span>
+    </span>
 </div>
 <script>
     (function (box) {
         var input = box.querySelector("input");
-        var button = box.querySelector("button");
+        var action = box.querySelector(".feed-address__action");
+        var status = box.querySelector(".feed-address__status");
+        var timer;
         if (!navigator.clipboard) return;
-        button.hidden = false;
-        button.addEventListener("click", function () {
+        action.hidden = false;
+        action.querySelector("button").addEventListener("click", function () {
             navigator.clipboard.writeText(input.value).then(function () {
-                button.textContent = "Skopiowano";
-                setTimeout(function () { button.textContent = "Kopiuj adres"; }, 2000);
+                action.classList.add("is-copied");
+                status.textContent = "Skopiowano";
+                clearTimeout(timer);
+                timer = setTimeout(function () {
+                    action.classList.remove("is-copied");
+                    status.textContent = "";
+                }, 2000);
             }, function () {
                 input.focus();
             });

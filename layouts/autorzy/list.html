@@ -1,0 +1,53 @@
+{{ define "main" }}
+{{- /* /autorzy/: everyone with a text or an illustration on their own page
+  (author-works.html), one row each - the name, the count and the role -
+  the whole row a link to that page. By surname (the name's last word), then
+  by the whole name; Hugo sorts text by the site's language, so Ł follows L
+  and Ś follows S. The collective author "Redakcja" comes last and is not
+  counted among the people. The head is list-head.html's, written out here
+  because its bio is plain text and this one has a link. */}}
+{{- $people := slice }}
+{{- $collective := slice }}
+{{- range where site.RegularPages "Section" "autorzy" }}
+{{- /* A space typed after the name would leave the surname empty. */}}
+{{- $name := .Params.name | default .Title | strings.TrimSpace }}
+{{- $count := (partial "author-works.html" .).count }}
+{{- if $count }}
+{{- $row := dict "page" . "name" $name "count" $count "sortKey" (printf "%s %s" (replaceRE `.* ` "" $name) $name) }}
+{{- if eq .File.ContentBaseName "redakcja" }}{{ $collective = $collective | append $row }}{{ else }}{{ $people = $people | append $row }}{{ end }}
+{{- end }}
+{{- end }}
+{{- $rows := sort $people "sortKey" | append $collective }}
+{{- /* "1 osoba", "24 osoby", "25 osób" */}}
+{{- $n := len $people }}
+{{- $word := "osób" }}
+{{- if eq $n 1 }}
+{{- $word = "osoba" }}
+{{- else if and (in (slice 2 3 4) (mod $n 10)) (not (in (slice 12 13 14) (mod $n 100))) }}
+{{- $word = "osoby" }}
+{{- end }}
+<div class="list-page authors-index">
+<header class="list-head">
+    <h1 class="list-head__title">Autorzy</h1>
+    <p class="list-head__bio">Wszyscy, którzy u&nbsp;nas pisali lub rysowali.{{ with site.GetPage "/pages/about" }} Redakcję przedstawiamy na stronie <a href="{{ .RelPermalink }}">O&nbsp;nas</a>.{{ end }}</p>
+    {{- if $people }}
+    <p class="list-head__count">{{ $n }} {{ $word }}</p>
+    {{- end }}
+</header>
+{{- with $rows }}
+<ul class="author-list">
+    {{- range . }}
+    <li class="author-list__item"><a class="author-row" href="{{ .page.RelPermalink }}">
+        <span class="author-row__name">{{ .name }}</span>
+        <span class="author-row__count">{{ .count }}</span>
+        {{- with .page.Params.role }}
+        <span class="author-row__role">{{ . }}</span>
+        {{- end }}
+    </a></li>
+    {{- end }}
+</ul>
+{{- else }}
+<p class="no-posts">Nie ma jeszcze autorów z tekstami.</p>
+{{- end }}
+</div>
+{{ end }}

@@ -1,0 +1,27 @@
+{{- /*
+  In: dict "texts" (the articles a list shows as texts) and, optional,
+  "illustrations" (the articles it shows for their illustration, an
+  author's "Grafika"). Out: the count line of a list page, "36 tekstów z 3
+  numerów", "3 teksty z numeru 2", "32 ilustracje z 3 numerów", "2 teksty i
+  3 ilustracje z 2 numerów"; the issues are those with an issue page
+  (issue-sign.html), so a list with no such text says only "3 teksty".
+*/ -}}
+{{- $parts := slice -}}
+{{- with .texts }}{{ $parts = $parts | append (partial "texts-count.html" (len .)) }}{{ end -}}
+{{- with .illustrations }}{{ $parts = $parts | append (partial "illustrations-count.html" (len .)) }}{{ end -}}
+{{- $numbers := slice -}}
+{{- range slice .texts .illustrations -}}
+  {{- range . -}}
+    {{- with partial "issue-sign.html" . -}}
+      {{- if not (in $numbers .number) -}}{{- $numbers = $numbers | append .number -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $line := delimit $parts " i " -}}
+{{- if eq (len $numbers) 1 -}}
+  {{- $line = printf "%s z numeru %s" $line (index $numbers 0) -}}
+{{- else if gt (len $numbers) 1 -}}
+  {{- /* After "z" the genitive, "numerów" for every number from 2. */ -}}
+  {{- $line = printf "%s z %d numerów" $line (len $numbers) -}}
+{{- end -}}
+{{- return $line -}}

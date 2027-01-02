@@ -1,14 +1,23 @@
 {{ define "main" }}
 {{- /* The newsletter pages (content/pages/newsletter*.md, layout: newsletter):
        the text from the CMS, then the sign-up form unless the page says
-       newsletter_form: false (the "check your inbox" page). */ -}}
+       newsletter_form: false (the "check your inbox" page). The form sits in
+       the newsletter frame of /subskrybuj/ (the accent frame, the next
+       issue's sign in its kicker); below, one line back to /subskrybuj/ for
+       the other channels, on both pages. */ -}}
 <div class="text-page">
     <h1 class="text-page__title">{{ .Title }}</h1>
-    <div class="article-content">
+    <div class="article-content text-page__lead">
         {{ partial "polish-orphans.html" .Content }}
     </div>
     {{ if ne .Params.newsletter_form false }}
+    <section class="subscribe-frame newsletter-frame" aria-label="Zapisz się">
+        {{ partial "subscribe-kicker.html" . }}
         {{ partial "newsletter-form.html" . }}
+    </section>
+    {{ end }}
+    {{ with site.GetPage "/pages/subskrybuj" }}
+    <p class="newsletter-other">Inne sposoby: RSS, podcast, media społecznościowe – <a href="{{ .RelPermalink }}">Subskrybuj →</a></p>
     {{ end }}
 </div>
 {{ end }}

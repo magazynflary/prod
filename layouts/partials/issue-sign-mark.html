@@ -1,0 +1,18 @@
+{{- /*
+  In: dict "sign" (issue-sign.html's dict) and, optional, "here" (true: the
+  reader is in this issue - its page's cover, its place on that page's axis,
+  the heads of its articles, and the current issue's cover on the home page,
+  which opens with that issue's contents) and "big" (true: the cover's
+  size). Out: the issue's sign, "Nr" small and the number: filled where the
+  reader is in the issue, outlined everywhere else, dashed for the upcoming
+  one, which is never filled. Without "here" nothing is filled, so a list
+  passes the sign alone. The chosen call on the axis ("#nr-<N>") is
+  CSS's (.issue-target:target). One sign everywhere: the inline size in a
+  line of text, the big one only on the cover. A number of more than
+  two characters ("2026/12") is long: the big one shrinks with the screen.
+*/ -}}
+{{- with .sign -}}
+{{- $form := "" -}}
+{{- if eq .state "upcoming" }}{{ $form = " issue-sign--upcoming" }}{{ else if $.here }}{{ $form = " issue-sign--here" }}{{ end -}}
+<span class="issue-sign{{ $form }}{{ if $.big }} issue-sign--big{{ end }}{{ if gt (len (string .number)) 2 }} issue-sign--long{{ end }}"><small>Nr</small> {{ .number }}</span>
+{{- end -}}

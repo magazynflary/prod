@@ -1,0 +1,9 @@
+{{- /* In: a number of issues. Out: it with the Polish plural, "1 numer", "3 numery", "5 numerów", "12 numerów", "22 numery". */ -}}
+{{- $n := int . -}}
+{{- $word := "numerów" -}}
+{{- if eq $n 1 -}}
+  {{- $word = "numer" -}}
+{{- else if and (ge (mod $n 10) 2) (le (mod $n 10) 4) (not (and (ge (mod $n 100) 12) (le (mod $n 100) 14))) -}}
+  {{- $word = "numery" -}}
+{{- end -}}
+{{- return (printf "%d %s" $n $word) -}}

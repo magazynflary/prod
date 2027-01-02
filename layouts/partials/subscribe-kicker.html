@@ -1,0 +1,10 @@
+{{- /*
+  In: any page (unused). Out: the kicker of the newsletter frame on
+  /subskrybuj/ and /newsletter/ - the next issue's dashed sign
+  (next-issue-sign.html) and "Następny numer w przygotowaniu", the words
+  of the compact "Następny numer" block. After a call's deadline the sign
+  is the call's issue until that issue is out. When the next issue is not
+  known (no call open, no issue page without texts and no unreleased issue
+  of the last call), the words alone.
+*/ -}}
+<p class="subscribe-frame__kicker">{{ with partialCached "next-issue-sign.html" site.Home "next-issue-sign" }}{{ partial "issue-sign-mark.html" (dict "sign" .) }} {{ end }}<span>Następny numer w przygotowaniu</span></p>

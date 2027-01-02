@@ -1,0 +1,22 @@
+{{- /*
+  /next-due.json - the earliest future moment at which the rendered site
+  changes without a new commit, so that the scheduled build can run then:
+    {"next": "2027-01-11T00:00:00Z"}   RFC 3339, always UTC ("Z")
+    {"next": null}                     nothing is due
+  The file always exists and always has the key "next". "next" is always
+  after the build's now (or null), so a build the hourly check started for a
+  due moment never asks for another one (scripts/next-due-check.py).
+  Today the only such
+  moment is the expiry of the open call for texts (cfp-open.html,
+  cfp-expiry.html); later ones (e.g. scheduled publication dates) join as
+  the earliest of all.
+*/ -}}
+{{- $next := "" -}}
+{{- with partialCached "cfp-open.html" . "cfp-open" -}}
+  {{- $next = (partial "cfp-expiry.html" .).UTC.Format "2006-01-02T15:04:05Z" -}}
+{{- end -}}
+{{- if $next -}}
+{{- dict "next" $next | jsonify -}}
+{{- else -}}
+{"next":null}
+{{- end -}}

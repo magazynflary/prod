@@ -1,0 +1,17 @@
+{{- /*
+  In: a picture's path as in front matter (.Params.image). Out: its
+  width / height as a float, or 0.0 when it cannot be measured (not in
+  assets/, external, not a raster image).
+*/ -}}
+{{- $R := 0.0 -}}
+{{- with . -}}
+  {{- $src := strings.TrimLeft "/" . -}}
+  {{- if not (or (hasPrefix $src "http://") (hasPrefix $src "https://")) -}}
+    {{- with resources.Get $src -}}
+      {{- if in (slice "jpeg" "png" "webp" "gif") .MediaType.SubType -}}
+        {{- $R = div (float .Width) .Height -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $R -}}

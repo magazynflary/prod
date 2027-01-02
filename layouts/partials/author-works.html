@@ -1,0 +1,21 @@
+{{- /*
+  In: an author page (/autorzy/<slug>/). Out: a dict with the author's works,
+  the one selection for that page (autorzy/single.html), the list on
+  /autorzy/ and the linked names on O nas (team-card.html): "texts" (the
+  articles signed by the author), "illustrations" (the articles with the
+  author's illustration and another author's text) and "count" ("3 teksty",
+  "32 ilustracje", "2 teksty i 3 ilustracje"; "" when there are none). Only
+  articles: calls for texts are signed too, but not listed.
+*/ -}}
+{{- $slug := .File.ContentBaseName -}}
+{{- $articles := where site.RegularPages "Section" "artykuly" -}}
+{{- /* author is a list of slugs or one slug as a string
+  (article-authors.html); intersect with the articles keeps their order. */ -}}
+{{- $byList := where $articles ".Params.author" "intersect" (slice $slug) -}}
+{{- $byString := where $articles ".Params.author" $slug -}}
+{{- $texts := intersect $articles (union $byList $byString) -}}
+{{- $illustrations := where $articles ".Params.image_credit_author" $slug | complement $texts -}}
+{{- $parts := slice -}}
+{{- with $texts }}{{ $parts = $parts | append (partial "texts-count.html" (len .)) }}{{ end -}}
+{{- with $illustrations }}{{ $parts = $parts | append (partial "illustrations-count.html" (len .)) }}{{ end -}}
+{{- return (dict "texts" $texts "illustrations" $illustrations "count" (delimit $parts " i ")) -}}

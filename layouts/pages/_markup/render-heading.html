@@ -1,0 +1,25 @@
+{{- /* The headings of the text pages only (content/pages, the templates in
+  layouts/pages/; Hugo uses a render hook in layouts/pages/_markup/ for
+  this section alone, so articles and every other page keep Goldmark's
+  own heading HTML). An h2's text goes into one span, so a heading
+  formatted only in part ("Dane w *newsletterze*", a link) is one item of
+  the heading's grid, with the line beside it (.text-page .article-content
+  h2 in style.css). The table of contents is built from the Markdown, not
+  from this output, so it has no span.
+  The other levels as Goldmark renders them: the attributes of a {...}
+  block, then the id, the values escaped as Goldmark does (& < > ").
+  Known limitation: a block with two or more attributes comes out sorted
+  by name, with the id last, where Goldmark keeps the order written (no
+  text page has such a block). */ -}}
+{{- $attributes := "" -}}
+{{- range $name, $value := .Attributes -}}
+  {{- if ne $name "id" -}}
+    {{- $value = replace (replace (replace (replace (string $value) "&" "&amp;") "<" "&lt;") ">" "&gt;") `"` "&quot;" -}}
+    {{- $attributes = printf `%s %s="%s"` $attributes $name $value -}}
+  {{- end -}}
+{{- end -}}
+{{- $text := .Text -}}
+{{- if eq .Level 2 -}}
+  {{- $text = printf "<span>%s</span>" .Text | safeHTML -}}
+{{- end -}}
+<h{{ .Level }}{{ $attributes | safeHTMLAttr }} id="{{ .Anchor }}">{{ $text }}</h{{ .Level }}>

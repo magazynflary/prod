@@ -12,13 +12,14 @@ import (
 // with Hugo section/asset output would silently overwrite files.
 // Keep in sync with the `pattern` regex on the `url` field in assets/decap/config.yml.
 var reservedTopLevelPaths = []string{
-	"artykuly", "autorzy", "pages", "tags", "wydania",
+	"artykuly", "autorzy", "pages", "tags", "wydania", "cfp",
 	"admin", "css", "images", "subskrybuj", "newsletter", "polityka-prywatnosci",
 }
 
-var frontMatterURLPattern = regexp.MustCompile(`(?m)^url:\s*["']?(\S+?)["']?\s*$`)
-
-func extractFrontMatterURL(t *testing.T, path string) string {
+// frontMatterField returns the one-word value of a top-level front matter
+// field, without its quotes; "" when the field is missing or empty (Decap
+// saves `url: ""` for a cleared field).
+func frontMatterField(t *testing.T, path, field string) string {
 	t.Helper()
 	data, err := os.ReadFile(path)
 	if err != nil {
@@ -32,11 +33,17 @@ func extractFrontMatterURL(t *testing.T, path string) string {
 	if end < 0 {
 		return ""
 	}
-	match := frontMatterURLPattern.FindStringSubmatch(text[3 : 3+end])
+	pattern := regexp.MustCompile(`(?m)^` + regexp.QuoteMeta(field) + `:[ \t]*["']?(\S*?)["']?[ \t\r]*$`)
+	match := pattern.FindStringSubmatch(text[3 : 3+end])
 	if match == nil {
 		return ""
 	}
 	return match[1]
+}
+
+func extractFrontMatterURL(t *testing.T, path string) string {
+	t.Helper()
+	return frontMatterField(t, path, "url")
 }
 
 func articleSourceFiles(t *testing.T) []string {
@@ -55,6 +62,16 @@ func pageSourceFiles(t *testing.T) []string {
 	matches, err := filepath.Glob(pattern)
 	if err != nil || len(matches) == 0 {
 		t.Fatal("no page sources found in content/pages/")
+	}
+	return matches
+}
+
+func callSourceFiles(t *testing.T) []string {
+	t.Helper()
+	pattern := filepath.Join(projectRoot, "content/cfp/*.md")
+	matches, err := filepath.Glob(pattern)
+	if err != nil || len(matches) == 0 {
+		t.Fatal("no call sources found in content/cfp/")
 	}
 	return matches
 }
@@ -113,6 +130,31 @@ func TestNoArticleURLCollidesWithPage(t *testing.T) {
 		}
 		if page, ok := pageOwners[strings.Trim(customURL, "/")]; ok {
 			t.Errorf("%s: url %q collides with page %s", filepath.Base(file), customURL, page)
+		}
+	}
+}
+
+// TestNoDuplicateURLsAcrossSections fails if any two of the articles, pages
+// and calls for texts declare the same `url:` (e.g. a call duplicated in the
+// CMS with its url). Hugo would write both to one address without a warning.
+func TestNoDuplicateURLsAcrossSections(t *testing.T) {
+	owners := map[string][]string{}
+	for _, files := range [][]string{articleSourceFiles(t), pageSourceFiles(t), callSourceFiles(t)} {
+		for _, file := range files {
+			customURL := strings.Trim(extractFrontMatterURL(t, file), "/")
+			if customURL == "" {
+				continue
+			}
+			owner := filepath.Join(filepath.Base(filepath.Dir(file)), filepath.Base(file))
+			owners[customURL] = append(owners[customURL], owner)
+		}
+	}
+	if len(owners) == 0 {
+		t.Error("no url: found in content/artykuly/, content/pages/ and content/cfp/")
+	}
+	for customURL, files := range owners {
+		if len(files) > 1 {
+			t.Errorf("url %q declared by %d files: %v", customURL, len(files), files)
 		}
 	}
 }

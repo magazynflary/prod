@@ -1,5 +1,6 @@
 ---
 edition: 2026-2
+issue_order: 2
 author: [piotr-zukowski, zofia-wierzbolowicz]
 title: Dwadzieścia jeden postulatów i jeden formularz kontaktowy
 date: 2026-03-02
@@ -10,6 +11,8 @@ tags:
 ---
 
 W sierpniu 1980 roku robotnicy Stoczni Gdańskiej sformułowali 21 postulatów. Były konkretne, numerowane i publiczne — wywieszone na bramie stoczni. Redakcja *Flar* przeczytała je uważnie i chciałaby zaproponować postulat dwudziesty drugi.
+
+![Tłum przed bramą Stoczni Gdańskiej imienia Lenina, widok z góry](images/uploads/solidarnosc.jpg "Brama Stoczni Gdańskiej w sierpniu 1980 roku. Podpis testowy: tytuł obrazka w tekście.")
 
 ## Wybrane postulaty z sierpnia 1980
 
