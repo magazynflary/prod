@@ -34,7 +34,7 @@ cms:
 build: hugo-build purge-css
 
 hugo-build:
-	hugo --minify --buildFuture
+	hugo --minify
 
 purge-css:
 	npx purgecss --config purgecss.config.js
@@ -75,6 +75,7 @@ test-guards:
 	@./tests/test-guards.sh
 
 test-production:
+	python3 -m unittest tests/test_next_future.py tests/test_next_due_check.py tests/test_live_pages_guard.py
 	@./scripts/test-production-build.sh
 
 validate-ready:

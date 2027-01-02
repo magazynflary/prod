@@ -24,8 +24,8 @@ Known limitations (the check reads mount source names, not resolved paths):
 - symbolic links from content/ to test files are not detected;
 - flags added to the hugo command line of the build itself (e.g.
   --contentDir in .github/actions/site-build/action.yml) are not seen: the
-  check asks Hugo without them. Today's build line has only --minify,
-  --buildFuture and --baseURL. Other environments: "skipped", exit 0.
+  check asks Hugo without them. Today's production build line has only
+  --minify and --baseURL. Other environments: "skipped", exit 0.
 Exit codes: 0 ok or skipped, 1 test content mounted, 2 not checked.
 Standard library only.
 """

@@ -1,0 +1,20 @@
+{{- /*
+  /live-pages.json - every regular page this build contains: its content file
+  path -> its publication date (RFC 3339, in the site's time zone):
+    {"content/artykuly/a.md": "2026-12-15T11:03:00+01:00", ...}
+  The next production build reads it from the live site: a page listed here is
+  never left out because of a future date, the build stops instead
+  (scripts/next-future.py, .github/actions/site-build). In production it holds
+  no draft and no future-dated page, as the build does not contain them.
+  Both values are what "hugo list future" prints for the page (the columns
+  path and publishDate); the path, unlike an article's address, does not
+  change with the date.
+*/ -}}
+{{- $pages := dict -}}
+{{- range site.RegularPages -}}
+  {{- $date := .PublishDate.Format "2006-01-02T15:04:05Z07:00" -}}
+  {{- with .File -}}
+    {{- $pages = merge $pages (dict (path.Join "content" .Path) $date) -}}
+  {{- end -}}
+{{- end -}}
+{{- $pages | jsonify -}}

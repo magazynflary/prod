@@ -70,7 +70,7 @@ collections:
         hint: "np.: /manifest/."
         # Reserved prefix list duplicated in tests/reference-integrity/url_collisions_test.go — keep in sync.
         pattern: ["^/(?!(artykuly|autorzy|pages|tags|wydania|cfp|admin|css|images|subskrybuj|newsletter|polityka-prywatnosci)/)[a-z0-9][a-z0-9-]*/$", "Zły format. Wymagane: /slowo/ (ukośnik na końcu i początku; małe litery, cyfry, minus). Zakazane prefiksy: /artykuly/, /autorzy/, /pages/, /tags/, /wydania/, /cfp/, /admin/, /css/, /images/, /subskrybuj/, /newsletter/, /polityka-prywatnosci/"]
-      - {label: "Data publikacji", name: "date", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss"}
+      - {label: "Data publikacji", name: "date", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss", hint: "Czas polski. Data w przyszłości ukrywa artykuł do tej chwili; potem pojawi się sam, przy pierwszym sprawdzeniu (w praktyce najwyżej kilka razy dziennie, więc nawet wiele godzin później). Gdy artykuł jest już na stronie, taka data zatrzymuje publikowanie całej strony. Jak go przełożyć: „Wydanie numeru z datą” w instrukcji dla redakcji."}
       - {label: "Wersja robocza", name: "draft", widget: "boolean", default: false}
       - {label: "Tagi", name: "tags", widget: "list", required: false, hint: "rozdzielone przecinkiem, np.: 'historia, polityka'"}
       - {label: "Obrazek wyróżniający", name: "image", widget: "image", required: false}
@@ -104,7 +104,8 @@ collections:
     fields:
       - {label: "Numer", name: "issue", widget: "string", hint: "np.: 4 – w naborze do tego numeru wpisz to samo w „Numer wydania”"}
       - {label: "Tytuł", name: "title", widget: "string"}
-      - {label: "Data wydania", name: "date", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss"}
+      - {label: "Data wydania", name: "date", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss", hint: "Czas polski. Data w przyszłości ukrywa wydanie do tej chwili; potem pojawi się samo, przy pierwszym sprawdzeniu (w praktyce najwyżej kilka razy dziennie, więc nawet wiele godzin później). Artykuły mają własne daty: ustaw im tę samą. Gdy wydanie jest już na stronie, taka data zatrzymuje publikowanie całej strony. Jak je przełożyć: „Wydanie numeru z datą” w instrukcji dla redakcji."}
+      - {label: "Wersja robocza", name: "draft", widget: "boolean", default: false, hint: "Ukrywa stronę wydania, a z nią cały numer na stronie głównej i na liście wydań; teksty zostają pod swoimi adresami."}
       - {label: "Artykuł główny wydania", name: "artykul_glowny", widget: "relation", collection: "posts", value_field: "{{slug}}", search_fields: ["title"], display_fields: ["title"], required: false}
       - {label: "Obrazek wyróżniający", name: "image", widget: "image", required: false}
       - {label: "Kadrowanie: baner (1200×350)", name: "image_focus_banner", widget: "focal-point", aspect_ratio: "1200:350", zoomable: true, default: "50% 50%", required: false}
@@ -129,7 +130,7 @@ collections:
       - {label: "Objętość tekstów", name: "length", widget: "string", required: false, default: "do 2000–2500 słów", hint: "W ramce z faktami na stronie naboru; puste pole – bez tego wiersza"}
       - {label: "Formy tekstów", name: "forms", widget: "string", required: false, default: "felieton, esej, reportaż, komentarz, recenzja", hint: "W ramce z faktami na stronie naboru; puste pole – bez tego wiersza"}
       - {label: "Podpis (autorzy)", name: "author", widget: "relation", collection: "authors", search_fields: ["name"], value_field: "{{slug}}", display_fields: ["name"], multiple: true, required: false, hint: "Nie widać go na stronie naboru; trafia tylko do danych strony dla wyszukiwarek"}
-      - {label: "Data publikacji", name: "date", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss"}
+      - {label: "Data publikacji", name: "date", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss", hint: "Czas polski. Data w przyszłości ukrywa nabór do tej chwili; potem pojawi się sam, przy pierwszym sprawdzeniu (w praktyce najwyżej kilka razy dziennie, więc nawet wiele godzin później), i zastąpi nabór otwarty wcześniej. Gdy nabór jest już na stronie, taka data zatrzymuje publikowanie całej strony. Jak go przełożyć: „Wydanie numeru z datą” w instrukcji dla redakcji."}
       - {label: "Wersja robocza", name: "draft", widget: "boolean", default: false}
       - {label: "Obrazek wyróżniający", name: "image", widget: "image", required: false}
       - {label: "Kadrowanie: baner (1200×350)", name: "image_focus_banner", widget: "focal-point", aspect_ratio: "1200:350", zoomable: true, default: "50% 50%", required: false}
@@ -155,10 +156,16 @@ collections:
       preview: true
     fields:
       - {label: "Tytuł", name: "title", widget: "string"}
-      - {label: "Data", name: "date", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss"}
+      # A day in the future does not hide the page (date below decides that).
+      - {label: "Ostatnia zmiana", name: "lastmod", widget: "datetime", default: "{{now}}", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false, hint: "Dzień, w którym ostatnio zmieniła się treść strony. Po zmianie treści ustaw go ręcznie. Czytelnicy widzą go pod tekstem polityki prywatności i każdej nowej strony. Nie zostawiaj pustego na nowej stronie: pokazałaby „1 stycznia 2026”."}
       - {label: "Wersja robocza", name: "draft", widget: "boolean", default: false}
       - {label: "Opis", name: "description", widget: "text", required: false, hint: "Krótko, do wyszukiwarek i podglądu linku"}
       - {label: "Treść", name: "body", widget: "markdown"}
+      # Hidden, so that no date an editor sets takes a live page off the site.
+      # The default is an invented day for new pages: with no date, Hugo would
+      # take it from lastmod and a future day would hide the page. Existing
+      # pages keep their own date.
+      - {label: "Data", name: "date", widget: "hidden", required: false, default: "2026-01-01T00:00:00"}
       # Technical front matter of some pages (layout: about/subscribe/
       # newsletter, the /subskrybuj/ and /newsletter/ URLs, the form switch,
       # noindex) - hidden from editors, declared so that saving a page in

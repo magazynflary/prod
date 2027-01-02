@@ -1,12 +1,13 @@
 {{- /*
-  /podcast-index.json - every article, for the podcast feed.
+  /podcast-index.json - every article of the build, for the podcast feed.
+  A production build leaves out future-dated articles until their date.
 
   The feed (podcast.xml) is built on the audio server by audio-feed
   (repository of the server, roles/audio_hosting), which fetches this file
   every few minutes and joins it with the list of published recordings.
   This file is a contract with that script:
     * version 1 - do not rename or drop fields, do not change their meaning;
-    * all articles, never only the latest N (a missing article = its
+    * all articles of the build, never only the latest N (a missing article = its
       episode disappears from the podcast);
     * file = the article's file name without .md - the recordings are named
       after it (YYYY-MM-DD-slug.mp3);
@@ -41,7 +42,7 @@
     "file" .File.ContentBaseName
     "title" .Title
     "link" .Permalink
-    "date" (.Date.Format "2006-01-02T15:04:05Z07:00")
+    "date" ((partial "feed-date.html" .).Format "2006-01-02T15:04:05Z07:00")
     "author" $authorName
     "description" $description
     "description_source" $source
