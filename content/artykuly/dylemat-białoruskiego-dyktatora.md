@@ -1,6 +1,7 @@
 ---
 edition: 2026-2
-author: [oleksii-cheplianskyi]
+author:
+  - oleksii-cheplianskyi
 title: Dylemat białoruskiego dyktatora
 date: 2026-08-02T18:29:00
 draft: false
@@ -22,10 +23,10 @@ Białoruś od początku wojny rosyjsko-ukraińskiej znalazła się w sytuacji, w
 Obecnie Białoruś stanowi zaplecze logistyczne dla Rosji. Jej skromne rafinerie, których pracy nie zakłócają ataki ukraińskich dronów, są dla Rosji zbawienne. Część zachodnich sankcji również jest obchodzona przez Rosję dzięki pomocy Białorusi. Przez lata Alaksandr Łukaszenka – białoruski dyktator – skutecznie lawirował między Putinem a szeroko pojętym Zachodem. Teraz jego pozycja może z pozoru wydawać się lepsza niż na początku wojny, bo część sankcji nałożonych przez Stany Zjednoczone została zdjęta, a sam Łukaszenka ma całkiem poprawne relacje z administracją Donalda Trumpa. Z drugiej jednak strony presja ze strony Władimira Putina tylko się zwiększa, co stawia białoruskiego dyktatora w bardzo trudnej sytuacji. Czy Białoruś zaatakuje Ukrainę? Co czeka ten kraj w najbliższej przyszłości? Na te pytania postaram się odpowiedzieć w tym artykule. 
 
 {{< pullquote >}}
-„Niech zdejmie ten sprzęt, niech go wyłączy. Myślę, że wystarczy mu na to tydzień. Dlaczego mówię o tygodniu? Ponieważ obecnie każdego dnia z tego powodu giną nasi cywile, ranne są dzieci. Jeśli on tego nie zrobi, zrobimy to my”
+„Niech zdejmie ten sprzęt, niech go wyłączy. Myślę, że wystarczy mu na to tydzień. Dlaczego mówię o tygodniu? Ponieważ obecnie każdego dnia z tego powodu giną nasi cywile, ranne są dzieci. Jeśli on tego nie zrobi, zrobimy to my” — takimi słowami zwrócił się 19 czerwca do Łukaszenki prezydent Ukrainy Wołodymir Zełeński, stawiając mu de facto ultimatum.
 {{< /pullquote >}}
 
- — takimi słowami zwrócił się 19 czerwca do Łukaszenki prezydent Ukrainy Wołodymir Zełeński, stawiając mu de facto ultimatum. Zełeńskiemu chodziło o tak zwane „retranslatory”, inaczej stacje przekaźnikowe, które pomagają rosyjskim dronom atakować cele na zachodniej Ukrainie. Po kilku dniach Zełeński poinformował, że retranslatory zaprzestały działania. Z kolei rzecznik prasowy ukraińskiej straży granicznej potwierdził zmniejszenie aktywności dronów na tym odcinku. 
+Zełeńskiemu chodziło o tak zwane „retranslatory”, inaczej stacje przekaźnikowe, które pomagają rosyjskim dronom atakować cele na zachodniej Ukrainie. Po kilku dniach Zełeński poinformował, że retranslatory zaprzestały działania. Z kolei rzecznik prasowy ukraińskiej straży granicznej potwierdził zmniejszenie aktywności dronów na tym odcinku.
 
 ## Narastająca eskalacja
 
