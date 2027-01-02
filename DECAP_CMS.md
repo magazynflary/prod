@@ -171,6 +171,8 @@ wersję całego pliku, także to, co odświeżenie w nim zmieniło.
 
 **Podpis pod obrazkiem w tekście:** tytuł obrazka, `![opis](images/uploads/plik.jpg "Podpis i źródło")`, strona pokazuje pod obrazkiem jako podpis; obrazek musi stać sam w akapicie, a bez tytułu nie ma podpisu. Podpis liczy się jako tekst artykułu: blisko początku może trafić do zajawki na kafelku, a przy pustym polu „Opis dla wyszukiwarek” także do opisu strony.
 
+**Spis treści:** artykuł z co najmniej czterema nagłówkami `##` dostaje „Spis treści”, z tych nagłówków. `## Bibliografia` i `## Przypisy` nie liczą się do tych czterech, ale w spisie są.
+
 **Strony tekstowe** (kolekcja „Strony”: O nas, Polityka prywatności, Subskrybuj, Newsletter, Sprawdź skrzynkę):
 - Tytuł strony pokazuje szablon, z pola „Tytuł”; treść nie zaczyna się od nagłówka z tytułem (np. `## O nas`).
 - Strona z układem `page` (Polityka prywatności) z co najmniej trzema nagłówkami `##` dostaje nad tekstem spis treści „Na tej stronie”, z tych nagłówków.
@@ -182,7 +184,7 @@ Znane ograniczenia:
 - Na stronie naboru każdy akapit zaraz pod cytatem wygląda jak źródło.
 - Na stronach tekstowych akapit pod cytatem nie jest rozpoznawany jako źródło (tylko źródło w cytacie).
 
-**Dla programistów:** zasady wyglądu wspólne dla całej strony (linki, nagłówki sekcji, kolumna tekstu, ramki, znak numeru) opisuje `PLAN_PROJEKTU.md`, „Wygląd”. Źródło w cytacie `layouts/_default/_markup/render-blockquote.html` (na każdej stronie), źródło pod cytatem `layouts/partials/quote-source.html` (wołany tylko w `layouts/_default/single.html`); wygląd w `assets/css/style.css`: SINGLE ARTICLE (lead, cytat, przypisy: `.footnotes ol::before`, `h2 + .footnotes`), `.text-page` i `.cfp-body` (treść naboru dzieli z artykułem reguły akapitów, list, śródtytułów i cytatu). Nagłówki stron tekstowych: `layouts/pages/_markup/render-heading.html` (tylko sekcja `pages`; artykuły i inne strony mają nagłówki Goldmarka). Spis treści: `layouts/pages/page.html` (z nagłówków strony, `.Fragments`); opis strony: `layouts/partials/page-description.html`.
+**Dla programistów:** zasady wyglądu wspólne dla całej strony (linki, nagłówki sekcji, kolumna tekstu, ramki, znak numeru) opisuje `PLAN_PROJEKTU.md`, „Wygląd”. Źródło w cytacie `layouts/_default/_markup/render-blockquote.html` (na każdej stronie), źródło pod cytatem `layouts/partials/quote-source.html` (wołany tylko w `layouts/_default/single.html`); wygląd w `assets/css/style.css`: SINGLE ARTICLE (lead, cytat, przypisy: `.footnotes ol::before`, `h2 + .footnotes`), `.text-page` i `.cfp-body` (treść naboru dzieli z artykułem reguły akapitów, list, śródtytułów i cytatu). Nagłówki stron tekstowych: `layouts/pages/_markup/render-heading.html` (tylko sekcja `pages`; artykuły i inne strony mają nagłówki Goldmarka). Spis treści: `layouts/pages/page.html` (z nagłówków strony, `.Fragments`), w artykule `layouts/partials/article-toc.html` i `assets/js/article-toc.js`; opis strony: `layouts/partials/page-description.html`.
 
 ## Autorzy artykułu
 
