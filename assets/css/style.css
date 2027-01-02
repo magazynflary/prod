@@ -79,6 +79,10 @@
     --space-8: 2rem;
     --space-12: 3rem;
     --space-16: 4rem;
+    /* Where a part reached by a link stops, and the article's contents list
+       beside the text sticks: below the sticky header (74-91 px high at
+       216-1280 px) with a gap. 112 px. */
+    --below-header: calc(var(--space-16) + var(--space-12));
 
     /* Layout */
     --max-width: 1280px;
@@ -221,6 +225,7 @@ a {
    a later rule of their own: .cfp-facts a and .newsletter-form__note a.
    On the facts box, and in the note's reduced opacity, the accent text
    colour is under 4.5:1 in the light theme. */
+.article-audio__subscribe,
 .article-content a,
 .article-image-credit a,
 .article-issue__intro a,
@@ -254,7 +259,6 @@ a:hover {
    form of their own, for contrast, underlined in the text's colour: the
    call strip's (.cfp-strip a) and "Zobacz wszystkie nabory ↓" in the
    accent band (.cfp-band__actions a). */
-.article-audio__subscribe,
 .article-issue__whole a,
 .cfp-issue-card__meta a,
 .cfp-links a,
@@ -273,7 +277,6 @@ a:hover {
     text-underline-offset: 3px;
 }
 
-.article-audio__subscribe:hover,
 .article-issue__whole a:hover,
 .cfp-issue-card__meta a:hover,
 .cfp-links a:hover,
@@ -293,7 +296,6 @@ a:hover {
 /* Arrow links are a target at least 24 px high (WCAG 2.2, 2.5.8). The
    negative margin takes the padding back where the link is a block or a
    flex or grid item; in a line of text neither moves the lines. */
-.article-audio__subscribe,
 .article-issue__whole a,
 .cfp-band__actions a:not(.cfp-band__button),
 .cfp-issue-card__meta a,
@@ -1240,6 +1242,15 @@ main,
     letter-spacing: -0.01rem;
 }
 
+/* A heading reached by a link (a contents list, a shared address) stops
+   below the sticky header, not under it; so does a channel on
+   /subskrybuj/, where the article player's link leads (#podcast). */
+.article-content h2,
+.article-content h3,
+.subscribe-channel {
+    scroll-margin-top: var(--below-header);
+}
+
 .article-content > p:first-of-type {
     font-weight: 800;
 }
@@ -1537,8 +1548,10 @@ main,
     font-weight: 700;
 }
 
-/* A heading right after the lead: the lead's own margin is enough. */
-.article .article-content > p:first-of-type + h2 {
+/* A heading right after the lead, or after the folded contents list that
+   follows it: the margin of what is above is enough. */
+.article .article-content > p:first-of-type + h2,
+.article .article-content > p:first-of-type + .article-toc + h2 {
     margin-top: var(--space-8);
 }
 
@@ -1835,6 +1848,176 @@ main,
     }
 }
 
+/* The contents list of an article (partials/article-toc.html), in the look
+   of the text pages' .page-toc. It is in the page twice: folded after the
+   lead below 900 px, open beside the text from 900 px. Prefixed .article,
+   to win over .article-content ul and li. Each link is a target of 29 px:
+   the line and --space-1 above and below. */
+.article .article-toc .page-toc__heading {
+    margin-bottom: var(--space-1);
+    padding-block: var(--space-1);   /* a target of 26 px */
+}
+
+.article .article-toc ul {
+    margin: 0;
+    padding: 0;
+    columns: auto;
+}
+
+.article .article-toc li {
+    margin: 0;
+}
+
+/* Quiet, so the list does not draw the eye from the text: the label's grey,
+   the text's regular weight (Dominik, 2027-01-02). The underline of both
+   forms is this one declaration; it wins over .page-toc a. */
+.article .article-toc a {
+    display: block;
+    padding-block: var(--space-1);
+    color: var(--gray);
+    text-decoration: underline;
+}
+
+.article .article-toc a:hover {
+    color: var(--accent-text);
+}
+
+/* The part being read (assets/js/article-toc.js). */
+.article-toc a[aria-current] {
+    padding-left: var(--space-3);
+    box-shadow: inset 3px 0 0 var(--accent);
+    font-weight: 700;
+}
+
+.article-toc summary {
+    cursor: pointer;
+}
+
+/* The folded form's summary as the site's other one (.subscribe-how
+   summary), the count in the label's grey. */
+.article-toc--fold {
+    border-top: 1px solid var(--gray-light);
+    border-bottom: 1px solid var(--gray-light);
+}
+
+.article-toc--fold summary {
+    padding-block: var(--space-2);
+    color: var(--text);
+    font-weight: 700;
+}
+
+.article-toc summary:hover {
+    color: var(--accent-text);
+}
+
+.article-toc__count {
+    color: var(--gray);
+    font-weight: 500;
+}
+
+.article-toc--fold details[open] > ul {
+    padding-bottom: var(--space-3);
+}
+
+@media (max-width: 899.98px) {
+    .article-toc--side {
+        display: none;
+    }
+}
+
+/* Beside the text: in the note's column, under the note, sticky under the
+   header, scrolling inside itself in a short window. The text spans the
+   note's row and the list's, so neither pushes it down. */
+@media (min-width: 900px) {
+    .article-toc--fold {
+        display: none;
+    }
+
+    .article--toc {
+        grid-template-rows: auto auto auto 1fr auto;
+    }
+
+    .article--toc .article-content {
+        grid-row: 3 / span 2;
+    }
+
+    .article--toc .article-license {
+        grid-row: 5;
+    }
+
+    .article-toc--side {
+        grid-row: 4;
+        grid-column: 1;
+        align-self: start;
+        position: sticky;
+        top: var(--below-header);
+        max-height: calc(100vh - var(--below-header) - var(--space-4));
+        margin: 0;
+        padding-top: var(--space-2);
+        border-top: 1px solid var(--gray-light);
+        overflow-y: auto;
+    }
+
+    /* The gap above the list is the note's: with no note the list starts
+       level with the first line of the text (Dominik, 2027-01-02). */
+    .article--toc .author-note {
+        margin-bottom: var(--space-8);
+    }
+
+    /* Inside the link or the label: the list clips what is outside it. */
+    .article-toc--side a:focus-visible,
+    .article-toc--side summary:focus-visible {
+        outline-offset: -3px;
+    }
+}
+
+/* Below 900 px the folded list opens in the text and scrolls away with it.
+   Where assets/js/article-toc.js ran and the site header sticks, it adds
+   .article--toc-sticks and the header's height (--header-height): the
+   list's bar then sticks under the header once the reader is past it, and
+   the open list is a panel under the bar, over the text, so it moves
+   nothing (Dominik, 2027-01-02). */
+@media (max-width: 899.98px) {
+    /* The header (at most 88 px), the bar (39 px) and a gap: 152 px,
+       whether the bar sticks or not. */
+    .article--toc {
+        --below-header: calc(2 * var(--space-16) + var(--space-6));
+    }
+
+    /* A followed footnote and its link back, as the headings. */
+    .article--toc .footnotes li,
+    .article--toc sup[id] {
+        scroll-margin-top: var(--below-header);
+    }
+
+    .article--toc-sticks .article-toc--fold {
+        position: sticky;
+        top: var(--header-height);
+        z-index: 10;   /* over the text, under the header (100) */
+        background: var(--bg);
+    }
+
+    .article--toc-sticks .article-toc--fold details[open] > ul {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        max-height: calc(100vh - var(--header-height) - var(--space-16));
+        max-height: calc(100dvh - var(--header-height) - var(--space-16));
+        padding-block: var(--space-2);
+        border-top: 1px solid var(--gray-light);
+        border-bottom: 1px solid var(--gray-light);
+        background: var(--bg);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    /* Inside the link: the panel clips what is outside it. */
+    .article--toc-sticks .article-toc--fold a:focus-visible {
+        outline-offset: -3px;
+    }
+}
+
 /* The drop cap, not on a lead that starts with a digit (the class from
    single.html). */
 .article:not(.article--no-drop-cap) .article-content > p:first-of-type::first-letter {
@@ -1885,7 +2068,13 @@ main,
     border-radius: 0;
 }
 
+/* Quiet, in the label's grey: an aside to the player, not an action with
+   an arrow (Dominik, 2027-01-02); the arrow links' target of at least
+   24 px. Under the pointer a:hover wins. */
 .article-audio__subscribe {
+    padding-block: var(--space-1);
+    margin-block: calc(-1 * var(--space-1));
+    color: var(--gray);
     font-size: var(--text-sm);
 }
 
@@ -4436,7 +4625,8 @@ a.article-issue__row:hover .article-issue__title {
 @media print {
     .site-header,
     .site-footer,
-    .article-audio {
+    .article-audio,
+    .article-toc {
         display: none;
     }
 

@@ -1,0 +1,45 @@
+{{- /*
+  The contents list of an article: its h2, as links. Called with
+  (dict "page" . "form" "fold") or "side"; both forms are in the page and
+  CSS shows one:
+    fold - a closed details after the lead, below 900 px; with
+           assets/js/article-toc.js its bar sticks under the site header;
+    side - a list beside the text, from 900 px, open until the reader folds
+           it.
+  The script marks the part being read in both.
+  Nothing for an article with fewer than 4 h2, not counting "Bibliografia"
+  and "Przypisy", which stay in the list of an article that has one
+  (Dominik, 2027-01-02). The h2 come from the page's headings (.Fragments;
+  Hugo keeps them one level down, under an h1 or an empty entry), as in
+  layouts/pages/page.html.
+*/ -}}
+{{- $headings := slice -}}
+{{- range .page.Fragments.Headings -}}
+  {{- if eq .Level 2 -}}{{- $headings = $headings | append . -}}
+  {{- else -}}{{- range .Headings -}}{{- if eq .Level 2 -}}{{- $headings = $headings | append . -}}{{- end -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $counted := 0 -}}
+{{- range $headings -}}
+  {{- if not (in (slice "bibliografia" "przypisy") .ID) -}}{{- $counted = add $counted 1 -}}{{- end -}}
+{{- end -}}
+{{- if ge $counted 4 -}}
+{{- $fold := eq .form "fold" -}}
+<nav class="page-toc article-toc article-toc--{{ .form }}" aria-label="Spis treści">
+    <details{{ if not $fold }} open{{ end }}>
+    {{- if $fold }}
+        <summary>Spis treści <span class="article-toc__count">· {{ len $headings }}&nbsp;części</span></summary>
+    {{- else }}
+        <summary class="page-toc__heading">Spis treści</summary>
+    {{- end }}
+    <ul>
+    {{- range $headings }}
+        {{- /* The id as written in the heading, not percent-encoded as a
+               template URL would be; the text as in the heading, with no
+               single-letter word left at a line's end. */}}
+        <li><a {{ printf `href="#%s"` (htmlEscape .ID) | safeHTMLAttr }}>{{ partial "polish-orphans.html" .Title }}</a></li>
+    {{- end }}
+    </ul>
+    </details>
+</nav>
+{{- end -}}
