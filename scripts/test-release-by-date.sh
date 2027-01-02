@@ -131,6 +131,23 @@ deadlines() {
     done
 }
 
+# drop_dated_after <moment>: the copy loses the real pages dated later, so that
+# a release waiting in content/ does not decide the marker.
+drop_dated_after() {
+    python3 - "$SITE/content" "$1" <<'EOF'
+import re, sys
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+limit = datetime.fromisoformat(sys.argv[2])
+for path in Path(sys.argv[1]).rglob("*.md"):
+    head = path.read_text(encoding="utf-8").split("\n---", 1)[0]
+    date = re.search(r"(?m)^date:\s*[\"']?(\d{4}-\d\d-\d\d(?:T\d\d:\d\d:\d\d)?)", head)
+    if date and datetime.fromisoformat(date[1]).replace(tzinfo=ZoneInfo("Europe/Warsaw")) > limit:
+        path.unlink()
+EOF
+}
+
 # only_frozen: the copy keeps only the articles and calls dated before
 # FROZEN_BEFORE (later ones rightly differ); writes the number of those a
 # build publishes to $WORK/frozen-count.
@@ -243,6 +260,37 @@ for name in ("date", "publishDate", "expiryDate"):
 EOF
 }
 
+# dated_have_draft: the stop message's route exists in every dated collection -
+# each collection of the CMS config with a field date has the switch draft.
+dated_have_draft() {
+    python3 - "$SITE/assets/decap/config.yml" <<'EOF'
+import re, sys
+from pathlib import Path
+config = Path(sys.argv[1]).read_text(encoding="utf-8").split("\ncollections:\n", 1)[1]
+collections = re.split(r"(?m)^  - name: ", config)[1:]
+assert len(collections) == len(re.findall(r"(?m)^    folder: ", config)), "a collection was not read"
+dated = [c for c in collections if re.search(r"""\bname: ["']?date\b""", c)]
+assert dated, "no dated collection"
+missing = [c.split("\n", 1)[0] for c in dated if 'name: "draft", widget: "boolean"' not in c]
+assert not missing, f"date without draft: {missing}"
+EOF
+}
+
+# pages_have_dates: every text page has a date. Without one Hugo takes it from
+# lastmod, and a future "Ostatnia zmiana" would hide the page.
+pages_have_dates() {
+    python3 - "$SITE" <<'EOF'
+import re, sys
+from pathlib import Path
+for directory in ("content/pages", "content-test/pages"):
+    files = [p for p in Path(sys.argv[1], directory).rglob("*.md") if p.name != "_index.md"]
+    assert files, f"no pages in {directory}"
+    for path in files:
+        head = path.read_text(encoding="utf-8").split("\n---", 1)[0]
+        assert re.search(r"(?m)^date:\s*[\"']?\d{4}-\d\d-\d\d", head), f"no date in {directory}/{path.name}"
+EOF
+}
+
 # new_page <lastmod>: a text page as the CMS writes a new one - the date line
 # only when the config gives the hidden field a default.
 new_page() {
@@ -277,6 +325,119 @@ shows_day() {
         { echo "$2 does not show $3"; return 1; }
 }
 
+# guarded <output> <live output> [hugo flags]: a production build as the action
+# runs it, over the live site built in <live output>: the future pages are
+# checked against its /live-pages.json first. Messages go to <output>.log.
+guarded() {
+    local out=$1 live=$2 list dates
+    shift 2
+    list=$(HUGO_ENVIRONMENT=production "$HUGO" list future --source "$SITE" "$@") || return 2
+    dates=$(python3 -I "$SITE/scripts/next-future.py" --live "$WORK/$live/live-pages.json" \
+        <<<"$list" 2>"$WORK/$out.log") || { cat "$WORK/$out.log"; return 1; }
+    HUGO_ENVIRONMENT=production HUGO_PARAMS_FUTUREDATES="$dates" "$HUGO" --minify --source "$SITE" \
+        --destination "$WORK/$out" --baseURL "$PROD_URL" --cacheDir "$WORK/hugo_cache" "$@" || return 3
+}
+
+# quiet <output>: the guard had nothing to say.
+quiet() { [ -f "$WORK/$1.log" ] && ! grep . "$WORK/$1.log"; }
+
+# stops <output> <live output> <clock> <file> <live date> <new date>: the guard
+# stops the build before Hugo builds, and its error names the file and both dates.
+stops() {
+    local rc line
+    guarded "$1" "$2" --clock "$3"; rc=$?
+    [ "$rc" -eq 1 ] && [ ! -e "$WORK/$1" ] || { echo "not stopped by the guard: exit $rc"; return 1; }
+    line=$(grep -F "::error::$4 " "$WORK/$1.log") && [[ $line == *"$5"*"$6"* ]] ||
+        { echo "the error does not name $4, $5, $6"; return 1; }
+}
+
+# page <file under content/> <typed date> <draft> [slug] [front matter line]
+page() {
+    printf -- '---\ntitle: %s\nslug: %s\nauthor: [redakcja]\nedition: 2026-2\ndate: %s\ndraft: %s\n%s---\nTreść.\n' \
+        "$NAME" "${4:-$NAME}" "$2" "$3" "${5:+$5$'\n'}" > "$SITE/content/$1"
+}
+
+# lists_every_page <output>: /live-pages.json has every content file the build
+# at CLOCK publishes, with its date, and nothing else.
+lists_every_page() {
+    python3 - "$SITE/content" "$WORK/$1/live-pages.json" "$CLOCK" <<'EOF'
+import json, re, sys
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+content, now = Path(sys.argv[1]), datetime.fromisoformat(sys.argv[3])
+expected = {}
+for path in content.rglob("*.md"):
+    head = path.read_text(encoding="utf-8").split("\n---", 1)[0]
+    date = re.search(r"(?m)^date:\s*[\"']?(\d{4}-\d\d-\d\d(?:T\d\d:\d\d:\d\d)?)", head)
+    date = date and datetime.fromisoformat(date[1]).replace(tzinfo=ZoneInfo("Europe/Warsaw"))
+    if path.name == "_index.md" or re.search(r"(?m)^draft:\s*true", head) or (date and date > now):
+        continue
+    expected[f"content/{path.relative_to(content)}"] = date.isoformat() if date else "0001-01-01T00:00:00Z"
+found = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
+assert len(expected) > 50, len(expected)
+assert found == expected, set(found.items()) ^ set(expected.items())
+EOF
+}
+
+# issue <typed date> <draft>: an issue page, and the fixture article in it.
+ISSUE=issue-page-fixture
+issue() {
+    NAME=$ISSUE page "wydania/$ISSUE.md" "$1" "$2" "$ISSUE" 'issue: "99"'
+    page "$FILE" 2027-01-20T08:00:00 false
+    sed "s/^edition: .*/edition: $ISSUE/" "$SITE/content/$FILE" > "$WORK/article.md" &&
+        mv "$WORK/article.md" "$SITE/content/$FILE"
+}
+
+# shows_issue <output>: the issue page is built, and the home page, the list of
+# issues and the article link to it.
+shows_issue() {
+    local file
+    for file in index.html wydania/index.html "$OLD_ADDRESS"; do
+        grep -qF "/wydania/$ISSUE/" "$WORK/$1/$file" || { echo "no link in $file"; return 1; }
+    done
+    [ -f "$WORK/$1/wydania/$ISSUE/index.html" ]
+}
+
+# no_issue <output>: no file names the issue page, /live-pages.json included.
+no_issue() {
+    [ -s "$WORK/$1/live-pages.json" ] || { echo "no build in $1"; return 1; }
+    ! { grep -rlF -- "$ISSUE" "$WORK/$1"; find "$WORK/$1" -path "*$ISSUE*"; } | grep .
+}
+
+# keeps_article <output>: the article is at its address, in the feeds, in the
+# list of articles and in /live-pages.json.
+keeps_article() {
+    local file
+    for file in "$OLD_ADDRESS" index.xml podcast-index.json artykuly/index.html live-pages.json; do
+        in_file "$1" "$file" || { echo "the article is not in $file"; return 1; }
+    done
+}
+
+# no_dead_links <output>: every link and picture at the site's own address
+# leads to a file of the build.
+no_dead_links() {
+    python3 - "$WORK/$1" "$PROD_URL" <<'EOF'
+import sys
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urljoin, urlsplit
+out, base = Path(sys.argv[1]), sys.argv[2]
+links = set()
+class Links(HTMLParser):
+    def handle_starttag(self, tag, attrs):
+        links.update(urljoin(self.page, v) for k, v in attrs if k in ("href", "src") and v)
+for path in out.rglob("*.html"):
+    parser = Links()
+    parser.page = urljoin(base, str(path.relative_to(out)))
+    parser.feed(path.read_text(encoding="utf-8"))
+paths = {unquote(u.path).strip("/") for u in map(urlsplit, links) if u.netloc == urlsplit(base).netloc}
+assert len(paths) > 100, len(paths)
+dead = [p for p in paths if not ((out / p).is_file() or (out / p / "index.html").is_file())]
+sys.exit(f"dead links: {dead}" if dead else None)
+EOF
+}
+
 OUTPUTS=(index.xml sitemap.xml podcast-index.json artykuly/index.html wydania/2026-2/index.html)
 
 echo "The articles and calls from before the time zone, with and without it"
@@ -306,6 +467,7 @@ expect "its feed dates are its true moment" \
     feed_dates minute "Sat, 02 Jan 2027 17:59:00 +0100" 2027-01-02T17:59:00+01:00
 
 echo "A future-dated article, no open call"
+expect "no real page waits for its date in the copy" drop_dated_after "$(at 0)"
 DATE=$(at 1)
 article content redakcja "$(polish "$DATE")"
 article content-test anna-mrozek "$(polish "$DATE")"
@@ -360,11 +522,134 @@ echo "Text pages: \"Ostatnia zmiana\" (lastmod) never hides one"
 expect "the privacy policy shows the day of its front matter" \
     shows_day minute polityka-prywatnosci "$(policy_day)"
 expect "editors see no date field that can hide a page" date_field hidden
+expect "every text page has a date" pages_have_dates
 expect "a new page, as the CMS writes it" new_page 2027-03-01
 policy_changed 2027-03-01
 expect "the production build succeeds" production pages --clock "$CLOCK"
 expect "the new page with a future day is built" shows_day pages "pages/$NAME" 2027-03-01
 expect "the policy with a future day is built" shows_day pages polityka-prywatnosci 2027-03-01
+
+# A live page is never left out because of its date: the build stops, and the
+# site stays on its last version. Each build below replaces the live site it
+# names; a stopped one replaces nothing. "Row n": the same sequences as in
+# tests/test_live_pages_guard.py.
+echo "A date saved again, on a page that is live or is not"
+rm "$SITE/content/cfp/$NAME.md" "$SITE/content/pages/$NAME.md"
+expect "the stop message's route exists in every dated collection" dated_have_draft
+expect "no real page waits for its date in the copy" drop_dated_after "$CLOCK"
+FILE=artykuly/młodzi-–-$NAME.md
+LATER=2027-01-21T12:00:00Z
+expect "row 12: the first build, no live list: succeeds" guarded first none --clock "$CLOCK"
+expect "row 12: ... with a warning" grep -q '^::warning::' "$WORK/first.log"
+expect "/live-pages.json has every page of the build with its date" lists_every_page first
+
+page "$FILE" 2027-02-01T08:00:00 false
+expect "row 1: never live, a future date: builds" guarded r1a first --clock "$CLOCK"
+expect "row 1: ... without the article" absent r1a
+expect "row 1: ... the marker is its date" next_is r1a 2027-02-01T07:00:00Z
+page "$FILE" 2027-03-01T08:00:00 false
+expect "row 1: then a later date: builds" guarded r1b r1a --clock "$CLOCK"
+expect "row 1: ... without a message" quiet r1b
+expect "row 1: ... without the article" absent r1b
+expect "row 1: ... the marker is the later date" next_is r1b 2027-03-01T07:00:00Z
+
+page "$FILE" 2027-01-20T08:00:00 false
+expect "row 2: then a date earlier than the marker: builds" guarded r2 r1b --clock "$CLOCK"
+expect "row 2: ... the marker is the earlier date" next_is r2 2027-01-20T07:00:00Z
+
+expect "row 3: the date passes and a build runs" guarded live r2 --clock "$LATER"
+OLD_ADDRESS="2027/01/20/$NAME/index.html"
+expect "row 3: ... the article is live" in_file live "$OLD_ADDRESS"
+page "$FILE" 2027-03-01T08:00:00 false
+expect "row 3: then a future date: stops" \
+    stops r3 live "$LATER" "content/$FILE" "2027-01-20 08:00:00" "2027-03-01 08:00:00"
+page "$FILE" 2027-04-01T08:00:00 false
+expect "row 4: then another future date: stops again" \
+    stops r4 live "$LATER" "content/$FILE" "2027-01-20 08:00:00" "2027-04-01 08:00:00"
+page "$FILE" 2027-01-20T08:00:00 false
+expect "row 5: back to its old date: builds" guarded r5 live --clock "$LATER"
+expect "row 5: ... at the same address" in_file r5 "$OLD_ADDRESS"
+page "$FILE" 2027-01-19T08:00:00 false
+expect "row 6: back to another past day: builds" guarded r6 live --clock "$LATER"
+expect "row 6: ... at a new address" in_file r6 "2027/01/19/$NAME/index.html"
+expect "row 6: ... and not at the old one" test ! -e "$WORK/r6/$OLD_ADDRESS"
+
+page "$FILE" 2027-03-01T08:00:00 false
+expect "row 7: left alone, the date passes: the live marker asks for no build" \
+    not_due live 2027-03-02T12:00:00Z
+expect "row 7: ... any later build succeeds" guarded r7 live --clock 2027-03-02T12:00:00Z
+expect "row 7: ... with the article at the new date's address" in_file r7 "2027/03/01/$NAME/index.html"
+
+page "$FILE" 2027-01-20T08:00:00 true
+expect "row 8: set to draft: builds" guarded r8a live --clock "$LATER"
+expect "row 8: ... without the article" absent r8a
+page "$FILE" 2027-03-01T08:00:00 false
+expect "row 8: then a future date and no draft: builds" guarded r8b r8a --clock "$LATER"
+expect "row 8: ... without the article" absent r8b
+expect "row 8: ... the marker is its date" next_is r8b 2027-03-01T07:00:00Z
+
+page "$FILE" 2027-03-01T08:00:00 true
+expect "row 9: draft and a future date in one save: builds" guarded r9 live --clock "$LATER"
+expect "row 9: ... without the article" absent r9
+
+page "$FILE" 2027-03-01T08:00:00 false
+page "artykuly/other-$NAME.md" 2027-01-21T08:00:00 false "other-$NAME"
+expect "row 10: another text published meanwhile: stops, nothing is built" \
+    stops r10a live "$LATER" "content/$FILE" "2027-01-20 08:00:00" "2027-03-01 08:00:00"
+page "$FILE" 2027-01-20T08:00:00 false
+expect "row 10: the date repaired: builds" guarded r10b live --clock "$LATER"
+expect "row 10: ... with the article" in_file r10b "$OLD_ADDRESS"
+expect "row 10: ... and the other text" in_file r10b "2027/01/21/other-$NAME/index.html"
+rm "$SITE/content/artykuly/other-$NAME.md"
+
+CALL_URL="url: /2027/01/20/call-$NAME/"
+page "cfp/$NAME.md" 2027-01-20T08:00:00 false "$NAME" "$CALL_URL"
+page "wydania/$NAME.md" 2027-01-20T08:00:00 false
+expect "row 11: a call with a fixed address and an issue page: builds" guarded r11 live --clock "$LATER"
+page "cfp/$NAME.md" 2027-03-01T08:00:00 false "$NAME" "$CALL_URL"
+page "wydania/$NAME.md" 2027-04-01T08:00:00 false
+expect "row 11: then a future date: stops and names the call" \
+    stops r11a r11 "$LATER" "content/cfp/$NAME.md" "2027-01-20 08:00:00" "2027-03-01 08:00:00"
+expect "row 11: ... and the issue page" \
+    stops r11b r11 "$LATER" "content/wydania/$NAME.md" "2027-01-20 08:00:00" "2027-04-01 08:00:00"
+rm "$SITE/content/cfp/$NAME.md" "$SITE/content/wydania/$NAME.md"
+
+page "$FILE" 2027-03-01T08:00:00 false
+expect "row 12: a live article, a future date, no live list: builds" guarded r12 none --clock "$LATER"
+expect "row 12: ... with a warning" grep -q '^::warning::' "$WORK/r12.log"
+expect "row 12: ... and without the article" absent r12
+
+mv "$SITE/content/$FILE" "$SITE/content/artykuly/renamed-$NAME.md"
+expect "row 13, known limitation: renamed, with a future date: builds" guarded r13 live --clock "$LATER"
+expect "row 13: ... without a message" quiet r13
+expect "row 13: ... and without the article" absent r13
+rm "$SITE/content/artykuly/renamed-$NAME.md"
+
+# An issue page that is a draft or waits for its date takes only itself off
+# the site: its articles stay at their addresses and in the feeds, and no link
+# leads to the missing page.
+echo "An issue page set to draft, then to a future date"
+issue 2027-01-20T08:00:00 false
+expect "the issue page is live, with its article" guarded issue live --clock "$LATER"
+expect "... linked from the home page, the list of issues and the article" shows_issue issue
+expect "... without a dead link" no_dead_links issue
+issue 2027-03-01T08:00:00 false
+expect "a future date at once: stops and names the issue page" \
+    stops issue_direct issue "$LATER" "content/wydania/$ISSUE.md" "2027-01-20 08:00:00" "2027-03-01 08:00:00"
+issue 2027-01-20T08:00:00 true
+expect "set to draft: builds" guarded issue_draft issue --clock "$LATER"
+expect "... without the issue page, which leaves /live-pages.json" no_issue issue_draft
+expect "... its article stays" keeps_article issue_draft
+expect "... without a dead link" no_dead_links issue_draft
+issue 2027-03-01T08:00:00 false
+expect "then a future date and no draft: the guard passes" guarded issue_future issue_draft --clock "$LATER"
+expect "... without a message" quiet issue_future
+expect "... without the issue page" no_issue issue_future
+expect "... its article stays" keeps_article issue_future
+expect "... the marker is the issue's date" next_is issue_future 2027-03-01T07:00:00Z
+expect "after the date: builds" guarded issue_after issue_future --clock 2027-03-02T12:00:00Z
+expect "... the issue page is back, linked from the same places" shows_issue issue_after
+expect "... its article stays" keeps_article issue_after
 
 echo
 if [ "$failed" -ne 0 ]; then

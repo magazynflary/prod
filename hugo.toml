@@ -45,7 +45,7 @@ enable = true
 enable = true
 
 [outputs]
-home = ['html', 'rss', 'podcastindex', 'podcastepisodes', 'nextdue']
+home = ['html', 'rss', 'podcastindex', 'podcastepisodes', 'nextdue', 'livepages']
 section = ['html', 'rss']
 
 # /podcast-index.json - article data for the podcast feed, which is built
@@ -73,6 +73,15 @@ notAlternative = true
 [outputFormats.nextdue]
 mediaType = 'application/json'
 baseName = 'next-due'
+isPlainText = true
+notAlternative = true
+
+# /live-pages.json - the content files of the pages on the site, with their
+# dates: the next production build stops when one of them got a future date
+# (scripts/next-future.py). Template: layouts/index.livepages.json.
+[outputFormats.livepages]
+mediaType = 'application/json'
+baseName = 'live-pages'
 isPlainText = true
 notAlternative = true
 

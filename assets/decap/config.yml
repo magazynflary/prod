@@ -105,6 +105,7 @@ collections:
       - {label: "Numer", name: "issue", widget: "string", hint: "np.: 4 – w naborze do tego numeru wpisz to samo w „Numer wydania”"}
       - {label: "Tytuł", name: "title", widget: "string"}
       - {label: "Data wydania", name: "date", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss"}
+      - {label: "Wersja robocza", name: "draft", widget: "boolean", default: false, hint: "Ukrywa stronę wydania, a z nią cały numer na stronie głównej i na liście wydań; teksty zostają pod swoimi adresami."}
       - {label: "Artykuł główny wydania", name: "artykul_glowny", widget: "relation", collection: "posts", value_field: "{{slug}}", search_fields: ["title"], display_fields: ["title"], required: false}
       - {label: "Obrazek wyróżniający", name: "image", widget: "image", required: false}
       - {label: "Kadrowanie: baner (1200×350)", name: "image_focus_banner", widget: "focal-point", aspect_ratio: "1200:350", zoomable: true, default: "50% 50%", required: false}

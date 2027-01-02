@@ -127,6 +127,8 @@ runs:
         # it would override hugo.toml, and the guard does not run there.
         NEWSLETTER_URL: ${{ inputs.newsletter-url }}
         NEWSLETTER_LIST_UUID: ${{ inputs.newsletter-list-uuid }}
+        # The pages of the site this build replaces (layouts/index.livepages.json).
+        LIVE_PAGES_URL: ${{ steps.pages.outputs.base_url }}/live-pages.json
       run: |
         if [ -n "$NEWSLETTER_URL" ]; then export HUGO_PARAMS_NEWSLETTER_URL="$NEWSLETTER_URL"; fi
         if [ -n "$NEWSLETTER_LIST_UUID" ]; then export HUGO_PARAMS_NEWSLETTER_LISTUUID="$NEWSLETTER_LIST_UUID"; fi
@@ -138,9 +140,15 @@ runs:
         # /next-due.json (layouts/index.nextdue.json), so that the scheduled
         # check builds then. Every other environment shows them at once.
         # A failed list stops the build; the site stays on its last version.
+        # A page that is live (in the live site's /live-pages.json) and is not
+        # a draft is never left out because of its date: the build stops here
+        # and names it. No readable live list: a warning, the build goes on.
         if [ "$HUGO_ENVIRONMENT" = "production" ]; then
           future_flag=()
-          future_dates=$(hugo list future | /usr/bin/python3 -I scripts/next-future.py)
+          live_pages="$RUNNER_TEMP/live-pages.json"
+          rm -f "$live_pages"
+          curl -fsS --max-time 30 --retry 2 -o "$live_pages" "$LIVE_PAGES_URL" || true
+          future_dates=$(hugo list future | /usr/bin/python3 -I scripts/next-future.py --live "$live_pages")
           if [ -n "$future_dates" ]; then export HUGO_PARAMS_FUTUREDATES="$future_dates"; fi
         else
           future_flag=(--buildFuture)
