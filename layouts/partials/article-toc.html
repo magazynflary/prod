@@ -7,11 +7,10 @@
     side - a list beside the text, from 900 px, open until the reader folds
            it.
   The script marks the part being read in both.
-  Nothing for an article with fewer than 4 h2, not counting "Bibliografia"
-  and "Przypisy", which stay in the list of an article that has one
-  (Dominik, 2027-01-02). The h2 come from the page's headings (.Fragments;
-  Hugo keeps them one level down, under an h1 or an empty entry), as in
-  layouts/pages/page.html.
+  Nothing for an article with fewer than 2 h2; every h2 counts,
+  "Bibliografia" and "Przypisy" too (Dominik, 2027-01-02). The h2 come from
+  the page's headings (.Fragments; Hugo keeps them one level down, under an
+  h1 or an empty entry), as in layouts/pages/page.html.
 */ -}}
 {{- $headings := slice -}}
 {{- range .page.Fragments.Headings -}}
@@ -19,11 +18,7 @@
   {{- else -}}{{- range .Headings -}}{{- if eq .Level 2 -}}{{- $headings = $headings | append . -}}{{- end -}}{{- end -}}
   {{- end -}}
 {{- end -}}
-{{- $counted := 0 -}}
-{{- range $headings -}}
-  {{- if not (in (slice "bibliografia" "przypisy") .ID) -}}{{- $counted = add $counted 1 -}}{{- end -}}
-{{- end -}}
-{{- if ge $counted 4 -}}
+{{- if ge (len $headings) 2 -}}
 {{- $fold := eq .form "fold" -}}
 <nav class="page-toc article-toc article-toc--{{ .form }}" aria-label="Spis treści">
     <details{{ if not $fold }} open{{ end }}>

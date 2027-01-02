@@ -171,11 +171,11 @@ wersję całego pliku, także to, co odświeżenie w nim zmieniło.
 
 **Podpis pod obrazkiem w tekście:** tytuł obrazka, `![opis](images/uploads/plik.jpg "Podpis i źródło")`, strona pokazuje pod obrazkiem jako podpis; obrazek musi stać sam w akapicie, a bez tytułu nie ma podpisu. Podpis liczy się jako tekst artykułu: blisko początku może trafić do zajawki na kafelku, a przy pustym polu „Opis dla wyszukiwarek” także do opisu strony.
 
-**Spis treści:** artykuł z co najmniej czterema nagłówkami `##` dostaje „Spis treści”, z tych nagłówków. `## Bibliografia` i `## Przypisy` nie liczą się do tych czterech, ale w spisie są.
+**Spis treści:** artykuł z co najmniej dwoma nagłówkami `##` dostaje „Spis treści”, z tych nagłówków. Liczy się każdy, także `## Bibliografia` i `## Przypisy`.
 
 **Strony tekstowe** (kolekcja „Strony”: O nas, Polityka prywatności, Subskrybuj, Newsletter, Sprawdź skrzynkę):
 - Tytuł strony pokazuje szablon, z pola „Tytuł”; treść nie zaczyna się od nagłówka z tytułem (np. `## O nas`).
-- Strona z układem `page` (Polityka prywatności) z co najmniej trzema nagłówkami `##` dostaje nad tekstem spis treści „Na tej stronie”, z tych nagłówków.
+- Strona z układem `page` (Polityka prywatności) z co najmniej czterema nagłówkami `##` dostaje nad tekstem spis treści „Na tej stronie”, z tych nagłówków.
 - Pole „Opis” - opis strony dla wyszukiwarek i podglądów linku. Bez niego strona bierze początek tekstu.
 
 Znane ograniczenia:
