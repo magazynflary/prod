@@ -4,7 +4,13 @@
   .article--no-drop-cap): only the "1" of "12 listopada" would be large. */ -}}
 {{- $lead := "" -}}
 {{- range findRE `(?s)<p[ >].*?</p>` .Content 1 -}}{{- $lead = strings.TrimSpace (plainify .) -}}{{- end -}}
-<article class="article{{ if findRE `^[0-9]` $lead }} article--no-drop-cap{{ end }}">
+{{- $tocFold := "" -}}
+{{- $tocSide := "" -}}
+{{- if eq .Section "artykuly" -}}
+  {{- $tocFold = partial "article-toc.html" (dict "page" . "form" "fold") -}}
+  {{- $tocSide = partial "article-toc.html" (dict "page" . "form" "side") -}}
+{{- end -}}
+<article class="article{{ if findRE `^[0-9]` $lead }} article--no-drop-cap{{ end }}{{ if $tocSide }} article--toc{{ end }}">
     {{- /* The head across the full width: the issue's in-line sign and the
            issue's title as one link (nothing for a text in no issue), the
            title, one line "authors · date in words", the tags as outlined
@@ -41,10 +47,28 @@
 
     {{ partial "article-image.html" . }}
 
+    {{- /* From 900 px the contents list, in the column of the authors' note,
+           below it; before the text in the HTML, so the keyboard and a
+           screen reader meet it first. */}}
+    {{- with $tocSide }}
+    {{ . }}
+    {{- end }}
+
+    {{- /* The folded contents list (below 900 px) goes in after the lead: the
+           first paragraph, when the text starts with one; else before the
+           text. The text is cut after its final form is made, so the cut
+           changes nothing in it. */}}
+    {{- $text := partial "polish-orphans.html" (partial "quote-source.html" .Content) }}
+    {{- if $tocFold }}
+      {{- $first := "" }}
+      {{- range findRE `(?s)^\s*<p[ >].*?</p>` $text 1 }}{{ $first = . }}{{ end }}
+      {{- $text = printf "%s\n%s\n%s" $first $tocFold (strings.TrimPrefix $first $text) | safeHTML }}
+    {{- end }}
     {{- /* data-depth: the reading-depth events (assets/js/reading-depth.js), in
-           % of this box; 25/50/75 only for texts of 1000 words or more. */}}
+           % of this box; 25/50/75 only for texts of 1000 words or more. The
+           folded list is inside the box: closed it adds about 70 px. */}}
     <div class="article-content" data-depth="{{ if ge .WordCount 1000 }}25,50,75,100{{ else }}100{{ end }}">
-        {{ partial "polish-orphans.html" (partial "quote-source.html" .Content) }}
+        {{ $text }}
     </div>
     {{- /* The note on the authors with a bio (their /autorzy/ page): beside
            the text from 900 px, after it below. "O redakcji" when the one
@@ -70,6 +94,10 @@
     </footer>
     {{ end }}
 </article>
+{{- if $tocSide }}
+{{- $tocScript := resources.Get "js/article-toc.js" | minify | fingerprint }}
+<script defer src="{{ $tocScript.RelPermalink }}" integrity="{{ $tocScript.Data.Integrity }}"></script>
+{{- end }}
 {{- /* After an article, one block: "W tym numerze", which ends with the
   compact "Następny numer" block, or, for an article in no issue, that
   block alone (next-issue.html). */}}
