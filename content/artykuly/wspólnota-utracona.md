@@ -1,6 +1,7 @@
 ---
 edition: "0"
-author: [hubert-norek]
+author:
+  - hubert-norek
 title: Wspólnota utracona?
 date: 2026-05-19T19:18:00
 draft: false
@@ -70,7 +71,7 @@ Dlatego to, czego najbardziej dziś potrzebujemy, to spotkania z innymi osobami 
 
 I jest też aspekt bardzo praktyczny. Doświadczenie Ukrainy pokazuje, ile dla państwa znaczą silne lokalne wspólnoty i umiejący się organizować obywatele. Raport Fundacji Batorego z 2025 r. *Odporność i solidarność. Ukraińskie społeczeństwo wobec wojny* pokazuje, że reformy samorządowe z lat 2014–2015 stworzyły fundament odporności państwa i pomogły przeciwstawić się agresji Rosji. Decentralizacja wzmocniła lokalne wspólnoty, które w momencie kryzysu przejęły odpowiedzialność za organizowanie życia swoich mieszkańców. Gdy centrum państwa było przeciążone, peryferie działały. To one zapewniały ewakuację, pomoc humanitarną, wsparcie dla uchodźców, utrzymanie podstawowych usług społecznych, ale również obronę. Już od samego początku wojny część samorządów mogła natychmiast zorganizować formacje ochotnicze obrony terytorialnej, a do 8 kwietnia 2022 r. powołano ponad 450 takich formacji. Przykład Ukrainy pokazuje, jak istotne są dobrze funkcjonujące lokalne wspólnoty dla odporności państwa. Polska powinna wyciągnąć z tego wnioski.
 
-## Wsparcie państwa – odpowiedzialność obywateli.
+## Wsparcie państwa – odpowiedzialność obywateli
 
 Każda aktywność obywateli chcących działać w realnym świecie jest dzisiaj bezcenna. Potrzebne nam są programy wspierające takie działania finansowane przez państwo. Programy maksymalnie proste, zakładające dobrą wolę i dobre intencje obywateli. Ułatwiające sięganie po środki. Bez zbędnych procedur, konkursów i skomplikowanych rozliczeń. Dostępne bez żadnego klucza politycznego czy ideologicznego.
 
