@@ -79,6 +79,10 @@
     --space-8: 2rem;
     --space-12: 3rem;
     --space-16: 4rem;
+    /* Where a part reached by a link stops, and the article's contents list
+       beside the text sticks: below the sticky header (74-91 px high at
+       216-1280 px) with a gap. 112 px. */
+    --below-header: calc(var(--space-16) + var(--space-12));
 
     /* Layout */
     --max-width: 1280px;
@@ -1236,6 +1240,15 @@ main,
 .cfp-body p {
     margin-bottom: var(--space-6);
     letter-spacing: -0.01rem;
+}
+
+/* A heading reached by a link (a contents list, a shared address) stops
+   below the sticky header, not under it; so does a channel on
+   /subskrybuj/, where the article player's link leads (#podcast). */
+.article-content h2,
+.article-content h3,
+.subscribe-channel {
+    scroll-margin-top: var(--below-header);
 }
 
 .article-content > p:first-of-type {
