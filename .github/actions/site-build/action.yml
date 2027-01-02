@@ -133,9 +133,21 @@ runs:
         # S1: in production, no content-test/ or assets-test/ among the
         # effective mounts (same environment and HUGO_* as the build below).
         /usr/bin/python3 scripts/check-production-mounts.py --environment "$HUGO_ENVIRONMENT"
+        # Release by date: production leaves future-dated pages out until the
+        # first build after their date, and passes those dates to
+        # /next-due.json (layouts/index.nextdue.json), so that the scheduled
+        # check builds then. Every other environment shows them at once.
+        # A failed list stops the build; the site stays on its last version.
+        if [ "$HUGO_ENVIRONMENT" = "production" ]; then
+          future_flag=()
+          future_dates=$(hugo list future | /usr/bin/python3 -I scripts/next-future.py)
+          if [ -n "$future_dates" ]; then export HUGO_PARAMS_FUTUREDATES="$future_dates"; fi
+        else
+          future_flag=(--buildFuture)
+        fi
         hugo \
           --minify \
-          --buildFuture \
+          "${future_flag[@]}" \
           --baseURL "${{ steps.pages.outputs.base_url }}/"
 
     # The Decap config check needs PyYAML. Its own Python (PATH unchanged for

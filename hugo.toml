@@ -3,6 +3,9 @@ enableRobotsTXT = true
 locale = 'pl'
 defaultContentLanguage = 'pl'
 title = 'Flary'
+# Dates in front matter are typed without a zone and mean Polish time. The
+# feeds keep the older items' dates as they were (partials/feed-date.html).
+timeZone = 'Europe/Warsaw'
 
 [taxonomies]
 tag = 'tags'
@@ -64,7 +67,8 @@ isPlainText = true
 notAlternative = true
 
 # /next-due.json - the earliest future moment at which the rendered site
-# changes without a new commit (today: the open call for texts expires).
+# changes without a new commit: the open call for texts expires, or the date
+# of a future-dated page comes.
 # Template: layouts/index.nextdue.json.
 [outputFormats.nextdue]
 mediaType = 'application/json'

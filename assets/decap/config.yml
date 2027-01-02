@@ -155,10 +155,16 @@ collections:
       preview: true
     fields:
       - {label: "Tytuł", name: "title", widget: "string"}
-      - {label: "Data", name: "date", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ss"}
+      # A day in the future does not hide the page (date below decides that).
+      - {label: "Ostatnia zmiana", name: "lastmod", widget: "datetime", default: "{{now}}", date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", required: false, hint: "Dzień, w którym ostatnio zmieniła się treść strony. Po zmianie treści ustaw go ręcznie; czytelnicy widzą go pod tekstem polityki prywatności."}
       - {label: "Wersja robocza", name: "draft", widget: "boolean", default: false}
       - {label: "Opis", name: "description", widget: "text", required: false, hint: "Krótko, do wyszukiwarek i podglądu linku"}
       - {label: "Treść", name: "body", widget: "markdown"}
+      # Hidden, so that no date an editor sets takes a live page off the site.
+      # The default is an invented day for new pages: with no date, Hugo would
+      # take it from lastmod and a future day would hide the page. Existing
+      # pages keep their own date.
+      - {label: "Data", name: "date", widget: "hidden", required: false, default: "2026-01-01T00:00:00"}
       # Technical front matter of some pages (layout: about/subscribe/
       # newsletter, the /subskrybuj/ and /newsletter/ URLs, the form switch,
       # noindex) - hidden from editors, declared so that saving a page in

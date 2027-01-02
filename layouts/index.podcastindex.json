@@ -41,7 +41,7 @@
     "file" .File.ContentBaseName
     "title" .Title
     "link" .Permalink
-    "date" (.Date.Format "2006-01-02T15:04:05Z07:00")
+    "date" ((partial "feed-date.html" .).Format "2006-01-02T15:04:05Z07:00")
     "author" $authorName
     "description" $description
     "description_source" $source

@@ -24,10 +24,13 @@ echo ""
 echo "Buildowanie Hugo (production mode)..."
 # S1: no content-test/ or assets-test/ among the production mounts.
 python3 scripts/check-production-mounts.py --environment production
+# Daty stron z przyszłą datą dla /next-due.json, jak w .github/actions/site-build.
+future_list=$(HUGO_ENVIRONMENT=production hugo list future)
+future_dates=$(python3 -I scripts/next-future.py <<<"$future_list")
+if [ -n "$future_dates" ]; then export HUGO_PARAMS_FUTUREDATES="$future_dates"; fi
 HUGO_ENVIRONMENT=production hugo \
   --gc \
   --minify \
-  --buildFuture \
   --baseURL "https://magazynflary.pl/"
 
 echo ""
@@ -58,6 +61,10 @@ du -sh public/
 echo ""
 echo "Liczba plików:"
 find public/ -type f | wc -l
+
+echo ""
+echo "Strony z przyszłą datą (kopia strony w tmp/)..."
+./scripts/test-release-by-date.sh
 
 echo ""
 echo -e "${GREEN}=========================================${NC}"

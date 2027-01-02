@@ -84,7 +84,7 @@ fi
 
 # Test 9: Build z CMS działa
 echo -n "Test: Hugo build z CMS... "
-if hugo --quiet --minify --buildFuture 2>&1 | grep -q "Error"; then
+if hugo --quiet --minify 2>&1 | grep -q "Error"; then
     echo -e "${RED}FAIL${NC}"
     FAILED=$((FAILED + 1))
 else

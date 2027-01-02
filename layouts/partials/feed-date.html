@@ -1,0 +1,21 @@
+{{- /*
+  In: a page. Out: its date for the feeds (_default/rss.xml,
+  index.podcastindex.json), a time.Time the caller formats.
+
+  Until the site had a time zone (timeZone in hugo.toml) the typed hours were
+  read as UTC and went out to RSS readers and podcast apps like that. The
+  time zone must not break the podcast and the text RSS (Dominik,
+  2027-01-02), so a page dated before $frozenBefore keeps the date it was
+  published with: its typed hour as UTC. Later pages get their true moment.
+
+  $frozenBefore is Polish time, the minute after the newest date published
+  before the time zone. It never moves: another value would change the
+  pubDate of items that readers and apps already have.
+  Test: scripts/test-release-by-date.sh.
+*/ -}}
+{{- $frozenBefore := time.AsTime "2026-12-15T11:04:00" "Europe/Warsaw" -}}
+{{- $date := .Date -}}
+{{- if $date.Before $frozenBefore -}}
+  {{- $date = time.AsTime ($date.Format "2006-01-02T15:04:05") "UTC" -}}
+{{- end -}}
+{{- return $date -}}

@@ -34,7 +34,7 @@ cms:
 build: hugo-build purge-css
 
 hugo-build:
-	hugo --minify --buildFuture
+	hugo --minify
 
 purge-css:
 	npx purgecss --config purgecss.config.js

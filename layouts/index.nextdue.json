@@ -6,17 +6,28 @@
   The file always exists and always has the key "next". "next" is always
   after the build's now (or null), so a build the hourly check started for a
   due moment never asks for another one (scripts/next-due-check.py).
-  Today the only such
-  moment is the expiry of the open call for texts (cfp-open.html,
-  cfp-expiry.html); later ones (e.g. scheduled publication dates) join as
-  the earliest of all.
+  The earliest of:
+    - the expiry of the open call for texts (cfp-open.html, cfp-expiry.html);
+    - the dates of the future-dated pages a production build leaves out.
+      Hugo does not load those pages, so the dates come from a step before
+      the build (scripts/next-future.py) as params.futureDates: RFC 3339 in
+      UTC, separated by commas. Not set when there are none and in the
+      environments that build with the flag buildFuture.
 */ -}}
 {{- $next := "" -}}
 {{- with partialCached "cfp-open.html" . "cfp-open" -}}
-  {{- $next = (partial "cfp-expiry.html" .).UTC.Format "2006-01-02T15:04:05Z" -}}
+  {{- $next = partial "cfp-expiry.html" . -}}
+{{- end -}}
+{{- with site.Params.futureDates -}}
+  {{- range split . "," -}}
+    {{- $date := time.AsTime . -}}
+    {{- if and ($date.After now) (or (not $next) ($date.Before $next)) -}}
+      {{- $next = $date -}}
+    {{- end -}}
+  {{- end -}}
 {{- end -}}
 {{- if $next -}}
-{{- dict "next" $next | jsonify -}}
+{{- dict "next" ($next.UTC.Format "2006-01-02T15:04:05Z") | jsonify -}}
 {{- else -}}
 {"next":null}
 {{- end -}}

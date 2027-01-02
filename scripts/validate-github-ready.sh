@@ -43,7 +43,7 @@ check "Hugo config istnieje" "[ -f hugo.toml ]"
 check "Layouts istnieją" "[ -d layouts ]"
 check "Content istnieje" "[ -d content ]"
 check ".gitignore zawiera public/" "grep -q 'public/' .gitignore"
-check "Hugo build działa" "hugo --quiet --minify --buildFuture"
+check "Hugo build działa" "hugo --quiet --minify"
 
 echo ""
 echo "========================================="
